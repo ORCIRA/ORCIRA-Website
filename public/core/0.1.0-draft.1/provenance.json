@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "bindingVersion": "0.1.0-draft.1",
   "sourceRepository": "https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework",
-  "sourceCommit": "e25b2086a20c00d962c459fa432ad07aa326bdf7",
+  "sourceCommit": "8abf4dee5fd4e814df853c541db27c6d43580b07",
   "sourceDirty": false,
   "foundingSource": "framework-repository",
   "files": [
@@ -118,20 +118,20 @@
     {
       "source": "dataset/current.json",
       "target": "public/dataset/current.json",
-      "sha256": "c9970236aa616a60f96830fbaa5321a208e3feb11e8a25cbc853fd4c35d8d2de",
-      "bytes": 9464
+      "sha256": "ecc735ec9b2c2e33fbd4158b241416afb34e0eeb1450dcff551b77a23f618717",
+      "bytes": 9985
     },
     {
       "source": "docs/graph-coverage-roadmap.md",
       "target": "public/docs/graph-coverage-roadmap.md",
-      "sha256": "5dfbb689b1b7884bd3ed7ebe5e6d94a46d530f6d7433926ee18c92b52e27d3b9",
-      "bytes": 6853
+      "sha256": "2a79b942253f779a7dceaace560cfd1eca34e58c63393547815f0f6e0141d26c",
+      "bytes": 6930
     },
     {
       "source": "docs/legacy-migration.md",
       "target": "public/docs/legacy-migration.md",
-      "sha256": "1b03425c0ca18947082aefd860ac282c59ccfe1b3e9da4b4a0d9b3eaf5292c07",
-      "bytes": 3225
+      "sha256": "df596980868403608463aeee64c231a0d324d25fcdc043b7dc0697d975197684",
+      "bytes": 3302
     },
     {
       "source": "docs/review-process.md",
@@ -148,20 +148,20 @@
     {
       "source": "examples/layers/cloud-investigation.layers.json",
       "target": "public/examples/layers/cloud-investigation.layers.json",
-      "sha256": "a267983fa75fc85bc5666eb3a68da4daa3d37e8f4d2dded8fc32f9af77763176",
-      "bytes": 4189
+      "sha256": "f32863e837111d77408bab44ac06352da589a22a70cd3f59f68aff6c100bc445",
+      "bytes": 4241
     },
     {
       "source": "examples/layers/organization-cloud.layer.json",
       "target": "public/examples/layers/organization-cloud.layer.json",
-      "sha256": "700a99fd67c5c2b51a1fae867239ffc926bb6aaeebf9ca66ed717cdd2b937cc8",
-      "bytes": 2048
+      "sha256": "13b176bdba1231a086d585d993ce149d4c87ea8a026dbd2dd3bf2abb0bfcf678",
+      "bytes": 2072
     },
     {
       "source": "examples/layers/vendor-cloud.layer.json",
       "target": "public/examples/layers/vendor-cloud.layer.json",
-      "sha256": "e9d217ab4ef8bf961f1b7ddc972b8e81b94a383d5627b56c18683a189521c666",
-      "bytes": 1970
+      "sha256": "2c85efb189ef41f7d540a075cb2e2b9b2f69f0a64088a693281f96fdaa3e6a44",
+      "bytes": 1994
     },
     {
       "source": "proposals/founding-core-v0.1.0/00-charter.md",
@@ -280,8 +280,8 @@
     {
       "source": "drafts/core/event-profiles/README.md",
       "target": "public/graphs/working/event-profiles/README.md",
-      "sha256": "4a32f92b1b5e9ec2049bbf7d823bde98be8aac7015fe6f18ecd5d1b133bd534e",
-      "bytes": 9839
+      "sha256": "ac80505c19ebcb268cf4a91bc7e4016e22a7a753ecc0997de9480c12369d3a1b",
+      "bytes": 9926
     },
     {
       "source": "drafts/core/event-profiles/catalog.json",
@@ -478,68 +478,80 @@
     {
       "source": "examples/investigations/v1/README.md",
       "target": "public/investigations/v1/README.md",
-      "sha256": "1c942c5e262ad18a7af44ab98d2f085fbf3e9aa7ca02b2a5281310f31d438571",
-      "bytes": 4165
+      "sha256": "0a7ded1a47501d5c31623ec4e6aee0a7382be111cd1adec7f13fc0022b76e07a",
+      "bytes": 6156
     },
     {
       "source": "examples/investigations/v1/attachment-host-tool.bundle.json",
       "target": "public/investigations/v1/attachment-host-tool.bundle.json",
-      "sha256": "9d674c55e2730c5938162fe3fef31d77d2900135208c8a313cb7884bc6c1a591",
-      "bytes": 110361
+      "sha256": "a26003c1ab9938270a2643b3f95acfecb6158aab36132d8f0f5d6c4e81c030ea",
+      "bytes": 118462
     },
     {
       "source": "examples/investigations/v1/attachment-host-tool.definition.json",
       "target": "public/investigations/v1/attachment-host-tool.definition.json",
-      "sha256": "52a54b85d9dbd87cb180e5f08e43bc85f9ee8a52fd5a7f3306b3b782e67c38d2",
-      "bytes": 40305
+      "sha256": "999d0d9d2123b0b59683a3e7f9870f16d1bd4a769d6d5d221f8d2ae70328e901",
+      "bytes": 44787
     },
     {
       "source": "examples/investigations/v1/catalog.json",
       "target": "public/investigations/v1/catalog.json",
-      "sha256": "bdad9a9bb543cab2ee0c09bb435a7679b269daa327ac8e180d80df79e59b00ab",
-      "bytes": 2119
+      "sha256": "9bd1b88853ae5b64b1b8e4e6c063c8009e6a4d145ff878b269e8662309a6101b",
+      "bytes": 2560
+    },
+    {
+      "source": "examples/investigations/v1/cloud-review.bundle.json",
+      "target": "public/investigations/v1/cloud-review.bundle.json",
+      "sha256": "e92f40b20c266d604fa4c683cac7c70732e5dc1d3756ff53212caabaf70ddd94",
+      "bytes": 36357
+    },
+    {
+      "source": "examples/investigations/v1/cloud-review.definition.json",
+      "target": "public/investigations/v1/cloud-review.definition.json",
+      "sha256": "15807fc188de143f4737765cc8853fb5c77e8e73bd272564aaef3f60e915424d",
+      "bytes": 10792
     },
     {
       "source": "examples/investigations/v1/manifest.json",
       "target": "public/investigations/v1/manifest.json",
-      "sha256": "00749553a4a0e96554bcf76ca86a2b8e083b9cd169e93bfdf20aa56f561758cd",
-      "bytes": 1328
+      "sha256": "246275b09f1c130ab640bebd4facf2958f0e734344b873166bfbe9c42fa86345",
+      "bytes": 1608
     },
     {
       "source": "examples/investigations/v1/parallel-followup.bundle.json",
       "target": "public/investigations/v1/parallel-followup.bundle.json",
-      "sha256": "9f3f487faae5ce273cc82509c302dd964c35ba1e13bb22c88560bc08f5e8fa1e",
-      "bytes": 90859
+      "sha256": "47e587680ec07d7133b874d48757c1dfd11be0376c4cbf84f66c69d860614710",
+      "bytes": 100566
     },
     {
       "source": "examples/investigations/v1/parallel-followup.definition.json",
       "target": "public/investigations/v1/parallel-followup.definition.json",
-      "sha256": "4ba233fe797fc39786e5ad4bd4cf43c2b2a92be9c7ab5bdd89ce9a92fb3b9c51",
-      "bytes": 29024
+      "sha256": "c1ce403ded9e1004fbb491d5e79216a5ff267ed0269634531b1f676b31fb4c7c",
+      "bytes": 34953
     },
     {
       "source": "examples/investigations/v1/soc-signin.bundle.json",
       "target": "public/investigations/v1/soc-signin.bundle.json",
-      "sha256": "fd8b30d5882edff51b8598f817f92e6217c60bdb26d549afce9554419fd9c16c",
-      "bytes": 81476
+      "sha256": "eac1522607dc2a85ea068fb73767db08bf39786db6fb4b5d6c949e60df15c175",
+      "bytes": 89112
     },
     {
       "source": "examples/investigations/v1/soc-signin.definition.json",
       "target": "public/investigations/v1/soc-signin.definition.json",
-      "sha256": "09e17c6ffcddbcc6f1cd9eb3c2b7cee390d01a22e31c20451750668dedbd9d5a",
-      "bytes": 31939
+      "sha256": "1622fd3ca1b1143ac1717343890987b7c126d694133675a4e69a355cf7a1b0eb",
+      "bytes": 36245
     },
     {
       "source": "examples/investigations/v1/workload-cloud-egress.bundle.json",
       "target": "public/investigations/v1/workload-cloud-egress.bundle.json",
-      "sha256": "2eb2b1489117324cb5bf5befc985e02aecc0a11efa8c5286994c81846ebcc9b3",
-      "bytes": 82629
+      "sha256": "b9d8f66a277ef95648e860f27059712069927dbc0a295eb21ec043d026126c7f",
+      "bytes": 89910
     },
     {
       "source": "examples/investigations/v1/workload-cloud-egress.definition.json",
       "target": "public/investigations/v1/workload-cloud-egress.definition.json",
-      "sha256": "d4ad5050f70f25fe138e81e0c60dcb597de2d3926456cdf0bd02cb90b87214f7",
-      "bytes": 30856
+      "sha256": "612147ccacbeacfc872945621a2ac529756ca39ad0e02fac1bb1e38e53d8bd77",
+      "bytes": 34800
     },
     {
       "source": "releases/core/graphs/v0.20260206e/tensor.core.graph.json",
@@ -598,44 +610,44 @@
     {
       "source": "review/current/README.md",
       "target": "public/review/current/README.md",
-      "sha256": "2b71148e65fc98f97b3b4862298379b7157a27b0228eaaf57970cc4dd6a07f9f",
-      "bytes": 3600
+      "sha256": "d9a9af9178c1c538a6835772df6ffae81aaaddf3d48a70b80e3c4f8a5a091fbd",
+      "bytes": 3611
     },
     {
       "source": "review/current/dataset.json",
       "target": "public/review/current/dataset.json",
-      "sha256": "c9970236aa616a60f96830fbaa5321a208e3feb11e8a25cbc853fd4c35d8d2de",
-      "bytes": 9464
+      "sha256": "ecc735ec9b2c2e33fbd4158b241416afb34e0eeb1450dcff551b77a23f618717",
+      "bytes": 9985
     },
     {
       "source": "review/current/manifest.json",
       "target": "public/review/current/manifest.json",
-      "sha256": "5a95cae2af126d29e9cb7f18d0bc9adcd0bdb30abb59f8929c4ea6386627fdf5",
-      "bytes": 58909
+      "sha256": "712d77430660dd94a970e0f628a18affa7a3e0f240061c2ba274a9499b2c530a",
+      "bytes": 59641
     },
     {
       "source": "review/current/review-form.md",
       "target": "public/review/current/review-form.md",
-      "sha256": "fe62309b05f2ba6e79bd976ef87de64dd72e7a1a73e8a9c777cb9c8096ceb18d",
-      "bytes": 1020
+      "sha256": "65f6d701cacfed67d9fa78b2a7586e5d0ec5f9050f0a8defffea20c4cee1f2de",
+      "bytes": 1553
     },
     {
       "source": "review/current/review-package.zip",
       "target": "public/review/current/review-package.zip",
-      "sha256": "20edfc7a40d0a03d105e3487599ba0f794afe470bc4b71f7bab2e01e7cb8a261",
-      "bytes": 3375115
+      "sha256": "386e73f9b1c9c06cc3b2599f49cf6c392e3b4d72a7269db1e485af24a6df5160",
+      "bytes": 3551188
     },
     {
       "source": "review/current/source.tar.gz",
       "target": "public/review/current/source.tar.gz",
-      "sha256": "07258baf63699d6ba4feadff1966b7d1e96a084eb18924fd3d07167e19fa55af",
-      "bytes": 3408684
+      "sha256": "ffb20086fc6d2f8d44c70feeea75d2c21db9c5905fb3741ba4d4e0376e10cb39",
+      "bytes": 3582665
     },
     {
       "source": "review/current/validation.json",
       "target": "public/review/current/validation.json",
-      "sha256": "8580c4a29d7300bf6bd2929bbc57ff45e5c01d75c59d28a6ba7f8b2471bb22ae",
-      "bytes": 2865
+      "sha256": "9c36ae6adf2282bdc0f16c696d9d1f28e550463a9a2aa750a413890b320897f8",
+      "bytes": 2928
     },
     {
       "source": "review/current/verify-snapshot.py",
@@ -646,8 +658,8 @@
     {
       "source": "review/current/walkthrough.md",
       "target": "public/review/current/walkthrough.md",
-      "sha256": "5da3eaa4489eee62f2a3f11e89edd007c4ae626ec96cc95a7058923e242024b8",
-      "bytes": 2070
+      "sha256": "8d57858236687d95f323b9a9b30f8a4567e389e8b04bc008b6216098870d0836",
+      "bytes": 3739
     },
     {
       "source": "LICENSE",

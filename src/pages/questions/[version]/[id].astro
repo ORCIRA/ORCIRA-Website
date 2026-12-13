@@ -1,4 +1,7 @@
 ---
+import { questionContext } from '../../../lib/investigationDiscovery.mjs';
+import profiles from '../../../../public/graphs/working/event-profiles/catalog.json';
+import profileDefinitions from '../../../../public/graphs/working/event-profiles/definitions.json';
 import ContentCard from '../../../components/ContentCard.astro';
 import DocumentLayout from '../../../layouts/DocumentLayout.astro';
 import { graph, criteria, dataset, questions, questionPath } from '../../../data/current-dataset';
@@ -19,19 +22,29 @@ const evidence = archive ? previous?previousCriteria.nodes[question.id]:null : c
 const rule = evidence ? (previous?previousCriteria:criteria).rules[evidence.rule as keyof typeof criteria.rules] : null;
 const digest = archive ? previous?PREVIOUS_SHA256:LEGACY_SHA256 : dataset.files.find(f=>f.publicPath===dataset.graph)!.sha256;
 const download = archive ? previous?PREVIOUS_DOWNLOAD:LEGACY_DOWNLOAD : dataset.graph;
+const context = questionContext(question, evidence, data.entryNodeIds.includes(question.id));
+const relatedProfiles = archive ? [] : Object.entries(profiles.profiles).filter(([id]) => Object.hasOwn(profileDefinitions.profiles[id as keyof typeof profileDefinitions.profiles], question.id));
 const citationUrl = new URL(pathFor(question.id),Astro.site || 'https://tensor-standards.pages.dev/').toString();
 ---
 <DocumentLayout title={archive ? `Archived · ${question.label}` : question.label} description={archive ? `Historical graph ${data.version}: ${question.text}` : question.text} canonicalPath={pathFor(question.id)}>
   <ContentCard as="article">
     <p><a href={archive ? `/archives/${data.version}/` : '/questions/'}>← {archive ? 'Archived question catalog' : 'Question catalog'}</a> · <a href={archive ? '/archives/' : `/graphs/?node=${encodeURIComponent(question.id)}`}>{archive ? 'Historical archives' : 'Open in the graph'}</a></p>
     <p class="section-kicker">{archive ? 'Historical archive' : 'Current public dataset'} · {data.version}</p>
-    <h2>{question.text}</h2>
+    <h2>{question.id} · {question.text}</h2>
+    {!archive && <>
+      <p><strong>{context.stage}</strong>{context.focus && <> · Evidence focus is {context.focus}</>}</p>
+      {context.prerequisites.length > 0 && <p>Before resuming, confirm {context.prerequisites.join(', ')} for this subject and interval.</p>}
+      {relatedProfiles.length > 0 && <details><summary>Other meanings of {question.id} in event profiles</summary>
+        <p>The base question above and the following profiles have different evidence requirements. Cite the profile and version with the question ID.</p>
+        <ul>{relatedProfiles.map(([id, profile]) => <li><a href={`/graphs/profiles/${id}/?node=${question.id}`}>{profile.title} · {id}:{question.id}</a> · {profiles.version}</li>)}</ul>
+      </details>}
+    </>}
     <dl class="question-facts"><div><dt>Domain</dt><dd>{question.category}</dd></div><div><dt>Stage</dt><dd>{question.archetype}</dd></div><div><dt>Entry point</dt><dd>{data.entryNodeIds.includes(question.id) ? 'Yes' : 'No'}</dd></div></dl>
     {archive ? <p>This page preserves a historical graph for citation. It is not the current public dataset. <a href={questionPath(question.id)}>Read the current question</a> and its evidence criteria. The <a href={`/graphs/coverage/#${question.id}`}>coverage ledger</a> records the meaning changes.</p> : <p>The Atlas, Studio, profiles and review package use this same current dataset. A route opens another investigative question; it does not supply its answer. One answer can enable several independently bound routes.</p>}
     {rule && <><h2>Evidence criteria</h2><dl>{Object.entries(rule).map(([answer,text])=><div><dt>{answer}</dt><dd>{String(text)}</dd></div>)}</dl><h3>Bind before assessing</h3><p>{evidence?.boundSubjectFields.join(', ')} and the exact time interval.</p><details><summary>Required assessment record</summary><p>{evidence?.requiredAssessmentRecord.join(', ')}</p></details></>}
     <h2>{archive ? 'Archived' : 'Available'} outgoing routes</h2>
-    {outgoing.length ? <ul class="route-list">{outgoing.map(edge=><li><strong>{edge.decision}</strong><div><a href={pathFor(edge.target)}>{byId.get(edge.target)?.text}</a><details class="edge-id"><summary>Exact route identity</summary><code>{edge.id}</code></details></div></li>)}</ul> : <p>This question has no outgoing routes. Investigation status and unresolved questions remain part of the record.</p>}
-    {incoming.length>0&&<details><summary>Incoming routes ({incoming.length})</summary><ul>{incoming.map(edge=><li><a href={pathFor(edge.source)}>{byId.get(edge.source)?.text}</a> on <strong>{edge.decision}</strong></li>)}</ul></details>}
+    {outgoing.length ? <ul class="route-list">{outgoing.map(edge=><li><strong>{edge.decision}</strong><div><a href={pathFor(edge.target)}>{edge.target} · {byId.get(edge.target)?.label}</a><p>{byId.get(edge.target)?.text}</p><details class="edge-id"><summary>Exact route identity</summary><code>{edge.id}</code></details></div></li>)}</ul> : <p>This question has no outgoing routes. Investigation status and unresolved questions remain part of the record.</p>}
+    {incoming.length>0&&<details><summary>Incoming routes ({incoming.length})</summary><ul>{incoming.map(edge=><li><a href={pathFor(edge.source)}>{edge.source} · {byId.get(edge.source)?.label}</a> on <strong>{edge.decision}</strong></li>)}</ul></details>}
     <h2>Citation and source</h2>
     <blockquote>TENSOR, graph {data.version}, question {question.id}: “{question.text}” <a href={citationUrl}>{citationUrl}</a></blockquote>
     <p>Exact graph SHA-256: <code>{digest}</code></p>

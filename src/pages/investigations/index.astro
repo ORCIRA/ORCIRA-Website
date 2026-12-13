@@ -3,8 +3,8 @@ import DocumentLayout from '../../layouts/DocumentLayout.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
 import catalog from '../../../public/investigations/v1/catalog.json';
 ---
-<DocumentLayout title="Cross-domain investigations | TENSOR" displayTitle="Cross-domain investigations" description="Interactive investigations across identity, email, cloud, network, file, host, and application domains, with matching Core records and vendor/company layers." canonicalPath="/investigations/">
-  <p class="introduction">Each case has one composed question graph and one matching Core record. Humans and agents assess evidence; vendor questions add product checks; company questions apply local policy. All cases are fictional and all response actions are planned.</p>
+<DocumentLayout title="Reference investigations | TENSOR" displayTitle="Reference investigations" description="Interactive investigations across identity, email, cloud, network, file, host, and application domains, with matching Core records and vendor/company layers." canonicalPath="/investigations/">
+  <p class="introduction">Start with <a href="/investigations/cloud-review/">the three cloud questions</a> to see how a technical finding, vendor check and business decision fit in one record. Each case identifies the public version it uses and distinguishes reused questions from local rules. All cases are fictional and all response actions are planned.</p>
   <div class="cases">{catalog.scenarios.map(sample=><section class="case-resource">
     <ResourceCard href={`/investigations/${sample.id}/`} title={sample.title}><p>{sample.description}</p><small>{sample.domains.join(' → ')} · {sample.frames} steps</small></ResourceCard>
     <p><a href={`/investigation-lab/?case=${sample.id}`}>Open matching Lab record</a> · <a href={`/investigations/v1/${sample.bundle}`} download>Download bundle</a> · <a href={`/investigations/v1/${sample.definition}`} download>Exact definitions</a></p>

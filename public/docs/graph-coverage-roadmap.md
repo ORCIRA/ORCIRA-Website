@@ -1,10 +1,12 @@
 # Bringing the full investigation knowledge forward
 
-Status: source reinclusion, sixteen public event profiles and separate item-level AI challenge review; institutional review, field validation and independent exchange remain open. TENSOR remains a public standard for all cyber investigations, usable by humans and agents. Vendor and business policy layers sit above its technical contract.
+Status: source reinclusion, sixteen public event profiles and separate item-level AI challenge review; institutional review, field validation and independent exchange remain open. TENSOR is a proposed public standard for cyber investigations, usable by humans and agents. Vendor and business policy layers sit above its technical contract.
 
 ## Current inventory
 
-The preserved release `0.20260206e` contains 588 questions and 1,554 routes. Working draft `0.20261013b` now contains **all 588 original IDs plus 21 repair questions: 609 questions and 2,131 routes**, with unchanged schema `0.20260206e`.
+The preserved release `0.20260206e` contains 588 questions and 1,554 routes. Working draft `0.20261016a` now contains **all 588 original IDs plus 21 repair questions: 609 questions and 1,743 routes**, with unchanged schema `0.20260206e`.
+
+Inventory checked on 13 December 2026 against the current dataset manifest.
 
 The historical sequence is 588 → 219 → 184 → 103 → 609. The earlier reductions removed 369, 49 and 88 original IDs respectively. The 103-question revision repaired seven entry paths and their downstream evidence semantics. Their history is preserved; current predicates incorporate the later semantic review. The 506 absent original IDs have returned after explicit source-family analysis and per-ID predicate, route, duplicate and scenario accounting. Original unsupported edges have not been reattached.
 

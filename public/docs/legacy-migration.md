@@ -1,6 +1,8 @@
 # Legacy graph preservation and migration inventory
 
-The [current public dataset](../dataset/current.json) uses graph `0.20261013b`: 609 questions and 2,131 routes, under unchanged graph schema `0.20260206e`. The website, Studio, Lab reference cases and current review package use this same inventory. Event profiles supply explicit assessment contexts; vendor and organization layers add their own declared content above the public graph.
+The [current public dataset](../dataset/current.json) uses graph `0.20261016a`: 609 questions and 1,743 routes, under unchanged graph schema `0.20260206e`. The website, Studio, Lab reference cases and current review package use this same inventory. Event profiles supply explicit assessment contexts; vendor and organization layers add their own declared content above the public graph.
+
+Inventory checked on 13 December 2026 against the current dataset manifest.
 
 The original published graph `0.20260206e` (588 questions and 1,554 routes) remains an exact historical archive under its original contract and identifiers. It is not a second active dataset or a different graph for reviewers.
 

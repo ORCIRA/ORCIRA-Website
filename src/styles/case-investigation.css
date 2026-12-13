@@ -111,3 +111,7 @@
 .case-reading-actions .btn { white-space:normal; text-align:left; }
 .case-reading-actions p { width:100%; }
 @media(max-width:600px){.case-current-title { display:none; } .case-current { font-size:.95rem; } .case-controls { top:var(--sticky-header-height,0px); }}
+.case-source { font-size: .86rem; margin-top: var(--space-2); overflow-wrap: anywhere; }
+.case-current .case-source details { margin-top: var(--space-1); }
+.case-source summary { cursor: pointer; }
+.case-source code { white-space: normal; }

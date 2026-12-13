@@ -1,7 +1,10 @@
 ---
+import { resources, questionsForSearch } from '../../data/investigation-discovery';
 import ContentCard from '../../components/ContentCard.astro';
 import DocumentLayout from '../../layouts/DocumentLayout.astro';
 import { graph, questions, categories, questionPath, dataset, source } from '../../data/current-dataset';
+const starts = questionsForSearch.filter(q => q.stage === 'Start').length;
+const resumes = questionsForSearch.filter(q => q.stage === 'Resume').length;
 const GRAPH_VERSION = graph.version;
 const GRAPH_DOWNLOAD = dataset.graph;
 const GRAPH_SHA256 = dataset.files.find(f => f.publicPath === dataset.graph)!.sha256;
@@ -14,27 +17,40 @@ const description = `Browse and cite the ${questions.length} questions in TENSOR
   <ContentCard>
     <p class="section-kicker">Current public dataset · {GRAPH_VERSION}</p>
     <h2>Investigation questions and evidence criteria</h2>
+    <p>Start with one of {starts} questions. Another {resumes} let you resume with prior evidence. Follow the routes to reach the remaining questions.</p>
     <form id="question-filters" role="search" hidden>
-      <div><label for="question-query">Find a question</label><input id="question-query" type="search" placeholder="Question ID, wording, or archetype" autocomplete="off" /></div>
+      <div><label for="question-query">Find a question, case or profile</label><input id="question-query" type="search" placeholder="Try suspicious login, mailbox rule or Q4" autocomplete="off" /></div>
       <div><label for="question-category">Category</label><select id="question-category"><option value="">All categories</option>{categories.map((category) => <option value={category}>{category}</option>)}</select></div>
     </form>
+    <section id="related-resources" hidden>
+      <h3>Matching cases and event profiles</h3>
+      <ul>{resources.map(item => <li hidden data-resource data-search={item.text} data-domains={item.domains.join(',')}>
+        <a href={item.url}>{item.title}</a> · {item.category}
+      </li>)}</ul>
+    </section>
     <p id="question-count" role="status" aria-live="polite">Showing {questions.length} questions.</p>
     <p id="question-empty" hidden>No questions match. Try a shorter phrase or another category.</p>
+    <div id="catalog-intro">
     <nav class="category-links" aria-label="Jump to a question category">{categories.map((category) => <a href={`#category-${category.toLowerCase()}`}>{category}</a>)}</nav>
     <p>This catalog uses the same {questions.length} questions and {graph.edges.length} routes as the Atlas, Graph Studio and current review package. Each question includes its evidence criteria, bindings and outgoing routes.</p>
     <p>Explore these questions in the <a href="/graphs/">Atlas</a>, follow the <a href="/graphs/profiles/">event profiles</a>, or <a href="/review/">review the same dataset</a>. The <a href="/archives/">archive</a> preserves older releases for citation. Investigation records use the <a href="/core/">Core binding</a>.</p>
     <p><a href={GRAPH_DOWNLOAD} download>Download the current graph JSON</a> · <a href={GRAPH_SOURCE}>Inspect the pinned repository source</a></p>
     <details class="source-details"><summary>Dataset identity and graph digest</summary><p>Graph version: <code>{GRAPH_VERSION}</code><br />SHA-256 of the exact source bytes: <code class="digest">{GRAPH_SHA256}</code></p><p>The dataset inventory pins the graph, profiles and reference cases. Historical identifiers retain their original source context in the archive.</p></details>
 
+    </div>
     <div id="question-library" data-dataset-id={dataset.id}>
       {categories.map((category) => (
         <section class="question-category" data-category={category} aria-labelledby={`category-${category.toLowerCase()}`}>
           <h2 id={`category-${category.toLowerCase()}`}>{category}</h2>
           <ul class="question-list">
-            {questions.filter((question) => question.category === category).map((question) => (
-              <li id={question.id} data-question data-search={`${question.id} ${question.label} ${question.text} ${question.category} ${question.archetype}`.toLowerCase()} data-category={question.category}>
-                <a href={questionPath(question.id)}><span>{question.text}</span></a>
-                <p class="question-meta">{question.archetype}{graph.entryNodeIds.includes(question.id) ? ' · Declared entry point' : ''}</p>
+            {questionsForSearch.filter((question) => question.domain === category).map((question) => (
+              <li id={question.id} data-question data-search={question.text} data-category={question.domain}>
+                <a href={questionPath(question.id)}><strong>{question.label}</strong></a>
+                <p>{question.predicate}</p>
+                <p class="question-meta"><strong>{question.stage}</strong> · {question.archetype}
+                  {question.focus && <> · Evidence focus is {question.focus}</>}
+                </p>
+                {question.prerequisites.length > 0 && <p class="question-meta">Requires {question.prerequisites.join(', ')}.</p>}
               </li>
             ))}
           </ul>
@@ -45,6 +61,11 @@ const description = `Browse and cite the ${questions.length} questions in TENSOR
 </DocumentLayout>
 
 <script>
+  import { normalizeQuery, matchesQuery } from '../../lib/investigationDiscovery.mjs';
+  const intro = document.querySelector<HTMLElement>('#catalog-intro');
+  const library = document.querySelector<HTMLElement>('#question-library');
+  const related = document.querySelector<HTMLElement>('#related-resources');
+  const resources = [...document.querySelectorAll<HTMLElement>('[data-resource]')];
   const form = document.querySelector<HTMLFormElement>('#question-filters');
   const query = document.querySelector<HTMLInputElement>('#question-query');
   const category = document.querySelector<HTMLSelectElement>('#question-category');
@@ -53,16 +74,30 @@ const description = `Browse and cite the ${questions.length} questions in TENSOR
   const questions = [...document.querySelectorAll<HTMLElement>('[data-question]')];
   const groups = [...document.querySelectorAll<HTMLElement>('.question-category')];
   const update = () => {
-    const terms = (query?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const terms = normalizeQuery(query?.value || '');
+    let hits = 0;
+    for (const item of resources) {
+      item.hidden = !terms || !!(category?.value && !item.dataset.domains?.split(',').includes(category.value)) || !matchesQuery(terms, item.dataset.search || '');
+      if (!item.hidden) hits++;
+    }
+    if (intro) intro.hidden = !!terms || !!category?.value;
+    if (related) {
+      related.hidden = !hits;
+      // An exact question comes first even when profiles reuse its number.
+      if (/^q\d+$/.test(terms)) library?.after(related);
+      else count?.before(related);
+    }
     let visible = 0;
     for (const item of questions) {
-      const matches = (!category?.value || item.dataset.category === category.value) && terms.every((term) => item.dataset.search?.includes(term));
+      const matches = (!category?.value || item.dataset.category === category.value) && matchesQuery(terms, item.dataset.search || '', item.id);
       item.hidden = !matches;
       if (matches) visible += 1;
     }
     for (const group of groups) group.hidden = !group.querySelector('[data-question]:not([hidden])');
     if (count) count.textContent = `Showing ${visible} of ${questions.length} questions.`;
-    if (empty) empty.hidden = visible > 0;
+    if (empty) empty.hidden = visible + hits > 0;
+    if (count && hits) count.textContent = hits + (hits === 1 ? ' matching case or profile' : ' matching cases or profiles') +
+      (visible ? ' · ' + visible + (visible === 1 ? ' base question' : ' base questions') : '');
   };
   if (form && query && category) {
     form.hidden = false;
@@ -73,6 +108,9 @@ const description = `Browse and cite the ${questions.length} questions in TENSOR
 </script>
 
 <style>
+  #related-resources { padding: 1rem; background: var(--bg-surface-muted); overflow-wrap: anywhere; }
+  #related-resources ul { margin-bottom: 0; }
+  .question-list p { margin: .35rem 0 0; }
   .source-details { margin: 1.25rem 0; padding: .75rem 1rem; border: 1px solid var(--line-soft); }
   summary { cursor: pointer; }
   .digest { overflow-wrap: anywhere; }
@@ -85,7 +123,6 @@ const description = `Browse and cite the ${questions.length} questions in TENSOR
   .question-list li[hidden] { display: none; }
   .question-list a { display: flex; align-items: baseline; gap: 1rem; text-decoration: none; }
   .question-list a:hover { text-decoration: underline; }
-  .question-id { min-width: 3.2rem; font-family: var(--font-mono); font-size: .9rem; }
   .question-meta { margin: .35rem 0 0; color: var(--text-muted); font-size: .85rem; }
   .question-category h2 { scroll-margin-top: 8rem; }
   @media (max-width: 600px) { #question-filters:not([hidden]) { grid-template-columns: 1fr; } }

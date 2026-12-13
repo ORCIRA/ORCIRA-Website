@@ -1,6 +1,6 @@
 {
   "id": "urn:tensor:example:attachment-host-tool:composed-definition",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "publicationStatus": "draft",
   "title": "Email attachment, host execution, and an application tool",
   "contractRef": {
@@ -40,7 +40,22 @@
         "displayId": "S1",
         "domain": "Email",
         "layerId": "public",
-        "layerVersion": "1.3.0",
+        "layerVersion": "0.20261016a",
+        "source": {
+          "relationship": "related",
+          "scope": "The case also assesses delivery evidence and coverage.",
+          "references": [
+            {
+              "nodeId": "Q5",
+              "predicate": "Does the examined evidence contain a record of the bound message being delivered to the bound mailbox within the bound time interval?",
+              "boundSubjectFields": [
+                "messageId",
+                "mailboxId"
+              ],
+              "rule": "primary-match"
+            }
+          ]
+        },
         "archetype": "detect"
       }
     },
@@ -75,7 +90,22 @@
         "displayId": "S2",
         "domain": "File",
         "layerId": "vendor",
-        "layerVersion": "1.3.0",
+        "layerVersion": "1.0",
+        "source": {
+          "relationship": "related",
+          "scope": "Presence alone cannot establish equality of attachment bytes.",
+          "references": [
+            {
+              "nodeId": "Q7",
+              "predicate": "Does the examined evidence contain a record of the bound file being present on the bound system within the bound time interval?",
+              "boundSubjectFields": [
+                "fileId",
+                "systemId"
+              ],
+              "rule": "primary-match"
+            }
+          ]
+        },
         "archetype": "correlate"
       }
     },
@@ -110,7 +140,22 @@
         "displayId": "S3",
         "domain": "Host",
         "layerId": "vendor",
-        "layerVersion": "1.3.0",
+        "layerVersion": "1.0",
+        "source": {
+          "relationship": "related",
+          "scope": "The case also binds execution to the attachment.",
+          "references": [
+            {
+              "nodeId": "Q2",
+              "predicate": "Does the examined evidence contain a record of the bound process executing on the bound host within the bound time interval?",
+              "boundSubjectFields": [
+                "hostId",
+                "processId"
+              ],
+              "rule": "primary-match"
+            }
+          ]
+        },
         "archetype": "correlate"
       }
     },
@@ -145,7 +190,22 @@
         "displayId": "S4",
         "domain": "Application",
         "layerId": "vendor",
-        "layerVersion": "1.3.0",
+        "layerVersion": "1.0",
+        "source": {
+          "relationship": "related",
+          "scope": "The case separately checks request origin or content.",
+          "references": [
+            {
+              "nodeId": "Q6",
+              "predicate": "Does the examined evidence contain a record of the bound application handling the bound request within the bound time interval?",
+              "boundSubjectFields": [
+                "applicationId",
+                "requestId"
+              ],
+              "rule": "primary-match"
+            }
+          ]
+        },
         "archetype": "correlate"
       }
     },
@@ -180,7 +240,22 @@
         "displayId": "S5",
         "domain": "Application",
         "layerId": "public",
-        "layerVersion": "1.3.0",
+        "layerVersion": "0.20261016a",
+        "source": {
+          "relationship": "related",
+          "scope": "The case separately checks request origin or content.",
+          "references": [
+            {
+              "nodeId": "Q6",
+              "predicate": "Does the examined evidence contain a record of the bound application handling the bound request within the bound time interval?",
+              "boundSubjectFields": [
+                "applicationId",
+                "requestId"
+              ],
+              "rule": "primary-match"
+            }
+          ]
+        },
         "archetype": "correlate"
       }
     },
@@ -215,7 +290,12 @@
         "displayId": "S6",
         "domain": "Application",
         "layerId": "company",
-        "layerVersion": "1.3.0",
+        "layerVersion": "1.0",
+        "source": {
+          "relationship": "local",
+          "scope": "The organization defines approval and scope in its named policy.",
+          "references": []
+        },
         "archetype": "classify"
       }
     },
@@ -250,7 +330,12 @@
         "displayId": "S7",
         "domain": "Application",
         "layerId": "public",
-        "layerVersion": "1.3.0",
+        "layerVersion": "0.20261016a",
+        "source": {
+          "relationship": "local",
+          "scope": "Successful delivery requires its own receipt or equivalent evidence.",
+          "references": []
+        },
         "archetype": "correlate"
       }
     },
@@ -285,7 +370,12 @@
         "displayId": "S8",
         "domain": "Host",
         "layerId": "company",
-        "layerVersion": "1.3.0",
+        "layerVersion": "1.0",
+        "source": {
+          "relationship": "local",
+          "scope": "The organization defines approval and scope in its named policy.",
+          "references": []
+        },
         "archetype": "classify"
       }
     },
@@ -320,7 +410,12 @@
         "displayId": "S9",
         "domain": "Application",
         "layerId": "public",
-        "layerVersion": "1.3.0",
+        "layerVersion": "0.20261016a",
+        "source": {
+          "relationship": "local",
+          "scope": "This case defines its own handoff requirements.",
+          "references": []
+        },
         "archetype": "terminal"
       }
     }
@@ -643,24 +738,46 @@
   "dependencies": [],
   "metadata": {
     "illustrative": true,
+    "sources": {
+      "graph": {
+        "path": "drafts/core/tensor.core.graph.json",
+        "sha256": "72a4e8a80ae9b20538b80a282f96882b65595ff6887b7161cfc64fca3ba5dc55",
+        "version": "0.20261016a"
+      },
+      "criteria": {
+        "path": "drafts/core/entry-evidence-criteria.json",
+        "sha256": "98df19d3f63ac91979376ffb9421058f2cb0ded7b43312f86057efe8febb7b3d"
+      },
+      "policy": {
+        "id": "urn:tensor:example:policy:IR-07",
+        "version": "1",
+        "sha256": "3fc9ecb1afeb16d6ed3c202cda2fee2a9e1e79c1b5b91be81ec8c081d20afd97"
+      }
+    },
     "layers": [
       {
         "id": "public",
-        "label": "Public investigation questions",
+        "sourceId": "urn:tensor:graph:working",
+        "label": "Public investigation graph",
         "owner": "TENSOR Standards Consortium",
-        "version": "1.3.0"
+        "version": "0.20261016a",
+        "sha256": "72a4e8a80ae9b20538b80a282f96882b65595ff6887b7161cfc64fca3ba5dc55"
       },
       {
         "id": "vendor",
-        "label": "Example vendor telemetry graph",
+        "label": "Example telemetry checks",
         "owner": "Fictional telemetry vendor",
-        "version": "1.3.0"
+        "version": "1.0",
+        "sourceId": "urn:tensor:example:attachment-host-tool:vendor",
+        "sha256": "1b2780bdf8e2d12014bbaa5911b89ae702a54023d50ad34d684b188c49e42d0c"
       },
       {
         "id": "company",
-        "label": "Example company policy graph",
+        "label": "Example policy checks",
         "owner": "Fictional company",
-        "version": "1.3.0"
+        "version": "1.0",
+        "sourceId": "urn:tensor:example:attachment-host-tool:company",
+        "sha256": "5150bf12ddd0ef2eee26fa92e6234feb96273240013dbe7c4c7bf7dc69389789"
       }
     ],
     "composition": "Case-specific questions composed in one pinned artifact. These are additional example definitions, not routes added to the public working or published graph."

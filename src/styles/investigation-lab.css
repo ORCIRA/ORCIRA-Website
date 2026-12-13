@@ -151,3 +151,6 @@
 .il-tool-fallback { padding:var(--space-4); border:1px solid var(--line-soft); background:var(--bg-card); margin-block:var(--space-3); }
 .il-tool-fallback h2 { font-size:1.3rem; }
 .il-tool-fallback p { margin-block:var(--space-2); }
+.il-review { padding: var(--space-3); background: var(--bg-surface-muted); overflow-wrap: anywhere; }
+.il-review p + p, .il-review details { margin-top: var(--space-2); }
+.il-review summary { cursor: pointer; }

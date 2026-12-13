@@ -1,8 +1,8 @@
 # Current dataset review finding
 
-- Dataset: **urn:tensor:dataset:sha256:ae1b56d7b19ab3c4f94229a5f816e375b216200314c53219c0dcbd0ecf6df536**
+- Dataset: **urn:tensor:dataset:sha256:b70e55f518abdbbe922dd51c9cf5e198780aedf5f6a0ab07a665aa897c719a10**
 - Graph: **0.20261016a**
-- Source commit: **ee2e7285c77ce60e8ab41aa94c9ac97b7c69fef3**
+- Source commit: **1c0b541cc552527e4e0c5ea58a5c168dc84351d2**
 - Reviewer, affiliation, relevant conflicts and shared dependencies:
 - Role and task exercised:
 - Question/profile/TC requirement and artifact path:
@@ -16,3 +16,7 @@
 - Agreement with maintainer disposition or remaining objection:
 
 Submit nonsensitive findings through the Framework Implementation report issue template. Sensitive reports use private vulnerability reporting. Review participation does not imply endorsement.
+
+## Disposition and unresolved objections
+
+Record the public finding identifier, affected version, reviewer objection, maintainer response and evidence, any corrective revision, and the result of a retest. Keep unresolved objections visible with their owner and next review date. For a process dispute, reference the finding in a Core RFC under the stewardship process. Identify any conflict and who can review it independently. If no independent reviewer is available, record that limitation and keep the independent decision open.

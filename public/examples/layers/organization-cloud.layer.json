@@ -3,6 +3,7 @@
   "layer": {
     "metadata": {
       "id": "example-organization-cloud-1",
+      "version": "1.1",
       "name": "Example organization \u00b7 cloud review v1.1",
       "owner": "Example organization (fictional)",
       "type": "business",

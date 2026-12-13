@@ -1,3 +1,5 @@
+import RecordReview from './RecordReview.jsx';
+import { actionNotice } from '../lib/recordReview.mjs';
 import { subjectLabel, timeLabel, typeLabel, valueLabel, dateTimeLabel, statusLabel } from '../lib/displayLabels.mjs';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BINDING_VERSION, parseBundle, validateBundle } from '../vendor/tensor-core/index.mjs';
@@ -45,7 +47,7 @@ function EntryCard({ entry, questions, entriesById, onInspect }) {
   const refs = { entriesById, questions, onInspect };
   const question = entry.type === 'QuestionInstance' ? questions.get(questionKey(entry.definitionRef, entry.questionId)) : null;
   return <article className="tensor-panel il-entry">
-    <div className="il-entry-top"><span className="il-eyebrow">{typeLabel(entry.type)}</span><Status value={entry.outcome || entry.stage || entry.availability || entry.status}>{statusLabel(asText(entry.outcome || entry.stage || entry.availability || entry.status || 'recorded'))}</Status></div>
+    <div className="il-entry-top"><span className="il-eyebrow">{typeLabel(entry.type)}</span><Status value={entry.outcome || entry.stage || entry.availability || entry.status}>{entry.type === 'ActionRecord' && 'Reported · '}{statusLabel(asText(entry.outcome || entry.stage || entry.availability || entry.status || 'recorded'))}</Status></div>
     <h3>{question?.prompt ? asText(question.prompt) : entryTitle(entry, { questions, entriesById })}</h3>
     <p className="il-attribution">{attributionLabel(entry, entriesById)}<span aria-hidden="true"> · </span><time>{dateTimeLabel(entry.recordedAt || 'Recorded time unspecified')}</time></p>
     {entry.type === 'QuestionInstance' && <>
@@ -71,7 +73,7 @@ function EntryCard({ entry, questions, entriesById, onInspect }) {
       {Array.isArray(entry.reviewedEntryIds) && <><p className="il-field-label">Reviews these historical entries</p><ReferenceList ids={entry.reviewedEntryIds} {...refs} /></>}
       <ReferenceList ids={entry.policyStatus?.policyRefIds} {...refs} /><ReferenceList ids={entry.authorityStatus?.authorityRefIds} {...refs} />
     </>}
-    {entry.type === 'ActionRecord' && <><dl className="il-fields"><Field label="Operation subject" value={entry.operationSubject} /><Field label="Event time" value={entry.eventTime} /><Field label="Reported result" value={entry.result} /></dl>{entry.decisionId && <><p className="il-field-label">Related decision</p><EntryReference id={entry.decisionId} {...refs} /></>}<p className="il-caption">Action stages are attributed reports. Execution and authorization are managed by the surrounding system.</p></>}
+    {entry.type === 'ActionRecord' && <><p><strong>{actionNotice(entry.stage)}</strong></p><dl className="il-fields"><Field label="Operation subject" value={entry.operationSubject} /><Field label="Event time" value={entry.eventTime} /><Field label="Reported result" value={entry.result} /></dl>{entry.decisionId && <><p className="il-field-label">Related decision</p><EntryReference id={entry.decisionId} {...refs} /></>}<p className="il-caption">Action stages are attributed reports. Execution and authorization are managed by the surrounding system.</p></>}
     {entry.type === 'Actor' && <dl className="il-fields"><Field label="Actor kind" value={entry.kind} /><Field label="Asserted identity status" value={entry.identityStatus} /></dl>}
     {entry.type === 'PolicyReference' && <dl className="il-fields"><Field label="Version" value={entry.version} /><Field label="Effective time" value={entry.effectiveTime} /><Field label="Applicable scope" value={entry.applicableScope} /><Field label="Conditions" value={entry.conditions} /><Field label="Access limitation" value={entry.locatorAbsentReason} /></dl>}
     {entry.type === 'AuthorityAssertion' && <><dl className="il-fields"><Field label="Scope" value={entry.scope} /><Field label="Claimed validity" value={entry.validityStatus} /><Field label="Receiver verification" value={entry.receiverLocalVerification} /></dl><p className="il-field-label">Claimed issuer and grantee</p><ReferenceList ids={[entry.issuerId, entry.granteeId].filter(Boolean)} {...refs} /><p className="il-field-label">Asserted basis</p><ReferenceList ids={entry.basisReferences} {...refs} /><p className="il-caption">This is a recorded authority claim; local permission checks remain separate.</p></>}
@@ -82,17 +84,17 @@ function EntryCard({ entry, questions, entriesById, onInspect }) {
   </article>;
 }
 
-function ValidationReport({ report, onDownload }) {
+function ValidationReport({ bundle, report, onInspect, onDownload }) {
   const [checkPage, setCheckPage] = useState(0);
   useEffect(() => setCheckPage(0), [report]);
   const summary = summarizeValidation(report);
   const checks = Array.isArray(report?.checks) ? report.checks : [];
   const ordered = [...checks].sort((a, b) => ({ fail: 0, indeterminate: 1, notRun: 2, pass: 3 }[a.status] ?? 4) - ({ fail: 0, indeterminate: 1, notRun: 2, pass: 3 }[b.status] ?? 4));
   return <section className="tensor-panel il-validation" aria-labelledby="il-validation-title">
-    <div className="il-validation-heading"><div><p className="il-eyebrow">Local validation</p><h2 id="il-validation-title">{summary.title}</h2></div><Status value={report.status}>{report.status}</Status></div>
+    <div className="il-validation-heading"><div><p className="il-eyebrow">Local validation</p><h2 id="il-validation-title">{summary.title}</h2></div><Status value={report.status}>Record · {report.status}</Status></div>
     <p>{summary.description}</p>
     <p className="il-check-counts">{summary.counts.pass} passed · {summary.counts.fail} failed · {summary.counts.indeterminate} indeterminate{summary.counts.notRun ? ` · ${summary.counts.notRun} not run` : ''}</p>
-    <p className="il-caption">Reference checks cover the candidate binding. Evidence quality and actual authority are assessed separately.</p>
+    <RecordReview report={report} bundle={bundle} onInspect={onInspect} />
     <details className="il-checks" open={report.status !== 'pass'}><summary>Inspect {checks.length} check results</summary><p className="il-caption">Failures and indeterminate checks appear first. {checks.length > 50 ? `Showing ${checkPage * 50 + 1}–${Math.min((checkPage + 1) * 50, checks.length)} of ${checks.length}.` : ''}</p><ol>{ordered.slice(checkPage * 50, (checkPage + 1) * 50).map((check, index) => <li key={`${check.id}-${index}`}><div><Status value={check.status}>{asText(check.status)}</Status><strong>{asText(check.id)}</strong>{check.requirement && <span className="il-requirement">{asText(check.requirement)}</span>}</div><p>{asText(check.message)}</p>{check.path && <code>{asText(check.path)}</code>}</li>)}</ol>{checks.length > 50 && <div className="il-pagination"><button type="button" className="btn btn-secondary" disabled={checkPage === 0} onClick={() => setCheckPage((value) => value - 1)}>Previous checks</button><button type="button" className="btn btn-secondary" disabled={(checkPage + 1) * 50 >= checks.length} onClick={() => setCheckPage((value) => value + 1)}>Next checks</button></div>}</details>
     <details className="il-checks"><summary>Validation scope and complete report</summary><p className="il-caption">{asText(report.scope?.claims)}</p><JsonDetails value={report.scope} label="Claims and exclusions" /><JsonDetails value={report} label="Machine-readable report" /></details>
     <button type="button" className="il-text-button" onClick={onDownload}>Download validation report ↓</button>
@@ -255,7 +257,7 @@ export default function InvestigationLab() {
 
     {bundle && <>
       <section className="tensor-panel il-workspace-bar" aria-label="Open bundle"><div><span className="il-eyebrow">{source.kind === 'synthetic' ? 'Illustrative reference case' : 'Imported record · assertions unverified'}</span><h2>{source.label}</h2><p>{asText(bundle.record?.scope?.purpose || 'No readable scope purpose supplied.')}</p></div><div className="il-workspace-actions"><button type="button" className="btn btn-secondary" disabled={busy || !ready} onClick={() => runOperation(async (ticket) => { const result = await validateBundle(bundle, { maxBytes: MAX_BUNDLE_BYTES }); if (ticket === operation.current) { setReport(result); setNotice(summarizeValidation(result).title); } })}>Run checks again</button><button type="button" className="btn btn-primary" onClick={() => { try { download(serializeForLab(bundle), downloadName(bundle)); } catch (caught) { setError(caught instanceof Error ? caught.message : 'Export failed.'); } }}>Download bundle ↓</button></div></section>
-      {report && <ValidationReport report={report} onDownload={() => download(JSON.stringify(report, null, 2), downloadName(bundle, 'validation'))} />}
+      {report && <ValidationReport bundle={bundle} report={report} onInspect={inspectEntry} onDownload={() => download(JSON.stringify(report, null, 2), downloadName(bundle, 'validation'))} />}
       <div className="tensor-panel il-workbench">
         <nav className="il-sections" aria-label="Investigation sections">{SECTIONS.filter(item=>item.id!=='walkthrough'||bundle.record?.metadata?.walkthrough?.format==='tensor-example-walkthrough').map((item) => <button type="button" key={item.id} className={section === item.id ? 'is-active' : ''} aria-current={section === item.id ? 'page' : undefined} onClick={() => showSection(item.id)}><span>{item.label}</span>{!['overview', 'graph', 'walkthrough'].includes(item.id) && <span className="il-count">{item.id === 'all' || item.id === 'history' ? entries.length : (groups[item.id]?.length || 0)}</span>}</button>)}<p>Entries retain attribution and revision history.</p></nav>
         <section className="il-content" ref={contentRef} tabIndex={-1} aria-label={SECTIONS.find((item) => item.id === section)?.label || 'Record contents'}>
