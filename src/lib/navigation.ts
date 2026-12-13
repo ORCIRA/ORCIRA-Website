@@ -1,11 +1,19 @@
 export const navigation = [
-  { title: 'Start here', url: '/start/' },
-  { title: 'Core', url: '/core/' },
+  { title: 'How it works', url: '/start/' },
+  { title: 'Cases', url: '/investigations/' },
   { title: 'Graph', url: '/graphs/' },
-  { title: 'Investigation Lab', url: '/investigation-lab/' },
-  { title: 'Implement', url: '/implement/' },
+  { title: 'Developers', url: '/implement/' },
+];
+
+export const quickLinks = [
+  { title: 'All resources', url: '/docs/' },
+  { title: 'Question catalog', url: '/questions/' },
+  { title: 'TENSOR Core', url: '/core/' },
   { title: 'Vendors & organizations', url: '/extensions/' },
-  { title: 'Resources', url: '/docs/' },
+  { title: 'Graph Studio', url: '/studio/' },
+  { title: 'Technical review', url: '/review/' },
+  { title: 'Standards relationships', url: '/standards/' },
+  { title: 'Historical archives', url: '/archives/' },
 ];
 
 export const resourceGroups = [
@@ -44,14 +52,8 @@ export const resourceGroups = [
 ];
 
 export const footerNavigation = [
-  { title: 'Start here', url: '/start/' },
   { title: 'About', url: '/about/' },
-  { title: 'Resources', url: '/docs/' },
-  { title: 'Implement', url: '/implement/' },
-  { title: 'Vendors & organizations', url: '/extensions/' },
-  { title: 'Review', url: '/review/' },
-  { title: 'Dataset', url: '/dataset/current.json' },
-  { title: 'Archives', url: '/archives/' },
+  { title: 'Documentation', url: '/docs/' },
   { title: 'Governance', url: '/governance/' },
-  { title: 'GitHub', url: 'https://github.com/tensor-standards-consortium/TENSOR-Framework' },
+  { title: 'GitHub', url: 'https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework' },
 ];

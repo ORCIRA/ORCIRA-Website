@@ -5,13 +5,13 @@ interface Props {
 
 const { variant = 'header' } = Astro.props;
 const isFooter = variant === 'footer';
-const imageSize = isFooter ? 160 : 48;
+const imageSize = 48;
 ---
 
 <a class={`brand-lockup brand-lockup--${variant}`} href="/" aria-label="TENSOR home">
   <img
     class="brand-symbol"
-    src={isFooter ? '/icons/icon-512.png' : '/icons/icon-192.png'}
+    src="/icons/tensor-layers.svg"
     width={imageSize}
     height={imageSize}
     alt=""

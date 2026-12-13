@@ -39,7 +39,7 @@ const steps = chapters.map(chapter => {
 
 <BaseLayout title={meta.title} description={meta.description} canonicalPath={meta.canonicalPath} ogType={meta.ogType} jsonLd={jsonLd} hidePageTitle>
   <PageIntro title="TENSOR in five minutes" eyebrow="Start here / One investigation">
-    <p>A shared way to ask questions, assess evidence, and carry an investigation forward—whether the work is done by a person or an agent.</p>
+    <p>Morgan signed in from an unfamiliar location. A forwarding rule appeared five minutes later. See which facts an analyst and an agent can establish together.</p>
     <div class="cta-group"><Button variant="primary" href="/investigations/soc-signin/">Follow this case in the graph <span aria-hidden="true">↗</span></Button><Button href="/investigation-lab/?case=soc-signin">Open matching Lab record <span aria-hidden="true">↗</span></Button><a href="#soc-investigation">Read the SOC investigation below ↓</a></div>
   </PageIntro>
 
@@ -47,7 +47,7 @@ const steps = chapters.map(chapter => {
     <section class="intro-section" aria-labelledby="purpose-title">
       <p class="section-kicker">The purpose</p>
       <div class="intro-copy">
-        <h2 id="purpose-title">A shared map.<br />A record of the reasoning.</h2>
+        <h2 id="purpose-title">What can the next analyst verify?</h2>
         <p>An alert identifies something to examine. TENSOR provides investigation questions and routes between them, plus a common way to record the evidence, answers, decisions, and revisions.</p>
         <p>The aim is a handoff that carries the reasoning: what was examined, what the evidence supports, and what remains unknown. It can support an existing SOC workflow, a vendor product, or an agent-assisted investigation.</p>
         <p>ATT&amp;CK describes adversary behavior; D3FEND describes defensive techniques. TENSOR focuses on the investigation’s questions and record. <a href="/standards/">Standards relationships</a> explains the proposed connections.</p>
@@ -83,7 +83,7 @@ const steps = chapters.map(chapter => {
       <p class="section-kicker">One foundation / Specialized knowledge</p>
       <div class="intro-copy"><h2 id="layers-title">The layers fit together.</h2><p>A graph is a map of questions and possible next steps. The public graph supplies shared investigation knowledge. Vendors and companies add specialized graphs above it.</p></div>
       <div class="intro-layers">
-        <Surface class="intro-actors"><h3>Humans and agents</h3><p>Work across the layers. Each assessment identifies its author; decisions retain their stated authority.</p></Surface>
+        <Surface class="intro-actors"><h3>Humans and agents</h3><p>Work across the layers. Each assessment identifies its author. Decisions retain their stated authority.</p></Surface>
         <div class="specialized-layers">
           <Surface><p class="section-kicker">Vendor graph</p><h3>How a product answers a question</h3><p>In this case: identity and mailbox queries, field meanings, and session mapping.</p></Surface>
           <Surface><p class="section-kicker">Company graph</p><h3>What the organization requires</h3><p>In this case: forwarding approval, escalation, and who can authorize a response.</p></Surface>
@@ -96,7 +96,7 @@ const steps = chapters.map(chapter => {
 
     <section class="intro-section intro-next" aria-labelledby="next-title">
       <p class="section-kicker">The next step</p>
-      <div class="intro-copy"><h2 id="next-title">Follow the same case. Explore other domains.</h2><p>This SOC example has a matching interactive graph and Core record. Additional cases follow workload identity into cloud and network activity, and an email attachment into file, host, and application activity.</p><p><a href="/investigations/">All cross-domain investigations →</a></p></div>
+      <div class="intro-copy"><h2 id="next-title">Try the case with your team.</h2><p>This SOC example has a matching interactive graph and Core record. Additional cases follow workload identity into cloud and network activity, and an email attachment into file, host, and application activity.</p><p><a href="/investigations/">All cross-domain investigations →</a></p></div>
       <div class="intro-resources">
         <ResourceCard href="/investigations/soc-signin/" title="Follow an investigation"><p>For analysts: follow this sign-in and forwarding case in Atlas or 3D, with human, agent, vendor, and company roles visible.</p><small>Same SOC case / Step-by-step</small></ResourceCard>
         <ResourceCard href="/investigation-lab/?case=soc-signin" title="Inspect a human–agent handoff"><p>For SOC teams: inspect this case’s evidence, assessments, decisions, and planned response, then export its Core bundle.</p><small>Investigation Lab / Same SOC record</small></ResourceCard>

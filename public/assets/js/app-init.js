@@ -207,17 +207,18 @@
     // Page-local presentation state. No storage, telemetry or private inputs.
     if (!document.querySelector || !window.matchMedia) return;
     const toggle = document.querySelector('[data-ambient-motion-toggle]');
-    const frame = document.querySelector('.circuit-frame');
+    const frame = document.querySelector('.circuit-frame') || document.querySelector('.layer-art');
     if (!toggle || !frame) return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let userPaused = false;
     function syncMotion() {
       const reduced = preference.matches;
       frame.dataset.ambientMotion = !reduced && !userPaused && document.visibilityState !== 'hidden' ? 'running' : 'paused';
-      toggle.hidden = false;
+      toggle.hidden = reduced && Boolean(frame.classList?.contains('layer-art'));
       toggle.disabled = reduced;
       toggle.setAttribute('aria-pressed', String(reduced || userPaused));
       toggle.textContent = reduced ? 'Background motion off' : userPaused ? 'Resume background motion' : 'Pause background motion';
+      toggle.title = toggle.textContent;
     }
     toggle.addEventListener('click', function toggleMotion() { userPaused = !userPaused; syncMotion(); });
     preference.addEventListener('change', syncMotion);

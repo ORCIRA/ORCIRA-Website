@@ -8,8 +8,10 @@ The public website and browser tools for TENSOR: a shared investigative Core for
 
 | Surface | Purpose |
 | --- | --- |
+| `/` | Select an investigation, vendor or business layer to see the corresponding question in a fictional cloud case |
+| `/investigations/` | Search reference cases by topic or domain and download their bundles and definitions |
 | `/standards/`, `/docs/`, `/governance/`, `/implement/` | Explain the proposal, implementation boundary and participation process |
-| `/investigation-lab/` | Follow the three cross-domain reference investigations, use the Core examples, or import and exchange private records |
+| `/investigation-lab/` | Replay a reference case at a specific step, use the Core examples, or import and exchange private records |
 | `/questions/` | Browse all 609 current questions, criteria, routes and citations |
 | `/studio/`, `/graphs/`, `/schemas/` | Explore the same current dataset and compose vendor/organization layers |
 | `/metrics/` | Inspect historical graph quality reports; these are not evidence of investigative effectiveness |
@@ -38,6 +40,8 @@ npm run preview
 `validate` checks artifact provenance, enforces the existing release URL policy, checks types, runs tests, builds `dist/`, and inspects every generated page's CSP hashes and JSON-LD. The full dependency audit remains a separate required CI step. Development mode does not apply Astro's production CSP; use the built preview for browser validation.
 
 Tests cover the browser integration and hosting behavior. The framework repository owns its larger Core conformance test suite. Passing these checks does not ratify the candidate or establish every founding-contract requirement.
+
+With the built preview running, `node scripts/check-home-browser.mjs` uses Playwright and Chromium to check motion controls, reduced motion, the handoff from the cloud case to the Lab, and search on desktop and mobile. Set `PLAYWRIGHT_MODULE` to the path of an external Playwright module if needed. The default preview URL is `http://127.0.0.1:4321`. Set `TENSOR_QA_BASE` to override it or `TENSOR_DESIGN_OUTPUT` to save screenshots.
 
 ## Updating Core artifacts
 

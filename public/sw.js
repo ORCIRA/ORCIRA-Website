@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tensor-pwa-v11';
+const CACHE_NAME = 'tensor-pwa-v12';
 const PRECACHE_URLS = [
   '/',
   '/offline/',
@@ -12,11 +12,11 @@ const PRECACHE_URLS = [
   '/studio/',
   '/investigation-lab/',
   '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  '/icons/tensor-192.png',
+  '/icons/tensor-512.png',
   '/assets/js/app-init.js',
-  '/assets/img/logo-tensor-icon.png',
-  '/assets/img/logo-tensor-framework.png'
+  '/icons/tensor-layers.svg',
+  '/assets/img/investigation-layers.webp'
 ];
 
 self.addEventListener('install', (event) => {

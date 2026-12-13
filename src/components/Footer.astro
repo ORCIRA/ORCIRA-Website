@@ -6,12 +6,8 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer class="footer-bar">
-  <div class="container footer-signature">
-    <Brand variant="footer" />
-    <p>Proposed cyber investigation standard<br />Public Core · Vendor and organization graphs</p>
-  </div>
   <div class="container footer-inner">
-    <p class="footer-copy">© {currentYear} TENSOR · Public standard initiative</p>
+    <Brand variant="footer" />
     <nav class="footer-nav" aria-label="Footer">
       <ul>
         {footerNavigation.map((item) => {
@@ -31,6 +27,9 @@ const currentYear = new Date().getFullYear();
         })}
       </ul>
     </nav>
-    <button class="ambient-motion-toggle" data-ambient-motion-toggle aria-pressed="false" hidden>Pause background motion</button>
+  </div>
+  <div class="container footer-meta">
+    <p class="footer-copy">© {currentYear} TENSOR Standards Consortium</p>
+    {Astro.url.pathname !== '/' && <button class="ambient-motion-toggle" data-ambient-motion-toggle aria-pressed="false" hidden>Pause background motion</button>}
   </div>
 </footer>

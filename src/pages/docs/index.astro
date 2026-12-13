@@ -5,7 +5,7 @@ import ReferenceTable from '../../components/ReferenceTable.astro';
 import { resourceGroups } from '../../lib/navigation';
 import ResourceCard from '../../components/ResourceCard.astro';
 import ContentCard from '../../components/ContentCard.astro';
-import DocumentLayout from '../../layouts/DocumentLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { absoluteUrl, seo } from '../../data/seo';
 
 const meta = seo.docs;
@@ -20,13 +20,27 @@ const jsonLd = {
 };
 ---
 
-<DocumentLayout title={meta.title} description={meta.description} canonicalPath={meta.canonicalPath} ogType={meta.ogType} jsonLd={jsonLd}>
-  <ContentCard>
-<p class="section-kicker">Resource directory</p>
-    <h2>Specification, tools, and implementation resources</h2>
-    <p>TENSOR resources cover the public investigation model, domain graphs, vendor and organization layers, and record exchange. Core 0.1.0-draft.1 is the current implementation candidate.</p>
+<BaseLayout title={meta.title} description={meta.description} canonicalPath={meta.canonicalPath} ogType={meta.ogType} jsonLd={jsonLd} hidePageTitle>
+  <div class="container directory">
+    <div class="directory-title">
+      <h1>Resources</h1>
+      <p>Find a question, build a playbook or check a record against the proposed standard.</p>
+    </div>
     <ReferenceSearch />
-    {resourceGroups.map(group => <section aria-label={group.title}><h2>{group.title}</h2><div class="resource-grid">{group.resources.map(item => <ResourceCard href={item.url} title={item.title}><p>{item.description}</p></ResourceCard>)}</div></section>)}
+    <nav class="directory-links" aria-label="Resource sections">
+      {resourceGroups.map((group,i) => <a href={`#group-${i}`}>{group.title}</a>)}
+      <a href="#reference-documents">Documents</a>
+    </nav>
+    {resourceGroups.map((group,i) => (
+      <section class="directory-group" id={`group-${i}`} aria-label={group.title}>
+        <h2>{group.title}</h2>
+        <div class="directory-items">{group.resources.map(item =>
+          <ResourceCard href={item.url} title={item.title}><p>{item.description}</p></ResourceCard>
+        )}</div>
+      </section>
+    ))}
+    <div class="document-content">
+    <ContentCard contained={false}>
     <h2 id="reference-documents">Read the reference documents</h2>
     <p>Read source documents here with section navigation. Each page links to its exact original download.</p>
     <details class="reference-document-list" open><summary>Specification, implementation and review documents</summary><ul>{documents.filter(d=>!d.historical).map(doc=><li><a href={doc.path}>{doc.title}</a></li>)}</ul></details>
@@ -44,4 +58,6 @@ const jsonLd = {
     <h2>Terms</h2>
     <dl><dt>Definition</dt><dd>A versioned question with its proposition, parameters, evidence criteria, and transitions.</dd><dt>Question instance</dt><dd>A definition applied to specific subjects and a time context.</dd><dt>Assessment</dt><dd>An attributed evaluation of a question instance. Applicable assessments use yes, no, or unknown outcomes.</dd><dt>Decision</dt><dd>A recorded selection and rationale, including applicable policy and claimed authority.</dd><dt>Bundle</dt><dd>An investigation record packaged with its exact definition artifacts for exchange.</dd><dt>Layer</dt><dd>Additional product or organization graph content above the public foundation.</dd><dt>Profile</dt><dd>A versioned set of definitions or constraints for a particular investigation context.</dd></dl>
   </ContentCard>
-</DocumentLayout>
+    </div>
+  </div>
+</BaseLayout>

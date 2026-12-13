@@ -1,0 +1,67 @@
+---
+import bundle from '../../public/investigations/v1/cloud-review.bundle.json';
+import { caseModel } from '../lib/caseInvestigations.mjs';
+
+// Short questions introduce the case. The exact definitions and selected
+// assessments stay in the Framework record linked from each answer.
+const copy = {
+  Q4: { layer: 'Investigation', question: 'Was the change recorded?',
+    reason: 'The audit event matches the tenant, resource, operation and time window.' },
+  Q9001: { layer: 'Vendor', question: 'Does the export document its gaps?',
+    reason: 'The export identifies its source and reports a collection gap after 08:50 UTC. The team can see where coverage ends.' },
+  Q9002: { layer: 'Business', question: 'Does policy require review?',
+    reason: 'The resource register is unavailable. The reviewer needs to confirm whether the bucket is in production before applying the policy.' },
+};
+const model = caseModel(bundle);
+const steps = model.frames.map((frame, index) => {
+  const source = frame.node.question.metadata.source;
+  const id = source.references[0].nodeId as keyof typeof copy;
+  if (source.relationship !== 'direct' || !copy[id]) throw new Error('Review homepage copy against the current cloud case');
+  return { id, index, key: frame.node.layerId, outcome: frame.assessment.outcome, ...copy[id] };
+});
+---
+<section id="worked-case" class="home-example" aria-labelledby="example-title">
+  <div>
+    <p class="case-index">01 / Worked case</p>
+    <h2 id="example-title">A cloud change<br />under review.</h2>
+    <p class="case-intro">A change appears in a cloud audit log. Can the team establish what happened and who needs to review it?</p>
+    <a class="home-link" href="/investigations/cloud-review/">Open full case <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="case-thread">
+    {steps.map(({id, index, key, question, layer, reason, outcome}) =>
+      <details id={`case-${key}`} name="cloud-step" open={index===0}>
+        <summary>
+          <span class="question-label"><b>{id}</b> {layer}</span>
+          <strong>{question}</strong>
+        </summary>
+        <div class="case-answer">
+          <strong data-answer={outcome}>{outcome}</strong>
+          <p>{reason}</p>
+          <a class="home-link" href={`/investigation-lab/?case=cloud-review&step=${index}`}>Inspect the record <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+    )}
+  </div>
+</section>
+
+<script>
+  const example = document.querySelector<HTMLElement>('#worked-case')!;
+  const steps = [...example.querySelectorAll('details')];
+  function revealStep(hash: string) {
+    const step = steps.find(item => '#' + item.id === hash);
+    if (!step) return;
+    step.open = true;
+    step.querySelector('summary')?.focus({ preventScroll: true });
+    step.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+  document.querySelectorAll<HTMLAnchorElement>('.layer-key').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      revealStep(link.hash);
+    });
+  });
+  window.addEventListener('hashchange', () => revealStep(location.hash));
+  revealStep(location.hash);
+</script>

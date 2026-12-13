@@ -18,12 +18,15 @@ const layeredRouteCount=original.edges.length+2;
 async function capture(options){await page.locator('footer').scrollIntoViewIfNeeded();await page.locator('footer .brand-symbol').evaluate(async image=>{image.loading='eager';await image.decode();});await page.evaluate(()=>scrollTo(0,0));return page.screenshot(options);}
 try {
  await page.goto(base+'/');
- await page.locator('.hero-text').getByRole('link',{name:'Start here · TENSOR in five minutes',exact:false}).click();
+ await page.locator('.hero-text').getByRole('link',{name:'Walk through a case'}).click();
+ await page.waitForURL(base+'/#worked-case');
+ assert.equal(await page.locator('#case-public').evaluate(element => element.open), true);
+ await page.getByRole('banner').getByRole('link',{name:'How it works'}).click();
  await page.waitForURL(base+'/start/');
  assert.match(await page.title(),/TENSOR in five minutes/);
  assert.equal(await page.getByRole('heading',{name:'TENSOR in five minutes',exact:true}).count(),1);
  assert.equal(await page.locator('astro-error-overlay, vite-error-overlay').count(),0);
- assert.equal(await page.getByRole('banner').getByRole('link',{name:'Start here',exact:true}).getAttribute('aria-current'),'page');
+ assert.equal(await page.getByRole('banner').getByRole('link',{name:'How it works',exact:true}).getAttribute('aria-current'),'page');
  assert.equal(await page.locator('.case-timeline > li').count(),5);
  assert.equal(await page.locator('.case-timeline details').count(),0,'introduction does not hide the investigation behind disclosures');
  await page.getByRole('link',{name:'Read the SOC investigation below',exact:false}).click();
@@ -49,7 +52,7 @@ try {
  await page.getByRole('button',{name:'Next case step',exact:true}).click();
  await page.waitForURL(url=>url.pathname==='/investigations/soc-signin/'&&url.searchParams.get('step')==='1');
  checks.firstTimeJourney={steps:5,words:introWords,graphExample:'soc-signin',result:'passed'};
- await page.getByRole('banner').getByRole('link',{name:'Start here',exact:true}).click();
+ await page.getByRole('banner').getByRole('link',{name:'How it works',exact:true}).click();
  for(const width of [390,320]) {
   await page.setViewportSize({width,height:844});
   await page.evaluate(()=>document.fonts.ready);
@@ -69,11 +72,13 @@ try {
  await page.screenshot({path:output+'/soc-case-first-screen.png'});
  assert.deepEqual(introductionConsole,[]);checks.introductionConsole=introductionConsole;
  await page.goto(base+'/');
- await page.getByRole('banner').getByRole('link',{name:'Resources',exact:true}).click();
+ await page.locator('.resource-menu summary').click();
+ await page.getByRole('banner').getByRole('link',{name:'All resources',exact:true}).click();
  await page.waitForURL(base+'/docs/');
  assert.equal(await page.locator('main .tensor-resource-card').count(),22);
  for(const link of await page.locator('main .tensor-resource-card').all()) assert.equal(await link.isVisible(),true);
  await capture({path:output+'/resources.png',fullPage:true});
+ await page.locator('.resource-menu summary').click();
  await page.getByRole('banner').getByRole('link',{name:'Vendors & organizations',exact:true}).click();
  await page.waitForURL(base+'/extensions/');
  await capture({path:output+'/layers.png',fullPage:true});
@@ -124,8 +129,15 @@ try {
  const nav=[];
  for(const width of [320,360,390,700,701,768,850,851,1024,1050,1051,1250,1251,1440]){
   await page.setViewportSize({width,height:width===1440?1000:844});await page.goto(base+'/');await page.evaluate(()=>document.fonts.ready);
+  const mobile = width <= 850;
+  if(mobile) await page.getByRole('button',{name:'Navigation menu'}).click();
+  await page.locator('.resource-menu summary').click();
   const measured=await page.evaluate(()=>({width:innerWidth,pageWidth:document.documentElement.scrollWidth,links:[...document.querySelectorAll('.header-nav a')].map(a=>{const r=a.getBoundingClientRect();return{text:a.textContent.trim(),left:r.left,right:r.right};})}));
-  assert.equal(measured.links.length,7);assert.ok(measured.pageWidth<=width);assert.ok(measured.links.every(l=>l.left>=0&&l.right<=width));nav.push(measured);
+  assert.equal(measured.links.length,12);assert.ok(measured.pageWidth<=width);assert.ok(measured.links.every(l=>l.left>=0&&l.right>l.left&&l.right<=width));nav.push(measured);
+  await page.keyboard.press('Escape');
+  if (mobile) await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.resource-menu').evaluate(menu=>menu.open), false);
+  assert.equal(await page.locator('.header-nav').isVisible(), !mobile);
   if([320,390,1440].includes(width))await capture({path:output+`/home-${width}.png`,fullPage:true});
  }
  checks.navigationBreakpoints=nav;

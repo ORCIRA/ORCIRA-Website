@@ -1,4 +1,6 @@
 ---
+import KnowledgeField from '../../components/KnowledgeField.astro';
+import '../../styles/knowledge-field.css';
 import ContentCard from '../../components/ContentCard.astro';
 import DocumentLayout from '../../layouts/DocumentLayout.astro';
 import { absoluteUrl, seo } from '../../data/seo';
@@ -20,6 +22,7 @@ const jsonLd = {
     <h2>Purpose and scope</h2>
     <p>TENSOR is a public standard initiative for cyber investigations. Its shared model represents questions, evidence references, assessments, decisions, and revisions so an investigation can be understood and continued across people, agents, organizations, and tools.</p>
     <p>The scope includes incident response, threat hunting, digital forensics, identity, host, network, cloud, email, application, file, and AI-system investigations.</p>
+    <KnowledgeField />
     <h2>Public foundation, specialized implementations</h2>
     <p>The public Core defines the investigation model. Public graphs and profiles supply shared technical questions and evidence criteria. Vendor and organization graphs add product knowledge, local policy, integrations, and operational workflow.</p>
     <p>The shared model is independent of a particular interface, model provider, storage system, or execution engine. <a href="/extensions/">The layering guide</a> describes these responsibilities and includes a working example.</p>

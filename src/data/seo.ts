@@ -9,7 +9,7 @@ export interface RouteSeo {
 export const seo = {
   home: {
     title: 'TENSOR | Proposed Standard for Cyber Investigations',
-    description: 'Public investigation knowledge and a shared Core for human and agent records, with vendor and organization graphs above the same foundation. Core is an implementation candidate.',
+    description: 'Follow a cyber investigation from the first question to handoff. TENSOR helps people and agents reuse procedures and record the evidence behind each decision.',
     canonicalPath: '/',
     ogType: 'website',
   },

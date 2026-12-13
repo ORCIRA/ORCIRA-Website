@@ -15,7 +15,7 @@ async function caseReady(){await page.locator('[data-case-ready=true]').waitFor(
 async function selected(){return new URL(page.url()).searchParams.get('entry');}
 try{
  await load('/');
- const primary=page.locator('.hero-text').getByRole('link',{name:/Start here · TENSOR in five minutes/});
+ const primary=page.locator('.hero-text').getByRole('link',{name:/Walk through a case/});
  const hero=await primary.boundingBox();assert.ok(hero.y>=0&&hero.y+hero.height<=720,JSON.stringify(hero));
  await page.screenshot({path:output+'/home-720.png'});checks.compactHome='passed';
  await load('/studio/');await page.waitForFunction(()=>document.querySelector('#total-nodes')?.textContent==='609');
