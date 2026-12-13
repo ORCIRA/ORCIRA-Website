@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tensor-pwa-v13';
+const CACHE_NAME = 'orcira-pwa-v14';
 const PRECACHE_URLS = [
   '/',
   '/offline/',
@@ -143,8 +143,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Let the browser request byte ranges and stream the optional films.
-  if (url.pathname.startsWith('/assets/motion/')) return;
+  // Let the browser request byte ranges and stream optional video and audio.
+  if (url.pathname.startsWith('/assets/motion/') || url.pathname.startsWith('/assets/audio/')) return;
 
   // Mutable public dataset paths must never fall back to a previous dataset.
   // Historical releases and ordinary reading pages retain their offline policy.

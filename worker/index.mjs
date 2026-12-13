@@ -9,19 +9,19 @@ const REMOTE_JSON_MAX_BYTES = 2_000_000;
 
 const DEFAULT_RELEASE_ALLOWED_HOSTS = [
   'raw.githubusercontent.com',
-  'tensor-standards-consortium.github.io',
-  'tensor-standards-consortium.org',
+  'orcira.github.io',
+  'orcira.org',
 ];
 const DEFAULT_RELEASE_PATH_PREFIXES = new Map([
   [
     'raw.githubusercontent.com',
     [
-      '/tensor-standards-consortium/tensor-framework/main/releases/',
-      '/tensor-standards-consortium/tensor-framework/master/releases/',
+      '/ORCIRA/ORCIRA-Framework/main/releases/',
+      '/ORCIRA/ORCIRA-Framework/master/releases/',
     ],
   ],
-  ['tensor-standards-consortium.github.io', ['/TENSOR-Framework/releases/']],
-  ['tensor-standards-consortium.org', ['/assets/releases/', '/releases/']],
+  ['orcira.github.io', ['/ORCIRA-Framework/releases/']],
+  ['orcira.org', ['/assets/releases/', '/releases/']],
 ]);
 const SAME_ORIGIN_RELEASE_PATH_PREFIXES = ['/assets/releases/', '/releases/'];
 
@@ -29,19 +29,19 @@ const REMOTE_MANIFEST_SOURCES = [
   {
     name: 'Framework repo (raw main)',
     manifestUrl:
-      'https://raw.githubusercontent.com/tensor-standards-consortium/tensor-framework/main/releases/manifest.json',
-    rootUrl: 'https://raw.githubusercontent.com/tensor-standards-consortium/tensor-framework/main/',
+      'https://raw.githubusercontent.com/ORCIRA/ORCIRA-Framework/main/releases/manifest.json',
+    rootUrl: 'https://raw.githubusercontent.com/ORCIRA/ORCIRA-Framework/main/',
   },
   {
     name: 'Framework repo (raw master)',
     manifestUrl:
-      'https://raw.githubusercontent.com/tensor-standards-consortium/tensor-framework/master/releases/manifest.json',
-    rootUrl: 'https://raw.githubusercontent.com/tensor-standards-consortium/tensor-framework/master/',
+      'https://raw.githubusercontent.com/ORCIRA/ORCIRA-Framework/master/releases/manifest.json',
+    rootUrl: 'https://raw.githubusercontent.com/ORCIRA/ORCIRA-Framework/master/',
   },
   {
     name: 'Framework Pages',
-    manifestUrl: 'https://tensor-standards-consortium.github.io/TENSOR-Framework/releases/manifest.json',
-    rootUrl: 'https://tensor-standards-consortium.github.io/TENSOR-Framework/',
+    manifestUrl: 'https://orcira.github.io/ORCIRA-Framework/releases/manifest.json',
+    rootUrl: 'https://orcira.github.io/ORCIRA-Framework/',
   },
 ];
 

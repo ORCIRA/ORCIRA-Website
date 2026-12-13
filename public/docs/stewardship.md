@@ -14,7 +14,7 @@ The project owner explicitly accepted these bootstrap roles on October 11, 2026 
 
 ## Independence and disclosure
 
-TENSOR remains a public standard initiative for all cyber investigations, usable by humans and agents. Vendor and business layers sit above Core. Long-term accounts, branding, contacts and stewardship belong to TENSOR rather than a founder's employer, consultancy or commercial product. Temporary support creates no continuing affiliation or ownership right.
+ORCIRA (formerly TENSOR) remains a public standard initiative for all cyber investigations, usable by humans and agents. Vendor and business layers sit above Core. Long-term accounts, branding, contacts and stewardship belong to TENSOR rather than a founder's employer, consultancy or commercial product. Temporary support creates no continuing affiliation or ownership right.
 
 All three operational roles currently concentrate in one founder. The author and reviewer of a change must not be counted as independent merely because different tools or agents were used. No external reviews, partnerships or representative governance are claimed. The steward's project affiliation is TENSOR Standards Consortium.
 
@@ -26,9 +26,9 @@ This records the founder's stated interests in TENSOR. It is not a blanket decla
 
 ## Contact, findings and escalation
 
-- Public, nonsensitive technical findings: use the Framework [Implementation report](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/issues/new?template=implementation-report.yml) template. Cite the review ID and pinned artifact.
-- Process proposals, disagreement or escalation: use a [Core RFC](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/issues/new?template=core-rfc.yml), referencing the original finding. The convenor is accountable for recording a response; no response-time guarantee is offered.
-- Vulnerabilities or sensitive reports: use [private vulnerability reporting](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/security/advisories/new). See [SECURITY.md](../SECURITY.md). Reports reach repository administrators; there is no independent or staffed response service claimed.
+- Public, nonsensitive technical findings: use the Framework [Implementation report](https://github.com/ORCIRA/ORCIRA-Framework/issues/new?template=implementation-report.yml) template. Cite the review ID and pinned artifact.
+- Process proposals, disagreement or escalation: use a [Core RFC](https://github.com/ORCIRA/ORCIRA-Framework/issues/new?template=core-rfc.yml), referencing the original finding. The convenor is accountable for recording a response; no response-time guarantee is offered.
+- Vulnerabilities or sensitive reports: use [private vulnerability reporting](https://github.com/ORCIRA/ORCIRA-Framework/security/advisories/new). See [SECURITY.md](../SECURITY.md). Reports reach repository administrators; there is no independent or staffed response service claimed.
 - A dispute involving the sole steward cannot receive an independent internal appeal today. Keep the objection open and visible, and seek a consenting external reviewer before claiming independent resolution.
 
 The [review process](review-process.md) records finding handling and preserves dissent. No dedicated mailbox is claimed or invented.

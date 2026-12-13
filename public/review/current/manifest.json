@@ -1,8 +1,8 @@
 {
   "format": "tensor-current-review-package",
   "manifestVersion": 1,
-  "sourceRepository": "https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework",
-  "sourceCommit": "1c0b541cc552527e4e0c5ea58a5c168dc84351d2",
+  "sourceRepository": "https://github.com/ORCIRA/ORCIRA-Framework",
+  "sourceCommit": "5afe3b4bfcfa964e4a1584ccc34b168fe3e6a563",
   "dataset": {
     "id": "urn:tensor:dataset:sha256:b70e55f518abdbbe922dd51c9cf5e198780aedf5f6a0ab07a665aa897c719a10",
     "graphVersion": "0.20261016a",
@@ -19,8 +19,8 @@
   "scope": "The current public dataset, identical for implementers, visitors and reviewers. Generated review/current packaging is excluded from its own source archive.",
   "archive": {
     "path": "source.tar.gz",
-    "bytes": 3582665,
-    "sha256": "ffb20086fc6d2f8d44c70feeea75d2c21db9c5905fb3741ba4d4e0376e10cb39"
+    "bytes": 3582868,
+    "sha256": "5cea939c5c211d91d1b29d33429af1e01f8cda7ea14136438c44449be4a4cb28"
   },
   "files": [
     {
@@ -85,18 +85,18 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 830,
-      "sha256": "3a6b4da5f27b617227e1647440b001b5e24221063be8c4913ee2d024dbc65138"
+      "bytes": 889,
+      "sha256": "ed5901f3f4f123fd78228cd458d3380a625cc258d264f32fb2195c4eedfacc9c"
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 3950,
-      "sha256": "8f1eced214899af18b6c00632c86880e4f6525d1c193a3666c8a5ce2a3948ef7"
+      "bytes": 4203,
+      "sha256": "ebb7eac5908f63d39dc47401b905ac55cc814e625a467aaeaf3c15a08da2d710"
     },
     {
       "path": "GOVERNANCE.md",
-      "bytes": 3591,
-      "sha256": "f70c9a61e7f8be04433e43d87a955c269a9d3a7891832971d79ceebfd125ba47"
+      "bytes": 3570,
+      "sha256": "2a5253a22cb3e32a1fa246c2b30747e43fb0f2a52dcee5cc788d54a18e2928af"
     },
     {
       "path": "LICENSE",
@@ -105,13 +105,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 8980,
-      "sha256": "f531dcdc30ab64184606c25b81879085e75ed0e94e093cb0b6e4753147c92724"
+      "bytes": 9421,
+      "sha256": "80186167625faeb0a4b68022b3d4aaf7e45ebf31130f54fdd78c6f33f1499c05"
     },
     {
       "path": "SECURITY.md",
-      "bytes": 2054,
-      "sha256": "220b3db8d2c12f64638f13d744ef13945089d4e6e7db8e57e078d787a433c65a"
+      "bytes": 2033,
+      "sha256": "deb6b6038930a5941760e048d762f8cd2983f91a00e0603bdbc4db3b37462519"
     },
     {
       "path": "core/v0.1.0-draft.1/README.md",
@@ -226,7 +226,7 @@
     {
       "path": "docs/adoption-plan.md",
       "bytes": 4137,
-      "sha256": "fe7b7c9c4a46d82828aa78509048cf55b989fddf333b40f446d87a82b289679f"
+      "sha256": "73c34f006670d34a899d12eb3a29190514c5109cb8dfdafe5b7978cc25e2b7e8"
     },
     {
       "path": "docs/adr-001-candidate-json-binding.md",
@@ -240,8 +240,8 @@
     },
     {
       "path": "docs/legacy-migration.md",
-      "bytes": 3302,
-      "sha256": "df596980868403608463aeee64c231a0d324d25fcdc043b7dc0697d975197684"
+      "bytes": 3281,
+      "sha256": "6c9f11dfffdece8f7730101c5ce52a05122408fd72e2caea466510c19b64e9ec"
     },
     {
       "path": "docs/next-stage-plan.md",
@@ -255,8 +255,8 @@
     },
     {
       "path": "docs/review-process.md",
-      "bytes": 3570,
-      "sha256": "17a0a709d04095b77ac5b766a3e8fd94bdba1a98dbafb589ee1639ac4b6f954a"
+      "bytes": 3549,
+      "sha256": "156df461672fdcfcb44842fa2d9cb9106b73532027173787a46aa6ca0ad0b639"
     },
     {
       "path": "docs/reviewer-packet.md",
@@ -265,8 +265,8 @@
     },
     {
       "path": "docs/stewardship.md",
-      "bytes": 5230,
-      "sha256": "130207c42bc4ae4bd3a56d2d353872517cd84888e1bb9c86a2d9273971536b17"
+      "bytes": 5185,
+      "sha256": "743f20556621d69405f4b579320d94f9f94e5d43c77cbd309590c73cd64cb792"
     },
     {
       "path": "drafts/core/ENTRY-REVIEW.md",
@@ -850,8 +850,8 @@
     },
     {
       "path": "examples/investigations/v1/README.md",
-      "bytes": 6156,
-      "sha256": "0a7ded1a47501d5c31623ec4e6aee0a7382be111cd1adec7f13fc0022b76e07a"
+      "bytes": 6135,
+      "sha256": "2fc6a0f98a248e829ed68f1162235d0823671105c71929aa7846d8ed19014a52"
     },
     {
       "path": "examples/investigations/v1/attachment-host-tool.bundle.json",
@@ -951,7 +951,7 @@
     {
       "path": "package-lock.json",
       "bytes": 3102,
-      "sha256": "a26f325ffa65898e7d33d65ae747cb3552bf084b4b5d6ffad73e61dca59a7b5b"
+      "sha256": "3d25815134660c4c6cdd9b73d8244401a4e317cf4dba96dd4bee7e809b94f1c0"
     },
     {
       "path": "package.json",
@@ -990,18 +990,18 @@
     },
     {
       "path": "proposals/founding-core-v0.1.0/06-change-and-decision-register.md",
-      "bytes": 7132,
-      "sha256": "3cfe895403def1707998a94eb74a90ac4d0ff808309a564e7e1fbf22b57a5380"
+      "bytes": 6932,
+      "sha256": "fb470fa9ddf0c40a575e5ceda2afa2f2748a57a1311568bd154546215e82ebee"
     },
     {
       "path": "proposals/founding-core-v0.1.0/README.md",
-      "bytes": 4147,
-      "sha256": "87dac85938e45dd1ff3fd9f85c7ef4617d31edc5f659c567321e6e4f8c522aee"
+      "bytes": 3947,
+      "sha256": "76888f626c32ffc78f66c0b0266784b5e3e98d82002d06cffa6d4b3216b8853f"
     },
     {
       "path": "proposals/founding-core-v0.1.0/VALIDATION.md",
-      "bytes": 2733,
-      "sha256": "f3803daae7484dc06d78d38b25229929fe1038a147066365928ebfc2e105959a"
+      "bytes": 2583,
+      "sha256": "60d13bbf65d65a3fead1480b5e1d987d72b0069948f777ea4043135900a26944"
     },
     {
       "path": "proposals/founding-core-v0.1.0/architecture.mmd",
@@ -1275,8 +1275,8 @@
     },
     {
       "path": "review/templates/README.md",
-      "bytes": 3559,
-      "sha256": "cb0ee6fba3d9feb9cc0f6437d32e15ca074bac123ca4091dc6be76e08c3e81bc"
+      "bytes": 3538,
+      "sha256": "b21092d56c18cda77dcf0aaef7817ab48015e744c1283f80f98d7a2d76c2d375"
     },
     {
       "path": "review/templates/review-form.md",
@@ -1291,7 +1291,7 @@
     {
       "path": "review/templates/walkthrough.md",
       "bytes": 3646,
-      "sha256": "b7887692b01c5fd89b8098527793a75ae0988b7688975261221762928cf50c21"
+      "sha256": "228361900ff6efdbad72d40744663fc90af769c584a33be3c8674cb30a42030e"
     },
     {
       "path": "scripts/audit_graph_coverage.py",
@@ -1305,8 +1305,8 @@
     },
     {
       "path": "scripts/build_current_review.py",
-      "bytes": 4437,
-      "sha256": "87f6516bd59b7cbce14bd1941b3e3c4c657f9160ec6ffbb7472d4ef5969a02f2"
+      "bytes": 4416,
+      "sha256": "75ce6c1604023b6e1aa05c6002616743f6af639484dc2003e631dd4f5cd88fe3"
     },
     {
       "path": "scripts/build_dataset.mjs",

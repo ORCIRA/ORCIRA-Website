@@ -1,25 +1,25 @@
 import { fetchApiJson } from './runtimeApi';
 
 const FRAMEWORK_RELEASE_ROOTS = [
-  'https://raw.githubusercontent.com/tensor-standards-consortium/tensor-framework/main/',
-  'https://raw.githubusercontent.com/tensor-standards-consortium/tensor-framework/master/',
-  'https://tensor-standards-consortium.github.io/TENSOR-Framework/',
+  'https://raw.githubusercontent.com/ORCIRA/ORCIRA-Framework/main/',
+  'https://raw.githubusercontent.com/ORCIRA/ORCIRA-Framework/master/',
+  'https://orcira.github.io/ORCIRA-Framework/',
 ];
 const DEFAULT_RELEASE_ALLOWED_HOSTS = [
   'raw.githubusercontent.com',
-  'tensor-standards-consortium.github.io',
-  'tensor-standards-consortium.org',
+  'orcira.github.io',
+  'orcira.org',
 ];
 const DEFAULT_RELEASE_PATH_PREFIXES = new Map([
   [
     'raw.githubusercontent.com',
     [
-      '/tensor-standards-consortium/tensor-framework/main/releases/',
-      '/tensor-standards-consortium/tensor-framework/master/releases/',
+      '/ORCIRA/ORCIRA-Framework/main/releases/',
+      '/ORCIRA/ORCIRA-Framework/master/releases/',
     ],
   ],
-  ['tensor-standards-consortium.github.io', ['/TENSOR-Framework/releases/']],
-  ['tensor-standards-consortium.org', ['/assets/releases/', '/releases/']],
+  ['orcira.github.io', ['/ORCIRA-Framework/releases/']],
+  ['orcira.org', ['/assets/releases/', '/releases/']],
 ]);
 const SAME_ORIGIN_RELEASE_PATH_PREFIXES = ['/assets/releases/', '/releases/'];
 const REPORT_TYPES = new Set(['math-assurance', 'graph-quality', 'coverage-matrix']);

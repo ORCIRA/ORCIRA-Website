@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
-const site = process.env.SITE_URL || 'https://tensor-standards.pages.dev';
+const site = process.env.SITE_URL || 'https://orcira.org';
 
 export default defineConfig({
   site,
@@ -16,7 +16,7 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data: blob:",
         "font-src 'self' https://fonts.gstatic.com data:",
-        "connect-src 'self' https://tensor-standards-consortium.org https://raw.githubusercontent.com https://tensor-standards-consortium.github.io",
+        "connect-src 'self' https://orcira.org https://raw.githubusercontent.com https://orcira.github.io",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",

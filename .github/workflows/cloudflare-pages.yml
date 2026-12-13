@@ -34,7 +34,7 @@ jobs:
           node-version-file: '.node-version'
           cache: npm
 
-      - name: Require dedicated TENSOR production configuration
+      - name: Require dedicated ORCIRA production configuration
         env:
           SITE_URL: ${{ vars.TENSOR_SITE_URL }}
           TENSOR_CLOUDFLARE_ACCOUNT_ID: ${{ vars.TENSOR_CLOUDFLARE_ACCOUNT_ID }}
@@ -44,12 +44,13 @@ jobs:
           node --input-type=module <<'NODE'
           const required = ['TENSOR_CLOUDFLARE_ACCOUNT_ID', 'TENSOR_CLOUDFLARE_PROJECT_NAME', 'TENSOR_CLOUDFLARE_API_TOKEN', 'SITE_URL'];
           for (const name of required) {
-            if (!process.env[name]?.trim()) throw new Error(`Missing dedicated TENSOR production configuration: ${name}`);
+            if (!process.env[name]?.trim()) throw new Error(`Missing dedicated ORCIRA production configuration: ${name}`);
           }
           if (!/^[a-f0-9]{32}$/i.test(process.env.TENSOR_CLOUDFLARE_ACCOUNT_ID)) throw new Error('Invalid TENSOR_CLOUDFLARE_ACCOUNT_ID');
           if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(process.env.TENSOR_CLOUDFLARE_PROJECT_NAME)) throw new Error('Invalid TENSOR_CLOUDFLARE_PROJECT_NAME');
           const site = new URL(process.env.SITE_URL);
           if (site.protocol !== 'https:' || site.username || site.password || site.port || site.search || site.hash || site.pathname !== '/') throw new Error('TENSOR_SITE_URL must be an HTTPS origin without credentials, port, path, query or fragment');
+          if (process.env.TENSOR_CLOUDFLARE_PROJECT_NAME !== 'orcira' || site.origin !== 'https://orcira.org') throw new Error('Deploy the website only to the orcira project at https://orcira.org');
           NODE
 
       - name: Install dependencies

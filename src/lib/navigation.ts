@@ -8,7 +8,7 @@ export const navigation = [
 export const quickLinks = [
   { title: 'All resources', url: '/docs/' },
   { title: 'Question catalog', url: '/questions/' },
-  { title: 'TENSOR Core', url: '/core/' },
+  { title: 'ORCIRA Core', url: '/core/' },
   { title: 'Vendors & organizations', url: '/extensions/' },
   { title: 'Graph Studio', url: '/studio/' },
   { title: 'Technical review', url: '/review/' },
@@ -18,12 +18,12 @@ export const quickLinks = [
 
 export const resourceGroups = [
   { title: 'Start here', resources: [
-    { title: 'TENSOR in five minutes', url: '/start/', description: 'One SOC investigation, the shared model, and how human, agent, vendor, and company roles fit together.' },
+    { title: 'ORCIRA in five minutes', url: '/start/', description: 'One SOC investigation, the shared model, and how human, agent, vendor, and company roles fit together.' },
   ] },
   { title: 'Specification', resources: [
-    { title: 'TENSOR Core', url: '/core/', description: 'Investigation model, contract, binding, and reference cases.' },
+    { title: 'ORCIRA Core', url: '/core/', description: 'Investigation model, contract, binding, and reference cases.' },
     { title: 'JSON Schemas', url: '/schemas/', description: 'Versioned schemas for bundles, definitions, records, and published graphs.' },
-    { title: 'Standards relationships', url: '/standards/', description: 'TENSOR alongside ATT&CK, D3FEND, ATLAS, CASE/UCO, and related standards.' },
+    { title: 'Standards relationships', url: '/standards/', description: 'ORCIRA alongside ATT&CK, D3FEND, ATLAS, CASE/UCO, and related standards.' },
     { title: 'Human and agent investigations', url: '/ai-reliability/', description: 'Attribution, assessment history, policy, and authority across mixed teams.' },
   ] },
   { title: 'Implementation', resources: [
@@ -47,7 +47,7 @@ export const resourceGroups = [
     { title: 'Historical archives', url: '/archives/', description: 'Earlier graph releases and review snapshots preserved for citation.' },
     { title: 'Governance', url: '/governance/', description: 'Current stewardship, proposed governance, and public decision process.' },
     { title: 'Contributions', url: '/contribute/', description: 'Question reviews, implementation reports, mappings, and proposals.' },
-    { title: 'About TENSOR', url: '/about/', description: 'Purpose, scope, public foundation, and project status.' },
+    { title: 'About ORCIRA', url: '/about/', description: 'Purpose, scope, public foundation, and project status.' },
   ] },
 ];
 
@@ -55,5 +55,5 @@ export const footerNavigation = [
   { title: 'About', url: '/about/' },
   { title: 'Documentation', url: '/docs/' },
   { title: 'Governance', url: '/governance/' },
-  { title: 'GitHub', url: 'https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework' },
+  { title: 'GitHub', url: 'https://github.com/ORCIRA/ORCIRA-Framework' },
 ];

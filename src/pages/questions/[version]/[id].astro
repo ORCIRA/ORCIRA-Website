@@ -24,7 +24,7 @@ const digest = archive ? previous?PREVIOUS_SHA256:LEGACY_SHA256 : dataset.files.
 const download = archive ? previous?PREVIOUS_DOWNLOAD:LEGACY_DOWNLOAD : dataset.graph;
 const context = questionContext(question, evidence, data.entryNodeIds.includes(question.id));
 const relatedProfiles = archive ? [] : Object.entries(profiles.profiles).filter(([id]) => Object.hasOwn(profileDefinitions.profiles[id as keyof typeof profileDefinitions.profiles], question.id));
-const citationUrl = new URL(pathFor(question.id),Astro.site || 'https://tensor-standards.pages.dev/').toString();
+const citationUrl = new URL(pathFor(question.id),Astro.site || 'https://orcira.org/').toString();
 ---
 <DocumentLayout title={archive ? `Archived · ${question.label}` : question.label} description={archive ? `Historical graph ${data.version}: ${question.text}` : question.text} canonicalPath={pathFor(question.id)}>
   <ContentCard as="article">
@@ -46,7 +46,7 @@ const citationUrl = new URL(pathFor(question.id),Astro.site || 'https://tensor-s
     {outgoing.length ? <ul class="route-list">{outgoing.map(edge=><li><strong>{edge.decision}</strong><div><a href={pathFor(edge.target)}>{edge.target} · {byId.get(edge.target)?.label}</a><p>{byId.get(edge.target)?.text}</p><details class="edge-id"><summary>Exact route identity</summary><code>{edge.id}</code></details></div></li>)}</ul> : <p>This question has no outgoing routes. Investigation status and unresolved questions remain part of the record.</p>}
     {incoming.length>0&&<details><summary>Incoming routes ({incoming.length})</summary><ul>{incoming.map(edge=><li><a href={pathFor(edge.source)}>{edge.source} · {byId.get(edge.source)?.label}</a> on <strong>{edge.decision}</strong></li>)}</ul></details>}
     <h2>Citation and source</h2>
-    <blockquote>TENSOR, graph {data.version}, question {question.id}: “{question.text}” <a href={citationUrl}>{citationUrl}</a></blockquote>
+    <blockquote>{archive ? 'TENSOR' : 'ORCIRA'}, graph {data.version}, question {question.id}: “{question.text}” <a href={citationUrl}>{citationUrl}</a></blockquote>
     <p>Exact graph SHA-256: <code>{digest}</code></p>
     <p><a href={download} download>Download the exact graph</a> · <a href={archive ? previous?PREVIOUS_DOWNLOAD:LEGACY_SOURCE : '/dataset/current.json'}>{archive ? 'Pinned historical source' : 'Current dataset inventory'}</a></p>
     <p>Graph definitions describe reusable questions. The <a href="/core/">Core record binding</a> carries a particular investigation's subjects, evidence, assessments and revisions.</p>

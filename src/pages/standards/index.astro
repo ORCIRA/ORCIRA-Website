@@ -5,7 +5,7 @@ import DocumentLayout from '../../layouts/DocumentLayout.astro';
 import { absoluteUrl, seo } from '../../data/seo';
 
 const meta = seo.standards;
-const siteUrl = Astro.site?.toString() || 'https://tensor-standards.pages.dev/';
+const siteUrl = Astro.site?.toString() || 'https://orcira.org/';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
@@ -19,7 +19,7 @@ const jsonLd = {
   <ContentCard>
     <p class="section-kicker">Standards relationships</p>
     <h2>Relationship to existing standards</h2>
-    <p>TENSOR represents investigation questions, evidence references, assessments, decisions, and revisions. Related standards cover adversary behavior, defensive knowledge, evidence, events, and operational workflows. The crosswalk identifies where their concepts can connect.</p>
+    <p>ORCIRA represents investigation questions, evidence references, assessments, decisions, and revisions. Related standards cover adversary behavior, defensive knowledge, evidence, events, and operational workflows. The crosswalk identifies where their concepts can connect.</p>
     <p>The relationships below are proposed mapping boundaries. Adapters and interoperability claims require separately published implementation and exchange evidence.</p>
 
     <ReferenceTable label="Proposed standards relationships">
@@ -37,7 +37,7 @@ const jsonLd = {
     </ReferenceTable>
 
     <h2>Binding status</h2>
-    <p>The candidate JSON binding makes the Core proposal executable for review. It is not a CASE/UCO adapter. Whether stable TENSOR should use a CASE profile, extension, or separately bound model remains subject to the two reference cases and independent review.</p>
+    <p>The candidate JSON binding makes the Core proposal executable for review. It is not a CASE/UCO adapter. Whether stable ORCIRA should use a CASE profile, extension, or separately bound model remains subject to the two reference cases and independent review.</p>
     <p><a href="/read/founding/03-standards-crosswalk/">Source-backed standards crosswalk</a> for scope, references, and mapping acceptance requirements.</p>
 
     <h2>Version identity</h2>

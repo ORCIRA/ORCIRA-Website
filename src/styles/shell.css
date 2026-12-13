@@ -131,3 +131,17 @@
   .brand-wordmark { font-size: 1.15rem; }
   .open-lab { padding-inline: .55rem; }
 }
+
+/* The pronunciation remains visible without audio or JavaScript. */
+.name-guide { display: flex; flex-wrap: wrap; align-items: center; font: 500 .94rem/1.25 var(--font-body); color: var(--text-secondary); }
+.name-spelling { font: 500 .87em/1.25 var(--font-mono); letter-spacing: .075em; color: var(--accent-primary); }
+.name-sound { border-left: 1px solid var(--line-strong); padding-left: .85em; margin-left: .85em; }
+.name-sound strong { color: var(--text-primary); }
+.name-guide noscript { margin-left: .85em; }
+.name-play:not([hidden]) { display: grid; border: 0; background: transparent; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--accent-primary); }
+.name-play:is(:hover, :focus-visible, .is-playing) { background: var(--accent-soft); color: var(--accent-primary-hover); }
+.name-guide [role="status"] { font-size: .85em; }
+.footer-identity { flex-shrink: 0; }
+.footer-copy a { color: var(--text-secondary); text-decoration: none; }
+.footer-copy a:hover { text-decoration: underline; }
+.page-title-bar .name-guide { margin-top: .65rem; }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Private local handoff for the existing TENSOR Pages deployment credential.
+"""Private local handoff for the existing ORCIRA Pages deployment credential.
 
 Only the human enters the token, through a non-echoing terminal prompt. Never
 accept it in arguments, environment variables, files, chat or browser automation.
@@ -23,12 +23,12 @@ import warnings
 from datetime import datetime, timedelta, timezone
 
 ACCOUNT = "07163d912c7affd851cd295e78bc72b1"
-PROJECT = "tensor-standards"
-REPO = "TENSOR-Standards-Consortium/TENSOR-Website"
+PROJECT = "orcira"
+REPO = "ORCIRA/ORCIRA-Website"
 ENVIRONMENT = "tensor-production"
 SECRET = "TENSOR_CLOUDFLARE_API_TOKEN"
 WORKFLOW = "cloudflare-pages.yml"
-ORIGIN = "https://tensor-standards.pages.dev"
+ORIGIN = "https://orcira.org"
 PROVENANCE = "public/core/0.1.0-draft.1/provenance.json"
 RECEIPT = Path.home() / "Library/Logs/TENSOR/pages-token-rotation.json"
 
@@ -101,7 +101,7 @@ def validate_token(token, now=None):
     project = cf_result(f"accounts/{ACCOUNT}/pages/projects/{PROJECT}", token)
     if (project.get("name"), project.get("subdomain"), project.get("production_branch")) != (
             PROJECT, PROJECT + ".pages.dev", "main"):
-        raise RotationError("Token did not reach the expected TENSOR production project. Nothing was updated.")
+        raise RotationError("Token did not reach the expected ORCIRA production project. Nothing was updated.")
     # Pages-only credentials cannot inspect token policies. The human must check
     # the creation summary; project access alone does not prove least privilege.
     return {"tokenId": result["id"], "expiresOn": expires.isoformat()}
@@ -154,9 +154,9 @@ def read_private_token():
 
 
 def run():
-    print("TENSOR Pages credential rotation — local private handoff\n")
-    print("Create an ACCOUNT-owned token in TENSOR Standards Consortium:")
-    print("  Cloudflare Pages: Edit only; dedicated TENSOR account only.")
+    print("ORCIRA Pages credential rotation — local private handoff\n")
+    print("Create an ACCOUNT-owned token in ORCIRA:")
+    print("  Cloudflare Pages: Edit only; dedicated ORCIRA account only.")
     print("  Expiration: within 90 days. No DNS, Workers, billing or token management.")
     print("Check Cloudflare's permission summary before copying. Access tests cannot detect extra permissions.")
     print("Do not paste the token into chat. The helper never saves or prints its value.\n")
@@ -169,7 +169,7 @@ def run():
         metadata = validate_token(token)
         state.update(metadata, stage="validated-before-secret-update")
         save_receipt(state)
-        print("Cloudflare accepted the token and confirmed the TENSOR production project.")
+        print("Cloudflare accepted the token and confirmed the ORCIRA production project.")
         state["stage"] = "secret-update-started-outcome-unconfirmed"
         save_receipt(state)
         gh(["secret", "set", SECRET, "--env", ENVIRONMENT, "--repo", "github.com/" + REPO], token.encode())

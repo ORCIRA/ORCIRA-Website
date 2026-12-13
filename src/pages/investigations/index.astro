@@ -8,7 +8,7 @@ import { categories } from '../../data/current-dataset';
 const lead = catalog.scenarios.reduce((a,b) => a.frames <= b.frames ? a : b);
 const ordered = [lead, ...catalog.scenarios.filter(item => item !== lead)];
 ---
-<BaseLayout title="Reference cases | TENSOR" canonicalPath="/investigations/" hidePageTitle
+<BaseLayout title="Reference cases | ORCIRA" canonicalPath="/investigations/" hidePageTitle
   description="Explore fictional cyber investigations across seven domains. Replay the evidence and decisions, inspect a record in the Lab or download its exact definitions.">
   <div class="container case-library">
     <div class="library-intro">

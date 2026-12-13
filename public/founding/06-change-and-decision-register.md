@@ -23,7 +23,7 @@ No individual has been appointed to a new governance role through this document.
 | D09 | Require explicit policy, authority and extension dependency status | Vendor and business layers may affect outcomes but cannot silently redefine Core |
 | D10 | Defer a normative wire binding until a reuse and mapping review | CASE/UCO and adjacent standards have substantive overlapping capabilities |
 
-These decisions are specific enough to challenge and prototype. They are not consensus decisions. Candidate `0.1.0-draft.1` now implements a trial JSON binding for review; D10 remains unresolved for a stable release. See the [candidate design decision](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/blob/codex/core-investigation-contract/docs/adr-001-candidate-json-binding.md).
+These decisions are specific enough to challenge and prototype. They are not consensus decisions. Candidate `0.1.0-draft.1` now implements a trial JSON binding for review; D10 remains unresolved for a stable release. See the [candidate design decision](https://github.com/ORCIRA/ORCIRA-Framework/blob/main/docs/adr-001-candidate-json-binding.md).
 
 ## Compatibility and migration boundary
 
@@ -40,7 +40,7 @@ The existing graph's questions and explicit yes/no/unknown edges are useful inpu
 - Mark all data that cannot be reconstructed. A graph cannot supply historical actors, observations, policy versions, question instances or decisions.
 - Create a new artifact and version for every migration, with source identity, mapping revision, losses and validation results.
 
-The implementation work adds a legacy inventory tool that records source identity, version, digest, original items, and proposed scoped identifiers for human review. This is not an automatic migration and creates no investigation records. Existing releases remain authoritative for their existing contracts until an approved transition says otherwise. See the [migration boundary](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/blob/codex/core-investigation-contract/docs/legacy-migration.md).
+The implementation work adds a legacy inventory tool that records source identity, version, digest, original items, and proposed scoped identifiers for human review. This is not an automatic migration and creates no investigation records. Existing releases remain authoritative for their existing contracts until an approved transition says otherwise. See the [migration boundary](https://github.com/ORCIRA/ORCIRA-Framework/blob/main/docs/legacy-migration.md).
 
 ## Decisions required before a normative first release
 
@@ -59,4 +59,4 @@ Each unresolved item has a concrete review artifact: mapping report, binding spe
 
 The baseline for this candidate work is framework commit `221e7d0542df6d51f882f1ab26689084dd976ea9`. Its stable manifest and versioned artifacts are retained in the repository. Local audit reports from the original drafting workspace are not dependencies of this portable package.
 
-Reproduce candidate checks and legacy preservation checks using the repository README. Consult the [reviewer packet](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/blob/codex/core-investigation-contract/docs/reviewer-packet.md) and [release evidence gates](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/blob/codex/core-investigation-contract/docs/release-checklist.md). Source checks do not establish production deployment, independent implementation, or institutional adoption. Report each evidence layer separately.
+Reproduce candidate checks and legacy preservation checks using the repository README. Consult the [reviewer packet](https://github.com/ORCIRA/ORCIRA-Framework/blob/main/docs/reviewer-packet.md) and [release evidence gates](https://github.com/ORCIRA/ORCIRA-Framework/blob/main/docs/release-checklist.md). Source checks do not establish production deployment, independent implementation, or institutional adoption. Report each evidence layer separately.

@@ -1,4 +1,5 @@
 ---
+import NameGuide from './NameGuide.astro';
 import { footerNavigation } from '../lib/navigation';
 import Brand from './Brand.astro';
 
@@ -7,7 +8,10 @@ const currentYear = new Date().getFullYear();
 
 <footer class="footer-bar">
   <div class="container footer-inner">
-    <Brand variant="footer" />
+    <div class="footer-identity">
+      <Brand variant="footer" />
+      <NameGuide />
+    </div>
     <nav class="footer-nav" aria-label="Footer">
       <ul>
         {footerNavigation.map((item) => {
@@ -29,7 +33,7 @@ const currentYear = new Date().getFullYear();
     </nav>
   </div>
   <div class="container footer-meta">
-    <p class="footer-copy">© {currentYear} TENSOR Standards Consortium</p>
+    <p class="footer-copy"><a href="/about/#name">Open Reference for Cyber Investigations and Reproducible Analysis</a><br />© {currentYear} ORCIRA</p>
     {Astro.url.pathname !== '/' && <button class="ambient-motion-toggle" data-ambient-motion-toggle aria-pressed="false" hidden>Pause background motion</button>}
   </div>
 </footer>

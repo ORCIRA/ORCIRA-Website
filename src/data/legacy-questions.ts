@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 export const LEGACY_VERSION = '0.20260206e';
 export const LEGACY_SHA256 = 'dfc3f1a965c01b6f7ade253e426e69abcbad688fab20d9d00065d71c777c010c';
 export const LEGACY_DOWNLOAD = `/legacy/${LEGACY_VERSION}/tensor.core.graph.json`;
-export const LEGACY_SOURCE = 'https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/blob/221e7d0542df6d51f882f1ab26689084dd976ea9/releases/core/graphs/v0.20260206e/tensor.core.graph.json';
+export const LEGACY_SOURCE = 'https://github.com/ORCIRA/ORCIRA-Framework/blob/221e7d0542df6d51f882f1ab26689084dd976ea9/releases/core/graphs/v0.20260206e/tensor.core.graph.json';
 
 type LegacyQuestion = { id: string; text: string; label: string; category: string; archetype: string };
 type LegacyEdge = { id: string; source: string; target: string; decision: 'yes' | 'no' | 'unknown' };

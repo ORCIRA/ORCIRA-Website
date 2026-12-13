@@ -23,8 +23,8 @@ try {
  assert.equal(await page.locator('#case-public').evaluate(element => element.open), true);
  await page.getByRole('banner').getByRole('link',{name:'How it works'}).click();
  await page.waitForURL(base+'/start/');
- assert.match(await page.title(),/TENSOR in five minutes/);
- assert.equal(await page.getByRole('heading',{name:'TENSOR in five minutes',exact:true}).count(),1);
+ assert.match(await page.title(),/ORCIRA in five minutes/);
+ assert.equal(await page.getByRole('heading',{name:'ORCIRA in five minutes',exact:true}).count(),1);
  assert.equal(await page.locator('astro-error-overlay, vite-error-overlay').count(),0);
  assert.equal(await page.getByRole('banner').getByRole('link',{name:'How it works',exact:true}).getAttribute('aria-current'),'page');
  assert.equal(await page.locator('.case-timeline > li').count(),5);

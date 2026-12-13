@@ -10,7 +10,7 @@ const GRAPH_DOWNLOAD = dataset.graph;
 const GRAPH_SHA256 = dataset.files.find(f => f.publicPath === dataset.graph)!.sha256;
 const GRAPH_SOURCE = `${source.sourceRepository}/blob/${source.sourceCommit}/drafts/core/tensor.core.graph.json`;
 const title = 'Investigation question catalog';
-const description = `Browse and cite the ${questions.length} questions in TENSOR's current public graph ${GRAPH_VERSION}.`;
+const description = `Browse and cite the ${questions.length} questions in ORCIRA's current public graph ${GRAPH_VERSION}.`;
 ---
 
 <DocumentLayout title={title} description={description} canonicalPath="/questions/">

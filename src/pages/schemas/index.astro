@@ -4,7 +4,7 @@ import DocumentLayout from '../../layouts/DocumentLayout.astro';
 import { absoluteUrl, seo } from '../../data/seo';
 
 const meta = seo.schemas;
-const siteUrl = Astro.site?.toString() || 'https://tensor-standards.pages.dev/';
+const siteUrl = Astro.site?.toString() || 'https://orcira.org/';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
@@ -23,7 +23,7 @@ const jsonLd = {
     <p><a href="/read/core/0.1.0-draft.1/binding/">Binding rules</a> · <a href="/read/core/0.1.0-draft.1/coverage/">Validation coverage</a> · <a href="/implement/">Implementation guide</a></p>
     <h2>Published graph schema</h2>
     <p>The graph schema describes nodes, edges, and namespaced graph extensions. It is the format used by the published release and Graph Studio, separate from the Core definition-and-record format.</p>
-    <ul><li><a href="/assets/data/core.schema.json" download>Graph Studio schema · 0.20260206e</a></li><li><a href="https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/tree/main/releases/core/schemas">Published schema archive</a></li></ul>
+    <ul><li><a href="/assets/data/core.schema.json" download>Graph Studio schema · 0.20260206e</a></li><li><a href="https://github.com/ORCIRA/ORCIRA-Framework/tree/main/releases/core/schemas">Published schema archive</a></li></ul>
     <p><a href="/extensions/">Graph layer formats and examples</a> · <a href="/questions/">Published question catalog</a></p>
     <h2>Artifact identity</h2>
     <p>Reproducible references include an explicit version and exact content digest. The Core <a href="/core/0.1.0-draft.1/provenance.json">provenance manifest</a> and <a href="/review/current/manifest.json">review manifest</a> publish the relevant source identities and hashes.</p>

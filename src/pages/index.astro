@@ -1,4 +1,5 @@
 ---
+import NameGuide from '../components/NameGuide.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import LayerDiagram from '../components/LayerDiagram.astro';
@@ -9,8 +10,9 @@ import '../styles/home.css';
 
 const meta = seo.home;
 const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'WebSite', name: 'TENSOR',
-  url: absoluteUrl(Astro.site?.toString() || 'https://tensor-standards.pages.dev/', '/'),
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'ORCIRA',
+  alternateName: ['Open Reference for Cyber Investigations and Reproducible Analysis', 'TENSOR'],
+  url: absoluteUrl(Astro.site?.toString() || 'https://orcira.org/', '/'),
   description: meta.description,
 };
 const { questions, routes, domains, eventProfiles } = dataset.counts;
@@ -30,11 +32,12 @@ const actions = [
   <div class="home container">
     <section class="hero-content">
       <div class="hero-text">
+        <NameGuide />
         <h1 class="hero-title">Make every<br />investigation<br /><span>reproducible.</span></h1>
-        <p class="hero-definition">TENSOR is a proposed open standard for cyber investigations. Reuse shared questions, add your own policies and keep a record of what each person or agent found and why.</p>
+        <p class="hero-definition">ORCIRA is a proposed open standard for cyber investigations. Teams reuse the same questions, apply local policies and see how each analyst or agent reached a conclusion.</p>
         <div class="cta-group">
           <Button variant="primary" href="#worked-case" data-telemetry-event="cta-open-start" data-telemetry-location="home-hero">Walk through a case <span aria-hidden="true">→</span></Button>
-          <a class="home-link watch-film" href="/assets/motion/how-tensor-works.mp4" aria-haspopup="dialog">
+          <a class="home-link watch-film" href="/assets/motion/how-orcira-works.mp4" aria-haspopup="dialog">
             <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 8.5 20 14 11 19.5Z" fill="currentColor"/></svg>
             See how it works <small>0:50</small>
           </a>
@@ -47,7 +50,7 @@ const actions = [
     </nav>
     <CloudExample />
     <section class="home-actions" aria-labelledby="actions-title">
-      <h2 id="actions-title">Use TENSOR</h2>
+      <h2 id="actions-title">Use ORCIRA</h2>
       <div class="action-links">
         {actions.map((action, index) => <a href={action.url}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4" aria-hidden="true"><path d={action.icon}/></svg>

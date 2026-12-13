@@ -4,7 +4,7 @@ import ContentCard from '../../components/ContentCard.astro';
 import DocumentLayout from '../../layouts/DocumentLayout.astro';
 const version = '0.1.0-draft.1';
 const artifactPath = `/core/${version}`;
-const title = 'TENSOR Core';
+const title = 'ORCIRA Core';
 const description = 'A candidate shared contract for portable cyber investigations, usable by humans and agents.';
 ---
 
@@ -12,15 +12,15 @@ const description = 'A candidate shared contract for portable cyber investigatio
   <ContentCard>
 <p class="section-kicker">Core 0.1.0-draft.1 · Implementation candidate</p>
     <h2>The shared investigation model</h2>
-    <p>TENSOR Core defines how a cyber investigation records questions, evidence references, observations, hypotheses, assessments, decisions, and actions. The same model applies to human investigators, agents, and mixed teams.</p>
+    <p>ORCIRA Core defines how a cyber investigation records questions, evidence references, observations, hypotheses, assessments, decisions, and actions. The same model applies to human investigators, agents, and mixed teams.</p>
     <p>A reusable definition describes a question and its criteria. An investigation record applies that definition to specific subjects and times, with attributed assessments and a retained history. A bundle carries the record and its exact definition artifacts between tools.</p>
     <div class="cta-group"><Button variant="primary" href="/implement/">Implementation guide</Button><Button variant="secondary" href="/investigation-lab/">Open example investigations</Button></div>
 
     <h2>Core, graphs, and layers</h2>
-    <ol class="layers" aria-label="TENSOR architecture layers">
+    <ol class="layers" aria-label="ORCIRA architecture layers">
       <li><strong>Vendor and organization graphs</strong><span>Product knowledge, data-source mappings, additional questions, policy, and operational workflows.</span></li>
       <li><strong>Public investigation graphs and profiles</strong><span>Shared technical questions, evidence criteria, and routes across cyber domains.</span></li>
-      <li><strong>TENSOR Core</strong><span>Identity, context, attribution, assessments, decisions, revision history, and exchange rules.</span></li>
+      <li><strong>ORCIRA Core</strong><span>Identity, context, attribution, assessments, decisions, revision history, and exchange rules.</span></li>
     </ol>
     <p><a href="/extensions/">Vendor and organization layers</a> extend the public foundation with explicit ownership, versions, and dependencies. Product procedures and business decisions remain distinguishable from technical findings.</p>
     <p>The <a href="/graphs/">working public graph</a> contains 609 questions: all 588 original IDs and 21 additional repair questions. The <a href="/graphs/coverage/">coverage ledger</a> records revised meaning and review status. This graph format and the Core record binding are separate contracts.</p>

@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { siteOrigin } from './documentLinks.mjs';
+import { siteOrigin, siteLink } from './documentLinks.mjs';
 
 export const readerPath = source => `/read${source.replace(/\.md$/,'')}/`;
 let pending;
@@ -25,8 +25,12 @@ async function loadDocuments() {
     const processor=await createMarkdownProcessor({gfm:true,smartypants:false,syntaxHighlight:false,remarkRehype:{allowDangerousHtml:false},rehypePlugins:[()=>tree=>{
       function walk(node){
         if(node.tagName==='a'&&typeof node.properties?.href==='string'){
-          let url=new URL(node.properties.href,siteOrigin+source);
-          if(url.origin==='https://tensor-standards.pages.dev')url=new URL(url.pathname+url.search+url.hash,siteOrigin);
+          let url=siteLink(node.properties.href,source);
+          // Preserve the archived Markdown bytes while linking to the renamed repository.
+          if(url.origin==='https://github.com' && /^\/TENSOR-Standards-Consortium\/TENSOR-Framework(?:\/|$)/i.test(url.pathname)){
+            url.pathname=url.pathname.replace(/^\/TENSOR-Standards-Consortium\/TENSOR-Framework/i,'/ORCIRA/ORCIRA-Framework');
+            node.properties.href=url.href;
+          }
           if(url.origin===siteOrigin){
             if(!publicFiles.has(url.pathname)&&!node.properties.href.startsWith('#')){
               const sourcePath=new URL(node.properties.href,siteOrigin+'/'+frameworkSource).pathname.slice(1);

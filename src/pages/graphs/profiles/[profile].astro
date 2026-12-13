@@ -16,7 +16,7 @@ const profile = catalog.profiles[id];
 const guides = profileGuides(id,catalog,definitions,scenarios,validation);
 const context = { profileId: id, version: catalog.version, graphVersion: catalog.graphVersion, profile, definitions: definitions.profiles[id] };
 ---
-<BaseLayout title={`${profile.title} · Event profile`} description={`Supported, refuted, and unresolved ${profile.title.toLowerCase()} investigations with explicit TENSOR evidence criteria.`} canonicalPath={`/graphs/profiles/${id}/`} hidePageTitle>
+<BaseLayout title={`${profile.title} · Event profile`} description={`Supported, refuted, and unresolved ${profile.title.toLowerCase()} investigations with explicit ORCIRA evidence criteria.`} canonicalPath={`/graphs/profiles/${id}/`} hidePageTitle>
   <section class="atlas-page" aria-label={`${profile.title} investigation workspace`}>
     <WorkingGraph graph={graph} criteria={criteria} source={source} profileContext={context} guides={guides} client:load />
     <ContentCard>

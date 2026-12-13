@@ -139,3 +139,5 @@ html:has(#case-film[open]) { overflow: hidden; }
   .layer-key svg { width: .55rem; }
   .layer-key { left: 71%; }
 }
+.hero-definition { text-wrap: pretty; }
+.hero-text .name-guide { margin: -.75rem 0 clamp(.65rem, 1vw, 1rem); font-size: clamp(.94rem,1.2vw,1.125rem); }

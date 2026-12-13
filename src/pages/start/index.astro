@@ -1,4 +1,5 @@
 ---
+import NameGuide from '../../components/NameGuide.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import Button from '../../components/Button.astro';
@@ -9,7 +10,7 @@ import socBundle from '../../../public/investigations/v1/soc-signin.bundle.json'
 import { caseModel } from '../../lib/caseInvestigations.mjs';
 
 const meta = seo.start;
-const siteUrl = Astro.site?.toString() || 'https://tensor-standards.pages.dev/';
+const siteUrl = Astro.site?.toString() || 'https://orcira.org/';
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'TechArticle',
   headline: meta.title, description: meta.description,
@@ -38,7 +39,8 @@ const steps = chapters.map(chapter => {
 ---
 
 <BaseLayout title={meta.title} description={meta.description} canonicalPath={meta.canonicalPath} ogType={meta.ogType} jsonLd={jsonLd} hidePageTitle>
-  <PageIntro title="TENSOR in five minutes" eyebrow="Start here / One investigation">
+  <PageIntro title="ORCIRA in five minutes" eyebrow="Start here / One investigation">
+    <NameGuide />
     <p>Morgan signed in from an unfamiliar location. A forwarding rule appeared five minutes later. See which facts an analyst and an agent can establish together.</p>
     <div class="cta-group"><Button variant="primary" href="/investigations/soc-signin/">Follow this case in the graph <span aria-hidden="true">↗</span></Button><Button href="/investigation-lab/?case=soc-signin">Open matching Lab record <span aria-hidden="true">↗</span></Button><a href="#soc-investigation">Read the SOC investigation below ↓</a></div>
   </PageIntro>
@@ -48,9 +50,9 @@ const steps = chapters.map(chapter => {
       <p class="section-kicker">The purpose</p>
       <div class="intro-copy">
         <h2 id="purpose-title">What can the next analyst verify?</h2>
-        <p>An alert identifies something to examine. TENSOR provides investigation questions and routes between them, plus a common way to record the evidence, answers, decisions, and revisions.</p>
+        <p>An alert identifies something to examine. ORCIRA provides investigation questions and routes between them, plus a common way to record the evidence, answers, decisions, and revisions.</p>
         <p>The aim is a handoff that carries the reasoning: what was examined, what the evidence supports, and what remains unknown. It can support an existing SOC workflow, a vendor product, or an agent-assisted investigation.</p>
-        <p>ATT&amp;CK describes adversary behavior; D3FEND describes defensive techniques. TENSOR focuses on the investigation’s questions and record. <a href="/standards/">Standards relationships</a> explains the proposed connections.</p>
+        <p>ATT&amp;CK describes adversary behavior; D3FEND describes defensive techniques. ORCIRA focuses on the investigation’s questions and record. <a href="/standards/">Standards relationships</a> explains the proposed connections.</p>
       </div>
     </section>
 
@@ -89,7 +91,7 @@ const steps = chapters.map(chapter => {
           <Surface><p class="section-kicker">Company graph</p><h3>What the organization requires</h3><p>In this case: forwarding approval, escalation, and who can authorize a response.</p></Surface>
         </div>
         <Surface><p class="section-kicker">Public investigation graph</p><h3>Shared questions and evidence criteria</h3><p>Establish the event, test explanations, bound the scope, and retain unresolved questions.</p></Surface>
-        <Surface class="core-foundation"><p class="section-kicker">TENSOR Core</p><h3>The common investigation record</h3><p>Connects questions, evidence references, attributed assessments, decisions, and revisions. A bundle packages a record with its exact definitions for exchange.</p></Surface>
+        <Surface class="core-foundation"><p class="section-kicker">ORCIRA Core</p><h3>The common investigation record</h3><p>Connects questions, evidence references, attributed assessments, decisions, and revisions. A bundle packages a record with its exact definitions for exchange.</p></Surface>
       </div>
       <p class="layer-boundary">Public definitions keep their identity. Additional vendor checks and company policies have their own owners and versions; a policy answer stays distinct from a technical finding. The <a href="/extensions/">layering guide</a> includes runnable examples and current format support.</p>
     </section>

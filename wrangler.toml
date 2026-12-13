@@ -1,6 +1,6 @@
 # Wrangler requires the name even when --project-name is supplied.
-# This project belongs to the verified dedicated TENSOR account.
+# This project belongs to the verified dedicated ORCIRA account.
 # Production still requires explicit account/project/token environment settings.
-name = "tensor-standards"
+name = "orcira"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-02-05"

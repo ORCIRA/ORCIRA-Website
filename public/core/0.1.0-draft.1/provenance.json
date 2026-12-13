@@ -2,8 +2,8 @@
   "format": "tensor-website-source-manifest",
   "manifestVersion": 1,
   "bindingVersion": "0.1.0-draft.1",
-  "sourceRepository": "https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework",
-  "sourceCommit": "8abf4dee5fd4e814df853c541db27c6d43580b07",
+  "sourceRepository": "https://github.com/ORCIRA/ORCIRA-Framework",
+  "sourceCommit": "6fdad42ca9748a5eec240d6111f15f594604a4e0",
   "sourceDirty": false,
   "foundingSource": "framework-repository",
   "files": [
@@ -130,20 +130,20 @@
     {
       "source": "docs/legacy-migration.md",
       "target": "public/docs/legacy-migration.md",
-      "sha256": "df596980868403608463aeee64c231a0d324d25fcdc043b7dc0697d975197684",
-      "bytes": 3302
+      "sha256": "6c9f11dfffdece8f7730101c5ce52a05122408fd72e2caea466510c19b64e9ec",
+      "bytes": 3281
     },
     {
       "source": "docs/review-process.md",
       "target": "public/docs/review-process.md",
-      "sha256": "17a0a709d04095b77ac5b766a3e8fd94bdba1a98dbafb589ee1639ac4b6f954a",
-      "bytes": 3570
+      "sha256": "156df461672fdcfcb44842fa2d9cb9106b73532027173787a46aa6ca0ad0b639",
+      "bytes": 3549
     },
     {
       "source": "docs/stewardship.md",
       "target": "public/docs/stewardship.md",
-      "sha256": "130207c42bc4ae4bd3a56d2d353872517cd84888e1bb9c86a2d9273971536b17",
-      "bytes": 5230
+      "sha256": "743f20556621d69405f4b579320d94f9f94e5d43c77cbd309590c73cd64cb792",
+      "bytes": 5185
     },
     {
       "source": "examples/layers/cloud-investigation.layers.json",
@@ -202,20 +202,20 @@
     {
       "source": "proposals/founding-core-v0.1.0/06-change-and-decision-register.md",
       "target": "public/founding/06-change-and-decision-register.md",
-      "sha256": "3cfe895403def1707998a94eb74a90ac4d0ff808309a564e7e1fbf22b57a5380",
-      "bytes": 7132
+      "sha256": "fb470fa9ddf0c40a575e5ceda2afa2f2748a57a1311568bd154546215e82ebee",
+      "bytes": 6932
     },
     {
       "source": "proposals/founding-core-v0.1.0/README.md",
       "target": "public/founding/README.md",
-      "sha256": "87dac85938e45dd1ff3fd9f85c7ef4617d31edc5f659c567321e6e4f8c522aee",
-      "bytes": 4147
+      "sha256": "76888f626c32ffc78f66c0b0266784b5e3e98d82002d06cffa6d4b3216b8853f",
+      "bytes": 3947
     },
     {
       "source": "proposals/founding-core-v0.1.0/VALIDATION.md",
       "target": "public/founding/VALIDATION.md",
-      "sha256": "f3803daae7484dc06d78d38b25229929fe1038a147066365928ebfc2e105959a",
-      "bytes": 2733
+      "sha256": "60d13bbf65d65a3fead1480b5e1d987d72b0069948f777ea4043135900a26944",
+      "bytes": 2583
     },
     {
       "source": "proposals/founding-core-v0.1.0/architecture.mmd",
@@ -478,8 +478,8 @@
     {
       "source": "examples/investigations/v1/README.md",
       "target": "public/investigations/v1/README.md",
-      "sha256": "0a7ded1a47501d5c31623ec4e6aee0a7382be111cd1adec7f13fc0022b76e07a",
-      "bytes": 6156
+      "sha256": "2fc6a0f98a248e829ed68f1162235d0823671105c71929aa7846d8ed19014a52",
+      "bytes": 6135
     },
     {
       "source": "examples/investigations/v1/attachment-host-tool.bundle.json",
@@ -610,8 +610,8 @@
     {
       "source": "review/current/README.md",
       "target": "public/review/current/README.md",
-      "sha256": "d9a9af9178c1c538a6835772df6ffae81aaaddf3d48a70b80e3c4f8a5a091fbd",
-      "bytes": 3611
+      "sha256": "1e204fcd750971eec052b97d1098b27fb2e133cc9126c4ea28b7264a1743ab23",
+      "bytes": 3590
     },
     {
       "source": "review/current/dataset.json",
@@ -622,26 +622,26 @@
     {
       "source": "review/current/manifest.json",
       "target": "public/review/current/manifest.json",
-      "sha256": "712d77430660dd94a970e0f628a18affa7a3e0f240061c2ba274a9499b2c530a",
-      "bytes": 59641
+      "sha256": "cf7555a6a86f87c85ab17a9b778a72d98c50c9c4f443e21cb2a7ebea3e42855c",
+      "bytes": 59620
     },
     {
       "source": "review/current/review-form.md",
       "target": "public/review/current/review-form.md",
-      "sha256": "65f6d701cacfed67d9fa78b2a7586e5d0ec5f9050f0a8defffea20c4cee1f2de",
+      "sha256": "1a2ee6c301db18dbdf13a400654dacf4c8aedfff1d72e8e8ceaa4fc80caa105b",
       "bytes": 1553
     },
     {
       "source": "review/current/review-package.zip",
       "target": "public/review/current/review-package.zip",
-      "sha256": "386e73f9b1c9c06cc3b2599f49cf6c392e3b4d72a7269db1e485af24a6df5160",
-      "bytes": 3551188
+      "sha256": "c11d772a4af7a1d8f770d6f766e3525e54f8465ef94d3ebae3893015ba9e06cb",
+      "bytes": 3553866
     },
     {
       "source": "review/current/source.tar.gz",
       "target": "public/review/current/source.tar.gz",
-      "sha256": "ffb20086fc6d2f8d44c70feeea75d2c21db9c5905fb3741ba4d4e0376e10cb39",
-      "bytes": 3582665
+      "sha256": "5cea939c5c211d91d1b29d33429af1e01f8cda7ea14136438c44449be4a4cb28",
+      "bytes": 3582868
     },
     {
       "source": "review/current/validation.json",
@@ -658,7 +658,7 @@
     {
       "source": "review/current/walkthrough.md",
       "target": "public/review/current/walkthrough.md",
-      "sha256": "8d57858236687d95f323b9a9b30f8a4567e389e8b04bc008b6216098870d0836",
+      "sha256": "bbf8024fff310ce22fe21949fce4c0793ec72daeac5a3ac133271f3abb6f41ab",
       "bytes": 3739
     },
     {

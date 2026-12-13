@@ -17,7 +17,7 @@ Public issues are the finding register. The initial register below records prepa
 
 | Record | State | Evidence / next step |
 | --- | --- | --- |
-| Evidence-route and assurance-policy repairs | Merged PR #9 | [PR #9](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/pull/9); source snapshot `c82cd1c540b2ca6fbf5ba7ee3e38edcd2e1e6f8f` |
+| Evidence-route and assurance-policy repairs | Merged PR #9 | [PR #9](https://github.com/ORCIRA/ORCIRA-Framework/pull/9); source snapshot `c82cd1c540b2ca6fbf5ba7ee3e38edcd2e1e6f8f` |
 | Independent technical reviews | Not received through this package | At least two substantive reviews independent of the principal authors and each other are proposed before stable release |
 | Independent exchange and CASE/UCO mapping | Unproven | Bidirectional independent implementation evidence and explicit loss report required |
 | Bootstrap disclosure and infrastructure confirmations | Partially complete | Accepted founder roles; remaining items in stewardship record |

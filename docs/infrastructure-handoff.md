@@ -1,4 +1,8 @@
-# Dedicated TENSOR infrastructure handoff
+# ORCIRA infrastructure handoff
+
+On December 13, 2026, the dedicated account was renamed to **ORCIRA**. The `orcira` Pages project has [orcira.org](https://orcira.org/) and [www.orcira.org](https://www.orcira.org/) attached to [orcira.pages.dev](https://orcira.pages.dev). The `tensor-standards` project only redirects old links to the same path at ORCIRA.org. [ORCIRA-Website](https://github.com/ORCIRA/ORCIRA-Website) targets `orcira` from `main` through the existing `tensor-production` environment. The deployment settings below describe the original TENSOR launch. Refer to the [current deployment notes](../README.md#hosting-and-deployment) for ORCIRA.
+
+## Historical record of the original TENSOR deployment
 
 Status as of October 11, 2026: dedicated production and automatic GitHub publication verified. The dedicated account is **TENSOR Standards Consortium**, project `tensor-standards`, production branch `main`. The owner selected `https://tensor-standards.pages.dev` as the interim public origin; no custom-domain cutover is required for this stage. The inherited host is retained only for historical references. Account recovery, billing contacts, an additional administrator and eventual domain ownership remain separate stewardship checks.
 

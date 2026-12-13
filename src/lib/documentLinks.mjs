@@ -9,7 +9,7 @@ export function markdownLinks(markdown) {
 }
 export function siteLink(href, route) {
   const url = new URL(href, siteOrigin + route);
-  if (url.origin === 'https://tensor-standards.pages.dev') return new URL(url.pathname + url.search + url.hash, siteOrigin);
+  if (['https://orcira.org', 'https://www.orcira.org', 'https://orcira.pages.dev', 'https://tensor-standards.pages.dev'].includes(url.origin)) return new URL(url.pathname + url.search + url.hash, siteOrigin);
   return url;
 }
 export async function localTarget(root, pathname) {

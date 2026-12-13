@@ -514,7 +514,7 @@ export default function MetricsDashboard() {
       const exportText = getComputedStyle(svgElement).getPropertyValue('--text-secondary').trim();
       context.fillStyle = exportText;
       context.font = '600 16px sans-serif';
-      context.fillText('TENSOR · Historical graph scores', CHART_PADDING, 24);
+      context.fillText('ORCIRA · Historical graph scores', CHART_PADDING, 24);
       context.drawImage(image, 0, 36, CHART_WIDTH, CHART_HEIGHT);
       context.font = '12px sans-serif';
       TREND_FIELDS.forEach((field, index) => {

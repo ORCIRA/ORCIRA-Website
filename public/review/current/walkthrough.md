@@ -1,6 +1,6 @@
 # First-hour technical review
 
-Review the current public dataset at source **1c0b541cc552527e4e0c5ea58a5c168dc84351d2**, graph **0.20261016a**, dataset **urn:tensor:dataset:sha256:b70e55f518abdbbe922dd51c9cf5e198780aedf5f6a0ab07a665aa897c719a10**.
+Review the current public dataset at source **5afe3b4bfcfa964e4a1584ccc34b168fe3e6a563**, graph **0.20261016a**, dataset **urn:tensor:dataset:sha256:b70e55f518abdbbe922dd51c9cf5e198780aedf5f6a0ab07a665aa897c719a10**.
 
 1. Follow the package README’s standalone Core checks or full-history reproduction. Historical Python checks require a verified full clone. Read the charter and logical contract in `proposals/founding-core-v0.1.0/`, then the binding and coverage notes in `core/v0.1.0-draft.1/`.
 2. Open the website's five-minute introduction and follow the SOC sign-in case into the graph and Lab. Check how human and agent assessments, vendor evidence mappings and company policy remain distinct. Repeat with workload/cloud/network and attachment/host/tool cases.
@@ -19,6 +19,6 @@ Keep a copy of the original record. In separate trials change one policy version
 
 ## Optional team comparison
 
-Choose two equivalent fictional incidents and have teams alternate between their usual procedure and the TENSOR example. Agree on required steps and expected outcomes before starting. Include contradictory evidence, an unavailable source and a change of subject. Use separate reviewers and disclose shared tools or authors.
+Choose two equivalent fictional incidents and have teams alternate between their usual procedure and the ORCIRA example. Agree on required steps and expected outcomes before starting. Include contradictory evidence, an unavailable source and a change of subject. Use separate reviewers and disclose shared tools or authors.
 
 For each trial record the procedure and versions, actor type, time from intake through independent review, minutes of reviewer work, rework, unresolved backlog and final disposition. For each required step record the evidence reference or the reason and reviewer for an omission. Flag missing work, unsupported completion, incorrect dismissal and missed escalation separately. Compare totals and denominators with the usual procedure, including unfinished cases. Report results separately from record validation. No field comparison has been completed here.

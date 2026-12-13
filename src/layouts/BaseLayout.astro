@@ -25,7 +25,7 @@ interface Props {
 }
 
 const {
-  title = 'TENSOR',
+  title = 'ORCIRA',
   description = 'A proposed open standard for reproducible cyber investigations by people and agents.',
   hidePageTitle = false,
   canonicalPath = Astro.url.pathname,
@@ -36,7 +36,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString() || 'https://tensor-standards.pages.dev/';
+const siteUrl = Astro.site?.toString() || 'https://orcira.org/';
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteUrl).toString();
 const jsonLdEntries = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];

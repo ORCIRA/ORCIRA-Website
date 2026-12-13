@@ -20,6 +20,8 @@ try {
     async function checkPage(location, title, shot) {
       assert.equal(new URL(page.url()).pathname, location);
       assert.match(await page.title(), title);
+      assert.equal(await page.locator('footer .name-spelling').textContent(), 'O-R-C-I-R-A');
+      assert.equal(await page.locator('footer .name-sound').textContent(), 'or-SEER-uh');
       assert.ok((await page.locator('main').innerText()).length > 100);
       assert.equal(await page.locator('astro-error-overlay, vite-error-overlay').count(),0);
       await page.evaluate(() => document.fonts.ready);
@@ -36,7 +38,7 @@ try {
     const button = art.locator('button');
     await art.locator('img').evaluate(image => image.decode());
     await button.waitFor();
-    await checkPage('/', /TENSOR/, 'home');
+    await checkPage('/', /ORCIRA/, 'home');
     assert.equal(await art.getAttribute('data-ambient-motion'),'running');
     const terrain = art.locator('.terrain');
     const loop = terrain.locator('video');
@@ -44,6 +46,15 @@ try {
     const watch = page.locator('.watch-film');
     const expectedLoop = width <= 800 ? '/assets/motion/layers-768.mp4' : '/assets/motion/layers-1152.mp4';
     assert.deepEqual([...new Set(mediaRequests)],[expectedLoop]);
+    const pronunciation = page.locator('.hero-text .name-play');
+    await pronunciation.press('Space');
+    await page.locator('.hero-text .name-play.is-playing').waitFor();
+    await page.waitForFunction(() => performance.getEntriesByType('resource').some(entry => entry.name.endsWith('/assets/audio/orcira.mp3')));
+    assert.ok(mediaRequests.includes('/assets/audio/orcira.mp3'));
+    await pronunciation.click();
+    await page.locator('.hero-text .name-play.is-playing').waitFor({state:'hidden'});
+    assert.equal(await page.locator('.hero-text [role="status"]').textContent(), '');
+    assert.equal(await watch.getAttribute('href'), '/assets/motion/how-orcira-works.mp4');
     assert.ok(await loop.evaluate(v => v.muted && v.loop && !v.paused && v.duration === 14));
     // Chrome can round a composited color channel by one level on a still image.
     async function changedSince(previous) {
@@ -110,7 +121,7 @@ try {
       assert.equal(await current.locator('[data-answer]').innerText().then(text=>text.toLowerCase()),answer);
     }
     await page.waitForTimeout(850);
-    await checkPage('/', /TENSOR/, 'case');
+    await checkPage('/', /ORCIRA/, 'case');
     await page.locator('#case-company a').click();
     await page.locator('[data-case-ready=true][data-case-step="2"]').waitFor();
     assert.match(await page.locator('.case-source').innerText(),/Q9002/);
