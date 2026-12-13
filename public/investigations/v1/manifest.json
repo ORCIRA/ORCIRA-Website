@@ -1,41 +1,49 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "files": [
     {
       "path": "soc-signin.definition.json",
-      "sha256": "09e17c6ffcddbcc6f1cd9eb3c2b7cee390d01a22e31c20451750668dedbd9d5a"
+      "sha256": "1622fd3ca1b1143ac1717343890987b7c126d694133675a4e69a355cf7a1b0eb"
     },
     {
       "path": "soc-signin.bundle.json",
-      "sha256": "fd8b30d5882edff51b8598f817f92e6217c60bdb26d549afce9554419fd9c16c"
+      "sha256": "eac1522607dc2a85ea068fb73767db08bf39786db6fb4b5d6c949e60df15c175"
     },
     {
       "path": "workload-cloud-egress.definition.json",
-      "sha256": "d4ad5050f70f25fe138e81e0c60dcb597de2d3926456cdf0bd02cb90b87214f7"
+      "sha256": "612147ccacbeacfc872945621a2ac529756ca39ad0e02fac1bb1e38e53d8bd77"
     },
     {
       "path": "workload-cloud-egress.bundle.json",
-      "sha256": "2eb2b1489117324cb5bf5befc985e02aecc0a11efa8c5286994c81846ebcc9b3"
+      "sha256": "b9d8f66a277ef95648e860f27059712069927dbc0a295eb21ec043d026126c7f"
     },
     {
       "path": "attachment-host-tool.definition.json",
-      "sha256": "52a54b85d9dbd87cb180e5f08e43bc85f9ee8a52fd5a7f3306b3b782e67c38d2"
+      "sha256": "999d0d9d2123b0b59683a3e7f9870f16d1bd4a769d6d5d221f8d2ae70328e901"
     },
     {
       "path": "attachment-host-tool.bundle.json",
-      "sha256": "9d674c55e2730c5938162fe3fef31d77d2900135208c8a313cb7884bc6c1a591"
+      "sha256": "a26003c1ab9938270a2643b3f95acfecb6158aab36132d8f0f5d6c4e81c030ea"
     },
     {
       "path": "parallel-followup.definition.json",
-      "sha256": "4ba233fe797fc39786e5ad4bd4cf43c2b2a92be9c7ab5bdd89ce9a92fb3b9c51"
+      "sha256": "c1ce403ded9e1004fbb491d5e79216a5ff267ed0269634531b1f676b31fb4c7c"
     },
     {
       "path": "parallel-followup.bundle.json",
-      "sha256": "9f3f487faae5ce273cc82509c302dd964c35ba1e13bb22c88560bc08f5e8fa1e"
+      "sha256": "47e587680ec07d7133b874d48757c1dfd11be0376c4cbf84f66c69d860614710"
+    },
+    {
+      "path": "cloud-review.definition.json",
+      "sha256": "15807fc188de143f4737765cc8853fb5c77e8e73bd272564aaef3f60e915424d"
+    },
+    {
+      "path": "cloud-review.bundle.json",
+      "sha256": "e92f40b20c266d604fa4c683cac7c70732e5dc1d3756ff53212caabaf70ddd94"
     },
     {
       "path": "catalog.json",
-      "sha256": "bdad9a9bb543cab2ee0c09bb435a7679b269daa327ac8e180d80df79e59b00ab"
+      "sha256": "9bd1b88853ae5b64b1b8e4e6c063c8009e6a4d145ff878b269e8662309a6101b"
     }
   ]
 }

@@ -16,7 +16,7 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const routes = [
-    '/', '/archives/', '/archives/0.20260206e/', '/graphs/review/', '/questions/0.20261013b/Q1/', '/start/', '/investigations/', '/investigations/soc-signin/', '/investigations/workload-cloud-egress/', '/investigations/attachment-host-tool/', '/core/', '/docs/', '/about/', '/ai-reliability/', '/conformance/',
+    '/', '/archives/', '/archives/0.20260206e/', '/graphs/review/', '/questions/0.20261013b/Q1/', '/start/', '/investigations/', '/investigations/soc-signin/', '/investigations/workload-cloud-egress/', '/investigations/attachment-host-tool/', '/investigations/cloud-review/', '/core/', '/docs/', '/about/', '/ai-reliability/', '/conformance/',
     '/contribute/', '/extensions/', '/governance/', '/implement/', '/review/',
     '/schemas/', '/standards/', '/questions/', '/questions/0.20260206e/Q1/',
     '/graphs/', '/graphs/coverage/', '/graphs/profiles/',
@@ -32,11 +32,18 @@ try {
       await page.goto(base + route);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(150);
-      if (route === '/') {
+      if (route === '/about/') {
         const graph = JSON.parse(await readFile(new URL('../public/graphs/working/tensor.core.graph.json', import.meta.url)));
-        assert.equal(await page.locator('.field-nodes > circle').count(), graph.nodes.length, 'hero preserves working-node inventory');
-        assert.equal(await page.locator('.field-links > path').count(), graph.edges.length, 'hero uses declared routes');
-        assert.match(await page.locator('.candidate-status').textContent(), /implementation candidate/i);
+        assert.equal(await page.locator('.field-nodes > circle').count(), graph.nodes.length, 'overview preserves working-node inventory');
+        assert.equal(await page.locator('.field-links > path').count(), graph.edges.length, 'overview uses declared routes');
+      }
+      if (route === '/') {
+        const dataset = JSON.parse(await readFile(new URL('../public/dataset/current.json', import.meta.url)));
+        const { questions, routes, domains, eventProfiles } = dataset.counts;
+        assert.deepEqual(await page.locator('.home-register strong').allTextContents(), [questions, routes, domains, eventProfiles].map(n => n.toLocaleString('en-US')));
+        assert.match(await page.locator('.hero-definition').textContent(), /proposed open standard/i);
+        assert.equal(await page.locator('.layer-key').count(), 3);
+        assert.equal(await page.locator('.motion-button').isVisible(), false, 'reduced motion is respected');
         // Overflow clipping can conceal oversized glyphs without enlarging the page.
         const clippedHeadline = await page.locator('.hero-title').evaluate(title => {
           const bounds = title.getBoundingClientRect();

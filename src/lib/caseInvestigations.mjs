@@ -106,7 +106,9 @@ export function caseOccurrenceView(model,index,visibility='all',layers=['public'
     const base=model.instances.get(instance.id);
     const visits=instances.filter(other=>other.questionId===instance.questionId);
     const visit=visits.findIndex(other=>other.id===instance.id)+1;
-    const contextLabel=subjectLabel(instance).replace(/^subject: /,'');
+    // The map names the main subject. The inspector retains every binding.
+    const main = instance.subjectBindings?.subject;
+    const contextLabel = subjectLabel(main ? { ...instance, subjectBindings: { subject: main } } : instance).replace(/^subject: /,'');
     const active=assessments.filter(a=>a.targetInstanceId===instance.id&&!superseded.has(a.id));
     const outcomes=[...new Set(active.map(a=>a.outcome||a.applicability.status))];
     const assessmentSummary=outcomes.length===0?'Awaiting assessment':outcomes.length===1?outcomes[0]:`Separate assessments: ${outcomes.join(' / ')}`;

@@ -1,13 +1,13 @@
 {
-  "name": "TENSOR",
-  "short_name": "TENSOR",
-  "description": "Public investigation knowledge, Core records, and vendor and organization graphs for human and agent teams.",
+  "name": "ORCIRA",
+  "short_name": "ORCIRA",
+  "description": "A proposed open standard for reproducible cyber investigations by people and agents.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0c0f12",
-  "theme_color": "#0c0f12",
+  "background_color": "#080d0c",
+  "theme_color": "#080d0c",
   "shortcuts": [
     {
       "name": "Graph Studio",
@@ -32,17 +32,17 @@
   ],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "/icons/tensor-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icons/tensor-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icons/tensor-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

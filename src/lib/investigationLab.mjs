@@ -116,7 +116,7 @@ export function summarizeValidation(report) {
   const status = report?.status;
   return {
     counts,
-    title: status === 'pass' ? 'Reference checks passed' : status === 'fail' ? 'Validation failed' : 'Interpretation remains indeterminate',
+    title: status === 'pass' ? 'Record checks passed' : status === 'fail' ? 'Validation failed' : 'Interpretation remains indeterminate',
     description: status === 'pass'
       ? 'The supplied bundle satisfies the supported structural and semantic checks for this binding.'
       : status === 'fail'

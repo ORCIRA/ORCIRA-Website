@@ -1,0 +1,22 @@
+.knowledge-field { position:relative; max-width:54rem; margin:var(--space-4) auto; }
+.field-open { display: block; color: var(--text-primary); text-decoration: none; }
+.field-scene { display: block; width: 100%; overflow: visible; }
+.field-coordinate { stroke: var(--line-strong); stroke-width: .7; opacity: .32; }
+.field-links { stroke: var(--field-ice); stroke-width: .55; opacity: .18; }
+.field-selected { stroke: var(--accent-primary); stroke-width: 1.1; opacity: .72; }
+.field-pulse { stroke: var(--text-primary); stroke-width: 1.8; stroke-dasharray: 8 100; opacity: 0; }
+.circuit-frame[data-ambient-motion='running'] ~ .app-shell .field-pulse { opacity: .85; animation: field-transit 9s linear infinite; }
+.circuit-frame[data-ambient-motion='running'] ~ .app-shell .field-pulse-1 { animation-delay: -3s; }
+.circuit-frame[data-ambient-motion='running'] ~ .app-shell .field-pulse-2 { animation-delay: -6s; }
+@keyframes field-transit { to { stroke-dashoffset: -108; } }
+.field-crosshair { stroke: var(--accent-primary); stroke-width: .9; }
+.field-domain-labels { font: 500 9px var(--font-mono); letter-spacing: 1.6px; fill: var(--text-secondary); }
+.field-domain-labels path { fill: none; stroke: var(--line-strong); stroke-width: .6; }
+.field-registration { font: 8px var(--font-mono); letter-spacing: 1.6px; fill: var(--text-muted); }
+.field-launch { margin-bottom:1rem; display: flex; gap: .9rem; align-items: center; font-size: .83rem; }
+.field-launch-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; transition: background 180ms, transform 180ms; color: var(--accent-primary); }
+.field-open:hover .field-launch-icon { background: var(--accent-soft); transform: rotate(45deg); }
+.field-launch small { display: block; font: .6rem var(--font-mono); color: var(--text-muted); margin-top: .45rem; }
+.knowledge-field figcaption { display: flex; gap: 1rem; justify-content: center; font: .6rem var(--font-mono); color: var(--text-muted); }
+.field-status::before { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--accent-primary); border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
+.knowledge-field figcaption { flex-wrap:wrap; }

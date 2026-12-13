@@ -19,7 +19,11 @@ const provenance=JSON.parse(await readFile(path.join(root,'core/0.1.0-draft.1/pr
 const review=JSON.parse(await readFile(path.join(root,'review/current/manifest.json')));
 const expectedAliases=await documentAliases(root,provenance,review);
 const redirectText=await readFile(path.join(root,'_redirects'),'utf8');
-const aliases=new Map(redirectText.trim().split('\n').filter(Boolean).map(line=>{
+const filmRedirect = '/assets/motion/how-tensor-works.mp4 /assets/motion/how-orcira-works.mp4 301\n';
+if (!redirectText.startsWith(filmRedirect) || !await localTarget(root, '/assets/motion/how-orcira-works.mp4')) {
+  throw new Error('Missing permanent redirect or destination for the original film');
+}
+const aliases=new Map(redirectText.slice(filmRedirect.length).trim().split('\n').filter(Boolean).map(line=>{
   const [from,to,status,...extra]=line.split(/\s+/);
   if(status!=='302'||extra.length)throw new Error(`Unexpected document redirect: ${line}`);
   return [from,to];

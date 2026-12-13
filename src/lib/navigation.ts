@@ -1,21 +1,29 @@
 export const navigation = [
-  { title: 'Start here', url: '/start/' },
-  { title: 'Core', url: '/core/' },
+  { title: 'How it works', url: '/start/' },
+  { title: 'Cases', url: '/investigations/' },
   { title: 'Graph', url: '/graphs/' },
-  { title: 'Investigation Lab', url: '/investigation-lab/' },
-  { title: 'Implement', url: '/implement/' },
+  { title: 'Developers', url: '/implement/' },
+];
+
+export const quickLinks = [
+  { title: 'All resources', url: '/docs/' },
+  { title: 'Question catalog', url: '/questions/' },
+  { title: 'ORCIRA Core', url: '/core/' },
   { title: 'Vendors & organizations', url: '/extensions/' },
-  { title: 'Resources', url: '/docs/' },
+  { title: 'Graph Studio', url: '/studio/' },
+  { title: 'Technical review', url: '/review/' },
+  { title: 'Standards relationships', url: '/standards/' },
+  { title: 'Historical archives', url: '/archives/' },
 ];
 
 export const resourceGroups = [
   { title: 'Start here', resources: [
-    { title: 'TENSOR in five minutes', url: '/start/', description: 'One SOC investigation, the shared model, and how human, agent, vendor, and company roles fit together.' },
+    { title: 'ORCIRA in five minutes', url: '/start/', description: 'One SOC investigation, the shared model, and how human, agent, vendor, and company roles fit together.' },
   ] },
   { title: 'Specification', resources: [
-    { title: 'TENSOR Core', url: '/core/', description: 'Investigation model, contract, binding, and reference cases.' },
+    { title: 'ORCIRA Core', url: '/core/', description: 'Investigation model, contract, binding, and reference cases.' },
     { title: 'JSON Schemas', url: '/schemas/', description: 'Versioned schemas for bundles, definitions, records, and published graphs.' },
-    { title: 'Standards relationships', url: '/standards/', description: 'TENSOR alongside ATT&CK, D3FEND, ATLAS, CASE/UCO, and related standards.' },
+    { title: 'Standards relationships', url: '/standards/', description: 'ORCIRA alongside ATT&CK, D3FEND, ATLAS, CASE/UCO, and related standards.' },
     { title: 'Human and agent investigations', url: '/ai-reliability/', description: 'Attribution, assessment history, policy, and authority across mixed teams.' },
   ] },
   { title: 'Implementation', resources: [
@@ -25,7 +33,7 @@ export const resourceGroups = [
     { title: 'Investigation Lab', url: '/investigation-lab/', description: 'Local inspection, validation, replay, and exchange of investigation bundles.' },
   ] },
   { title: 'Graph resources', resources: [
-    { title: 'Cross-domain investigations', url: '/investigations/', description: 'Matching interactive graphs and Core records across seven domains, with human, agent, vendor, and company roles.' },
+    { title: 'Reference investigations', url: '/investigations/', description: 'Matching interactive graphs and Core records across seven domains, with human, agent, vendor, and company roles.' },
     { title: 'Investigation atlas', url: '/graphs/', description: 'All current public questions, evidence criteria, routes, and guided examples.' },
     { title: 'Event profiles', url: '/graphs/profiles/', description: 'Sixteen event contexts and example paths across seven domains.' },
     { title: 'Question and route review', url: '/graphs/review/', description: 'Item-level semantic review, independent challenges, exact source pins, and scope limits.' },
@@ -39,19 +47,13 @@ export const resourceGroups = [
     { title: 'Historical archives', url: '/archives/', description: 'Earlier graph releases and review snapshots preserved for citation.' },
     { title: 'Governance', url: '/governance/', description: 'Current stewardship, proposed governance, and public decision process.' },
     { title: 'Contributions', url: '/contribute/', description: 'Question reviews, implementation reports, mappings, and proposals.' },
-    { title: 'About TENSOR', url: '/about/', description: 'Purpose, scope, public foundation, and project status.' },
+    { title: 'About ORCIRA', url: '/about/', description: 'Purpose, scope, public foundation, and project status.' },
   ] },
 ];
 
 export const footerNavigation = [
-  { title: 'Start here', url: '/start/' },
   { title: 'About', url: '/about/' },
-  { title: 'Resources', url: '/docs/' },
-  { title: 'Implement', url: '/implement/' },
-  { title: 'Vendors & organizations', url: '/extensions/' },
-  { title: 'Review', url: '/review/' },
-  { title: 'Dataset', url: '/dataset/current.json' },
-  { title: 'Archives', url: '/archives/' },
+  { title: 'Documentation', url: '/docs/' },
   { title: 'Governance', url: '/governance/' },
-  { title: 'GitHub', url: 'https://github.com/tensor-standards-consortium/TENSOR-Framework' },
+  { title: 'GitHub', url: 'https://github.com/ORCIRA/ORCIRA-Framework' },
 ];

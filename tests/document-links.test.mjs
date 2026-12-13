@@ -14,7 +14,7 @@ test('repository-relative document links resolve to hosted copies or exact known
     await mkdir(path.join(root,'docs'),{recursive:true});await mkdir(path.join(root,'graphs'),{recursive:true});
     await writeFile(path.join(root,'docs/method.md'),'[Graph](../drafts/graph.json) · [Verifier](../scripts/verify.py)');
     await writeFile(path.join(root,'graphs/current.json'),'{}');
-    const provenance={sourceRepository:'https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework',files:[
+    const provenance={sourceRepository:'https://github.com/ORCIRA/ORCIRA-Framework',files:[
       {source:'docs/method.md',target:'public/docs/method.md'},{source:'drafts/graph.json',target:'public/graphs/current.json'}]};
     const review={sourceCommit:'a'.repeat(40),files:[{path:'docs/method.md'},{path:'drafts/graph.json'},{path:'scripts/verify.py'}]};
     const aliases=await documentAliases(root,provenance,review);

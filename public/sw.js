@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tensor-pwa-v11';
+const CACHE_NAME = 'orcira-pwa-v14';
 const PRECACHE_URLS = [
   '/',
   '/offline/',
@@ -12,11 +12,11 @@ const PRECACHE_URLS = [
   '/studio/',
   '/investigation-lab/',
   '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  '/icons/tensor-192.png',
+  '/icons/tensor-512.png',
   '/assets/js/app-init.js',
-  '/assets/img/logo-tensor-icon.png',
-  '/assets/img/logo-tensor-framework.png'
+  '/icons/tensor-layers.svg',
+  '/assets/img/layers.jpg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -142,6 +142,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) {
     return;
   }
+
+  // Let the browser request byte ranges and stream optional video and audio.
+  if (url.pathname.startsWith('/assets/motion/') || url.pathname.startsWith('/assets/audio/')) return;
 
   // Mutable public dataset paths must never fall back to a previous dataset.
   // Historical releases and ordinary reading pages retain their offline policy.

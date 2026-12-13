@@ -20,7 +20,7 @@ const clusterLabels = layout.clusters.map(cluster => {
 ---
 <figure class="knowledge-field" aria-labelledby="field-caption" data-node-count={graph.nodes.length} data-route-count={graph.edges.length}>
   <a class="field-open" href="/graphs/?renderer=3d" aria-label={`Explore all ${graph.nodes.length} working questions in the 3D graph`}>
-    <svg class="field-scene" viewBox="0 0 1100 740" role="img" aria-label="The working TENSOR graph, projected by investigation domain">
+    <svg class="field-scene" viewBox="0 0 1100 740" role="img" aria-label="The working ORCIRA graph, projected by investigation domain">
       <defs>
         <radialGradient id="field-aura"><stop stop-color="var(--field-glow)" stop-opacity=".17"/><stop offset="1" stop-color="var(--bg-app)" stop-opacity="0"/></radialGradient>
         <radialGradient id="field-aura-cold"><stop stop-color="var(--field-ice)" stop-opacity=".16"/><stop offset="1" stop-color="var(--bg-app)" stop-opacity="0"/></radialGradient>
@@ -36,7 +36,7 @@ const clusterLabels = layout.clusters.map(cluster => {
       <g class="field-nodes">{[...points.entries()].map(([id,p]) => <circle cx={p.x} cy={p.y} r={id==='Q1'?5:1.2+p.depth*1.5} fill={p.color} opacity={.48+p.depth*.5}/>)}</g>
       <g class="field-crosshair" fill="none">{['Q1','Q155'].map(id => {const p=points.get(id);return <g><circle cx={p.x} cy={p.y} r="12"/><path d={`M${p.x-18} ${p.y}h8M${p.x+10} ${p.y}h8M${p.x} ${p.y-18}v8M${p.x} ${p.y+10}v8`}/></g>;})}</g>
       <g class="field-domain-labels">{clusterLabels.map(c => <g transform={`translate(${c.x-20} ${c.y-74})`}><path d="M0 16V5H28"/><text x="7" y="0">{c.domain.toUpperCase()}</text></g>)}</g>
-      <g class="field-registration"><text x="132" y="664">TENSOR / KNOWLEDGE FIELD</text><text x="900" y="84">{String(layout.clusters.length).padStart(2, '0')} DOMAINS</text></g>
+      <g class="field-registration"><text x="132" y="664">ORCIRA / KNOWLEDGE FIELD</text><text x="900" y="84">{String(layout.clusters.length).padStart(2, '0')} DOMAINS</text></g>
     </svg>
     <span class="field-launch"><span class="field-launch-icon" aria-hidden="true">↗</span><span>Enter the investigation atlas<small>Explore in 2D or 3D</small></span></span>
   </a>

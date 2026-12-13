@@ -1,0 +1,46 @@
+<div class="name-guide">
+  <span class="name-spelling">O-R-C-I-R-A</span>
+  <span class="name-sound">or-<strong>SEER</strong>-uh</span>
+  <button type="button" class="name-play" hidden aria-label="Hear ORCIRA pronounced and spelled" title="Hear ORCIRA pronounced and spelled">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>
+    </svg>
+  </button>
+  <noscript><a href="/assets/audio/orcira.mp3">Listen</a></noscript>
+  <span role="status"></span>
+</div>
+
+<script>
+  // A single on-demand clip keeps the pronunciation consistent across devices.
+  const players = document.querySelectorAll<HTMLButtonElement>('.name-play');
+  const clip = new Audio();
+  const label = 'Hear ORCIRA pronounced and spelled';
+  function setPlaying(playing: boolean) {
+    for (const player of players) {
+      player.classList.toggle('is-playing', playing);
+      player.title = playing ? 'Stop pronunciation' : label;
+      player.setAttribute('aria-label', player.title);
+    }
+  }
+  clip.addEventListener('pause', () => setPlaying(false));
+  clip.addEventListener('play', () => setPlaying(true));
+  for (const player of players) {
+    player.hidden = false;
+    player.addEventListener('click', async () => {
+      const status = player.parentElement!.querySelector('[role="status"]')!;
+      status.textContent = '';
+      if (!clip.paused) {
+        clip.pause();
+        return;
+      }
+      clip.src = '/assets/audio/orcira.mp3';
+      try {
+        await clip.play();
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        setPlaying(false);
+        status.textContent = 'Audio unavailable';
+      }
+    });
+  }
+</script>

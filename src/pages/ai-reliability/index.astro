@@ -4,7 +4,7 @@ import DocumentLayout from '../../layouts/DocumentLayout.astro';
 import { absoluteUrl, seo } from '../../data/seo';
 
 const meta = seo.aiReliability;
-const siteUrl = Astro.site?.toString() || 'https://tensor-standards.pages.dev/';
+const siteUrl = Astro.site?.toString() || 'https://orcira.org/';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
@@ -18,7 +18,7 @@ const jsonLd = {
   <ContentCard>
 <p class="section-kicker">Human, agent, and mixed-team investigations</p>
     <h2>A common record across investigator types</h2>
-    <p>TENSOR uses the same question, evidence, assessment, and decision model for people and agents. An agent can participate in an investigation, be the subject of one, or occupy different roles in different contexts.</p>
+    <p>ORCIRA uses the same question, evidence, assessment, and decision model for people and agents. An agent can participate in an investigation, be the subject of one, or occupy different roles in different contexts.</p>
     <p>Attribution identifies the actor responsible for an entry. Question context identifies the subject, time, and parameters being assessed. These roles remain explicit during a handoff.</p>
     <h2>Recorded claims</h2>
     <table><thead><tr><th>Entry</th><th>Agent-transfer example</th></tr></thead><tbody><tr><td>Observation</td><td>A tool-call log records an outbound request.</td></tr><tr><td>Assessment</td><td>The available evidence initially leaves the transmitted content unknown.</td></tr><tr><td>Decision</td><td>An investigator records a collection decision and its policy context.</td></tr><tr><td>Action record</td><td>A collection operation is reported as planned, attempted, or completed.</td></tr></tbody></table>

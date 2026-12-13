@@ -62,15 +62,17 @@ try {
   assert.equal(await page.locator('.atlas-stage').getAttribute('data-node-count'),String(projected(Number(await page.locator('.case-workspace').getAttribute('data-case-step'))).graph.nodes.length));
   await page.waitForTimeout(500);await page.locator('.case-body').screenshot({path:output+`/${sample.id}-3d.png`});
   await page.getByRole('button',{name:'Atlas',exact:true}).click();await ready();
-  await page.getByRole('button',{name:'Play',exact:true}).click();await page.waitForTimeout(7200);await at(2);assert.equal(await page.getByRole('button',{name:'Pause',exact:true}).isVisible(),true);
+  const labStep = Math.min(2,frames.length-2), inspectedStep=labStep+1;
+  if(labStep===1) { await page.locator('.case-step-navigation button').first().click();await at(0); }
+  await page.getByRole('button',{name:'Play',exact:true}).click();await page.waitForTimeout(7200);await at(labStep);assert.equal(await page.getByRole('button',{name:'Pause',exact:true}).isVisible(),true);
   await page.getByRole('checkbox',{name:'Vendor',exact:true}).uncheck();assert.equal(await page.getByRole('button',{name:'Play',exact:true}).isVisible(),true);await page.getByRole('checkbox',{name:'Vendor',exact:true}).check();
   await page.waitForTimeout(500);await page.locator('.case-body').screenshot({path:output+`/${sample.id}-atlas.png`});
-  await page.getByRole('link',{name:'Open this step in the Lab',exact:false}).click();await page.waitForURL(base+`/investigation-lab/?case=${sample.id}&step=2`);await ready();await at(2);
+  await page.getByRole('link',{name:'Open this step in the Lab',exact:false}).click();await page.waitForURL(base+`/investigation-lab/?case=${sample.id}&step=${labStep}`);await ready();await at(labStep);
   assert.match(await page.locator('#il-validation-title').textContent(),/checks passed/i);
-  await page.getByRole('button',{name:'Next case step',exact:true}).click();await at(3);
+  await page.getByRole('button',{name:'Next case step',exact:true}).click();await at(inspectedStep);
   await page.getByRole('button',{name:'Inspect this assessment and its inputs',exact:true}).click();assert.equal(await page.locator('.il-entry').count(),1);
   assert.doesNotMatch(await page.locator('.il-entry').innerText(), /urn:tensor:|\b(?:s-42|r-7|job-17|tx-71|obj-9|h-17|req-42)\b/);
-  const inspectedAssessment=source.record.entries.find(e=>e.id===frames[3].assessmentId);
+  const inspectedAssessment=source.record.entries.find(e=>e.id===frames[inspectedStep].assessmentId);
   const inspectedInstance=source.record.entries.find(e=>e.id===inspectedAssessment.targetInstanceId);
   const inspectedQuestion=definition.questions.find(q=>q.id===inspectedInstance.questionId);
   const reference=page.locator('.il-entry .il-reference').first();
@@ -78,8 +80,8 @@ try {
   await reference.click();assert.equal(await page.locator('.il-entry h3').textContent(),inspectedQuestion.prompt);
   await page.locator('.il-entry-id summary').click();assert.match(await page.locator('.il-entry-id').innerText(),/urn:tensor:/);
   await page.locator('.il-entry-id summary').click();
-  await page.getByRole('button',{name:'Case walkthrough',exact:true}).click();await ready();await at(3);
-  assert.equal(await page.getByRole('link',{name:'Open this step in the graph',exact:false}).getAttribute('href'),`/investigations/${sample.id}/?step=3`);
+  await page.getByRole('button',{name:'Case walkthrough',exact:true}).click();await ready();await at(inspectedStep);
+  assert.equal(await page.getByRole('link',{name:'Open this step in the graph',exact:false}).getAttribute('href'),`/investigations/${sample.id}/?step=${inspectedStep}`);
   const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Download bundle ↓',exact:true}).click();const download=await downloadPromise;const filename=output+`/${sample.id}.bundle.json`;await download.saveAs(filename);
   assert.deepEqual(JSON.parse(await readFile(filename,'utf8')),source,'graph and Lab must retain the same record and exact definition strings');
   await page.locator('#il-bundle-file').setInputFiles(filename);await page.waitForFunction(()=>document.querySelector('.il-workspace-bar .il-eyebrow')?.textContent.includes('Imported record'));assert.match(await page.locator('#il-validation-title').textContent(),/checks passed/i);

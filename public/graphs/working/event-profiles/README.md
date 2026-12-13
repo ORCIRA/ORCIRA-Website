@@ -1,6 +1,8 @@
 # Public event profiles · 0.1.0-draft.2
 
-Sixteen explicitly versioned profiles extend the event contexts usable with the 609-question working graph, across all seven domains. The working graph `0.20261013b` and its criteria incorporate the separate semantic review. Schema `0.20260206e`, published releases, the investigation-record Core candidate and frozen institutional review package remain unchanged. These are **author-tested public drafts**, not institutionally approved profiles or a universal coverage claim. No invitations have been sent.
+Sixteen explicitly versioned profiles extend the event contexts usable with the 609-question working graph, across all seven domains. The working graph `0.20261016a` and its criteria include the October 16 contextual routing revision. Schema `0.20260206e`, published releases, the investigation-record Core candidate and frozen institutional review package remain unchanged. These are **author-tested public drafts**, not institutionally approved profiles or a universal coverage claim. No invitations have been sent.
+
+Inventory checked on 13 December 2026 against the current dataset manifest.
 
 ## Contract
 

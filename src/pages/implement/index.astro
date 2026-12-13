@@ -7,7 +7,7 @@ import DocumentLayout from '../../layouts/DocumentLayout.astro';
 import { absoluteUrl, seo } from '../../data/seo';
 
 const meta = seo.implement;
-const siteUrl = Astro.site?.toString() || 'https://tensor-standards.pages.dev/';
+const siteUrl = Astro.site?.toString() || 'https://orcira.org/';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
@@ -21,7 +21,7 @@ const jsonLd = {
   <ContentCard>
 <p class="section-kicker">Core 0.1.0-draft.1 · Getting started</p>
     <h2>Implementation quick start</h2>
-    <p>For an introduction to the model, <a href="/start/">TENSOR in five minutes</a> follows a SOC investigation before the technical workflow below.</p>
+    <p>Start with a fictional case. Export its record, open it in a second tool and check whether the questions, answers and evidence still agree. <a href="/start/">See the case in five minutes</a>.</p>
     <p>The reference implementation validates portable investigation bundles. A bundle contains an investigation record and the exact definitions referenced by that record. The browser and command-line tools use the same candidate binding.</p>
     <div class="cta-group"><Button variant="primary" href="/investigation-lab/?case=soc-signin">Open the SOC case in the Lab</Button><Button variant="secondary" href="/extensions/">Vendor and organization graphs</Button></div>
 
@@ -35,8 +35,8 @@ const jsonLd = {
 
     <h2>Command-line workflow</h2>
     <p>The reproducible Core baseline uses Node.js 24.21.0, npm 11.19.0, and the source commit pinned in the <a href="/review/">technical review package</a>:</p>
-    <pre><code>{`git clone https://github.com/tensor-standards-consortium/TENSOR-Framework.git
-cd TENSOR-Framework
+    <pre><code>{`git clone https://github.com/ORCIRA/ORCIRA-Framework.git
+cd ORCIRA-Framework
 git checkout --detach ${review.sourceCommit}
 npm ci
 npm run check

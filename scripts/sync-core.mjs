@@ -149,14 +149,14 @@ async function sourceSnapshot(options) {
   if (hash(pairs.find((file) => file.source === LEGACY).bytes) !== LEGACY_SHA256) fail('Published legacy graph does not match its pinned SHA-256. No files were written.');
   const git = (...args) => execFileSync('git', ['-C', source, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   if (path.resolve(git('rev-parse', '--show-toplevel')) !== source) fail('--framework must identify the root of its Git checkout.');
-  if (!/^(?:https:\/\/github\.com\/|git@github\.com:)tensor-standards-consortium\/tensor-framework(?:\.git)?\/?$/i.test(git('remote', 'get-url', 'origin'))) fail('Framework origin must be the TENSOR Standards Consortium framework repository.');
+  if (!/^(?:https:\/\/github\.com\/|git@github\.com:)orcira\/orcira-framework(?:\.git)?\/?$/i.test(git('remote', 'get-url', 'origin'))) fail('Framework origin must be the ORCIRA framework repository.');
   const head = git('rev-parse', 'HEAD');
   if (!/^[0-9a-f]{40}$/.test(head)) fail('Framework HEAD must be a full Git commit hash.');
   const manifest = {
     format: 'tensor-website-source-manifest',
     manifestVersion: 1,
     bindingVersion: VERSION,
-    sourceRepository: 'https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework',
+    sourceRepository: 'https://github.com/ORCIRA/ORCIRA-Framework',
     sourceCommit: head,
     sourceDirty: Boolean(git('status', '--porcelain', '--untracked-files=all')),
     foundingSource: options.founding ? 'external-draft-bootstrap' : 'framework-repository',
@@ -167,7 +167,7 @@ async function sourceSnapshot(options) {
 
 async function checkManifest() {
   const manifest = JSON.parse(await readFile(await safePath(WEBSITE, MANIFEST), 'utf8'));
-  if (manifest.format !== 'tensor-website-source-manifest' || manifest.manifestVersion !== 1 || manifest.bindingVersion !== VERSION || manifest.sourceRepository !== 'https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework' || !/^[0-9a-f]{40}$/.test(manifest.sourceCommit) || typeof manifest.sourceDirty !== 'boolean' || !['framework-repository', 'external-draft-bootstrap'].includes(manifest.foundingSource) || !Array.isArray(manifest.files)) fail('Invalid generated provenance manifest.');
+  if (manifest.format !== 'tensor-website-source-manifest' || manifest.manifestVersion !== 1 || manifest.bindingVersion !== VERSION || manifest.sourceRepository !== 'https://github.com/ORCIRA/ORCIRA-Framework' || !/^[0-9a-f]{40}$/.test(manifest.sourceCommit) || typeof manifest.sourceDirty !== 'boolean' || !['framework-repository', 'external-draft-bootstrap'].includes(manifest.foundingSource) || !Array.isArray(manifest.files)) fail('Invalid generated provenance manifest.');
   const seen = new Set();
   for (const name of INVESTIGATION_FILES) if (!manifest.files.some(file=>file.target===`${INVESTIGATION_TARGET}/${name}`)) fail(`Missing investigation artifact: ${name}`);
   for (const file of manifest.files) {

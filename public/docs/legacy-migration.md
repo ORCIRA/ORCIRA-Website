@@ -1,6 +1,8 @@
 # Legacy graph preservation and migration inventory
 
-The [current public dataset](../dataset/current.json) uses graph `0.20261013b`: 609 questions and 2,131 routes, under unchanged graph schema `0.20260206e`. The website, Studio, Lab reference cases and current review package use this same inventory. Event profiles supply explicit assessment contexts; vendor and organization layers add their own declared content above the public graph.
+The [current public dataset](../dataset/current.json) uses graph `0.20261016a`: 609 questions and 1,743 routes, under unchanged graph schema `0.20260206e`. The website, Studio, Lab reference cases and current review package use this same inventory. Event profiles supply explicit assessment contexts; vendor and organization layers add their own declared content above the public graph.
+
+Inventory checked on 13 December 2026 against the current dataset manifest.
 
 The original published graph `0.20260206e` (588 questions and 1,554 routes) remains an exact historical archive under its original contract and identifiers. It is not a second active dataset or a different graph for reviewers.
 
@@ -13,7 +15,7 @@ The new candidate adds portable records of actual investigative reasoning. It do
 From the repository root, write to a new file outside `releases/`:
 
 ```sh
-python3 scripts/inventory_legacy_graph.py --graph-path releases/core/graphs/v0.20260206e/tensor.core.graph.json --source-id https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework/tree/main/releases/core/graphs --output /tmp/tensor-legacy-inventory.json
+python3 scripts/inventory_legacy_graph.py --graph-path releases/core/graphs/v0.20260206e/tensor.core.graph.json --source-id https://github.com/ORCIRA/ORCIRA-Framework/tree/main/releases/core/graphs --output /tmp/tensor-legacy-inventory.json
 ```
 
 The command refuses to overwrite an existing output. It records the exact input digest and version, preserves parsed legacy questions/edges, and proposes deterministic source-scoped identifiers for human review. The source URI identifies a definition series; the digest identifies the actual bytes. A mutable repository URL alone is not an artifact pin.

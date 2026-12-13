@@ -4,7 +4,7 @@ import dataset from '../../public/dataset/current.json' with {type:'json'};
 export const GUIDE_GRAPH_VERSION = dataset.graphVersion;
 export const GUIDE_GRAPH_SHA256 = dataset.files.find(f=>f.publicPath===dataset.graph).sha256;
 export const GUIDE_CRITERIA_SHA256 = dataset.files.find(f=>f.publicPath===dataset.criteria).sha256;
-export const GUIDE_PROVENANCE = 'TENSOR-authored illustrative evidence and assessments; no real incident data. Steps are presentation order, not event-time chronology. These guides demonstrate the working graph, not Core record conformance or investigation effectiveness.';
+export const GUIDE_PROVENANCE = 'ORCIRA-authored illustrative evidence and assessments; no real incident data. Steps are presentation order, not event-time chronology. These guides demonstrate the working graph, not Core record conformance or investigation effectiveness.';
 const step = (questionId, outcome, title, evidence, rationale, limitation) => ({ questionId, outcome, title, evidence, rationale, limitation });
 export const GUIDES = [
   {

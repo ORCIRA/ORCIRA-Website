@@ -1,4 +1,4 @@
-/* Graph workspace treatment within the shared TENSOR token and component system. */
+/* Graph workspace treatment within the shared ORCIRA token and component system. */
 .atlas-page { width: min(var(--workspace-width), calc(100% - var(--page-gutter) * 2)); margin: 1.6rem auto 0; }
 .atlas { --atlas-ink: var(--bg-canvas); --atlas-line: var(--line-canvas); background: var(--atlas-ink); color: var(--text-primary); border: 1px solid var(--atlas-line); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 24px 70px var(--shadow-color); }
 .atlas * { min-width: 0; }

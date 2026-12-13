@@ -1,40 +1,57 @@
 ---
-import { navigation } from '../lib/navigation';
+import { navigation, quickLinks } from '../lib/navigation';
 import Brand from './Brand.astro';
 
-const pathname = Astro.url.pathname;
+const active = (url: string) => Astro.url.pathname.startsWith(url) ? 'page' : undefined;
 ---
-
 <header class="site-header">
   <div class="header-inner container">
-    <div class="header-logo">
-      <Brand />
-      <p class="header-brand-note">Standards Consortium</p>
-    </div>
-
-    <nav class="header-nav" aria-label="Primary">
-      <ul>
-        {navigation.map((item) => {
-          const isExternal = item.url.startsWith('http');
-          const isActive =
-            !isExternal &&
-            (item.url === '/' ? pathname === '/' : pathname === item.url || pathname.startsWith(item.url));
-
-          return (
-            <li>
-              <a
-                href={item.url}
-                class={isActive ? 'is-active' : ''}
-                aria-current={isActive ? 'page' : undefined}
-                target={isExternal ? '_blank' : undefined}
-                rel={isExternal ? 'noopener noreferrer' : undefined}
-              >
-                {item.title}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+    <Brand />
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Navigation menu" hidden>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8H22M2 16H22" /></svg>
+    </button>
+    <nav class="header-nav" aria-label="Primary" id="site-navigation">
+      {navigation.map(item => <a href={item.url} aria-current={active(item.url)}>{item.title}</a>)}
+      <details class="resource-menu">
+        <summary>Resources
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 5 6 6 6-6" /></svg>
+        </summary>
+        <div class="resource-menu-list">
+          {quickLinks.map(item => <a href={item.url} aria-current={active(item.url)}>{item.title}</a>)}
+        </div>
+      </details>
     </nav>
+    <a class="open-lab" href="/investigation-lab/" aria-current={active('/investigation-lab/')}>Open Lab <span aria-hidden="true">↗</span></a>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const resources = header.querySelector<HTMLDetailsElement>('.resource-menu')!;
+  const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+  function closeMenus() {
+    toggle.setAttribute('aria-expanded', 'false');
+    resources.open = false;
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => expanded() ? closeMenus() : toggle.setAttribute('aria-expanded', 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (resources.open) {
+      resources.open = false;
+      resources.querySelector('summary')?.focus();
+    } else if (expanded()) {
+      closeMenus();
+      toggle.focus();
+    }
+  });
+  function dismissOutside(event: Event) {
+    const target = event.target as Node;
+    if (!header.contains(target)) closeMenus();
+    else if (!resources.contains(target)) resources.open = false;
+  }
+  document.addEventListener('click', dismissOutside);
+  document.addEventListener('focusin', dismissOutside);
+  window.matchMedia('(max-width: 850px)').addEventListener('change', closeMenus);
+</script>

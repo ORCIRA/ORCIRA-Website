@@ -25,18 +25,18 @@ interface Props {
 }
 
 const {
-  title = 'TENSOR',
-  description = 'A public standard for cyber investigations, usable by people and agents.',
+  title = 'ORCIRA',
+  description = 'A proposed open standard for reproducible cyber investigations by people and agents.',
   hidePageTitle = false,
   canonicalPath = Astro.url.pathname,
-  ogImage = '/assets/img/logo-tensor-framework.png',
+  ogImage = '/assets/img/investigation-layers.webp',
   ogType = 'website',
   twitterCard = 'summary_large_image',
   noindex = false,
   jsonLd,
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString() || 'https://tensor-standards.pages.dev/';
+const siteUrl = Astro.site?.toString() || 'https://orcira.org/';
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteUrl).toString();
 const jsonLdEntries = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
@@ -55,7 +55,7 @@ const configuredReleaseAllowedHosts = import.meta.env.RELEASE_ALLOWED_HOSTS
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icons/tensor-layers.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -74,11 +74,11 @@ const configuredReleaseAllowedHosts = import.meta.env.RELEASE_ALLOWED_HOSTS
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/tensor-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     {jsonLdEntries.map((entry) => (
@@ -91,7 +91,7 @@ const configuredReleaseAllowedHosts = import.meta.env.RELEASE_ALLOWED_HOSTS
     data-release-allowed-hosts={configuredReleaseAllowedHosts || undefined}
     data-private-workspace={Astro.url.pathname.startsWith('/investigation-lab') || Astro.url.pathname.startsWith('/studio') ? 'true' : undefined}
   >
-    <CircuitFrame />
+    {['/about/', '/studio/', '/graphs/'].includes(Astro.url.pathname) && <CircuitFrame />}
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
       <Header />

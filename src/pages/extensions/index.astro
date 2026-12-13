@@ -6,7 +6,7 @@ import DocumentLayout from '../../layouts/DocumentLayout.astro';
 import { absoluteUrl, seo } from '../../data/seo';
 
 const meta = seo.extensions;
-const siteUrl = Astro.site?.toString() || 'https://tensor-standards.pages.dev/';
+const siteUrl = Astro.site?.toString() || 'https://orcira.org/';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
@@ -19,8 +19,9 @@ const jsonLd = {
 <DocumentLayout title={meta.title} description={meta.description} canonicalPath={meta.canonicalPath} ogType={meta.ogType} jsonLd={jsonLd}>
   <ContentCard>
 <p class="section-kicker">Public foundation · Product and organization layers</p>
-    <h2>Graphs built above TENSOR</h2>
-    <p>TENSOR separates shared investigation knowledge from product knowledge and organizational process. Vendors and organizations can add their own graphs, evidence mappings, and workflows above the public foundation.</p>
+    <h2>Graphs built above ORCIRA</h2>
+    <p><a href="/investigations/cloud-review/">Follow a cloud change from Q4 to the handoff</a>. A vendor checks the export in Q9001. The organization applies its review policy in Q9002. See why a missing resource classification keeps that decision open.</p>
+    <p>ORCIRA separates shared investigation knowledge from product knowledge and organizational process. Vendors and organizations can add their own graphs, evidence mappings, and workflows above the public foundation.</p>
     <p>A vendor layer describes how a product supports an investigation. An organization layer describes how the same findings fit local policy and operations. Both retain the identity and meaning of the public questions they extend.</p>
     <div class="cta-group"><Button variant="primary" href={'/studio/?graph=0.20261016a&example=cloud-layers&node=Q4'}>Open the layering example</Button><Button variant="secondary" href="/examples/layers/cloud-investigation.layers.json" download>Download example layers</Button></div>
 

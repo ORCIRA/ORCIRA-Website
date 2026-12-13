@@ -3,7 +3,7 @@ import { artifactDigest, datasetArtifact } from '../lib/datasetArtifact.mjs';
 import { studioPositions, studioNeighborhoodPositions } from '../lib/studioLayout.mjs';
 import { questionLabel, compactQuestionLabel } from '../lib/displayLabels.mjs';
 import { useEffect, useRef } from 'react';
-import { checkLayerBase, checkLegacyGraphStructure, mergeLegacyGraphWithLayers } from '../lib/legacyGraph.mjs';
+import { layerMetadata, checkLayerBase, checkLegacyGraphStructure, mergeLegacyGraphWithLayers } from '../lib/legacyGraph.mjs';
 import { resolveApiOrigins } from '../lib/runtimeApi';
 import {
   buildFrameworkAssetUrls,
@@ -224,6 +224,8 @@ function normalizeLayerPayload(payload, fallbackName = 'Custom Layer') {
     const meta = raw?.metadata || {};
     const name = raw?.name || meta?.name || `${fallbackName} ${index + 1}`;
     const owner = raw?.owner || meta?.owner || 'Organization';
+    const version = raw.version ?? meta.version;
+    if (version !== undefined && (typeof version !== 'string' || !version.trim())) throw new Error('Supply the layer version as a nonempty string.');
     const layerType = raw?.type || meta?.type || 'business';
 
     return {
@@ -231,6 +233,7 @@ function normalizeLayerPayload(payload, fallbackName = 'Custom Layer') {
       name,
       owner,
       type: layerType,
+      version,
       description: raw?.description || meta?.description || '',
       nodes,
       edges,
@@ -1168,14 +1171,9 @@ export default function GraphExplorer() {
         exportBtn.addEventListener('click', () => {
           makeDownload(`${slugify(layer.name)}.layer.json`, {
             format: 'tensor-layer.v1',
+            metadata: { baseGraphVersion: state.baseGraph.version, baseGraphSha256: state.baseGraphDigest },
             layer: {
-              metadata: {
-                name: layer.name,
-                owner: layer.owner,
-                type: layer.type,
-                description: layer.description,
-                source: layer.source,
-              },
+              metadata: layerMetadata(layer),
               nodes: layer.nodes,
               edges: layer.edges,
             },
@@ -1197,7 +1195,7 @@ export default function GraphExplorer() {
 
         const meta = document.createElement('p');
         meta.className = 'layer-meta';
-        meta.textContent = `${layer.owner} · ${layer.type} · ${layer.nodes.length} nodes / ${layer.edges.length} edges`;
+        meta.textContent = `${layer.owner} · ${layer.type} · ${layer.version ? 'v' + layer.version : 'version unspecified'} · ${layer.nodes.length} nodes / ${layer.edges.length} edges`;
 
         item.append(topRow, meta);
         selectors.layerList.append(item);
@@ -1504,6 +1502,9 @@ export default function GraphExplorer() {
       const graphPayload = await fetchGraphForVersion(normalizedGraphVersion);
       const schemaPayload = await fetchSchemaForVersion(normalizedSchemaVersion);
 
+      if (state.layers.length && state.baseGraphDigest !== graphPayload.artifactSha256) {
+        throw new Error('Remove the current layers before switching graph bytes. Check each layer against the new graph before importing it.');
+      }
       rootRef.current.dataset.datasetId = currentDataset.id;
       state.baseGraph = graphPayload.graph;
       state.baseGraphDigest = graphPayload.artifactSha256;
@@ -1539,6 +1540,9 @@ export default function GraphExplorer() {
       const normalized = normalizeGraphPayload(payload);
       const digest = await artifactDigest(await file.arrayBuffer());
 
+      if (state.layers.length && state.baseGraphDigest !== digest) {
+        throw new Error('Remove the current layers before switching graph bytes. Check each layer against the new graph before importing it.');
+      }
       delete rootRef.current.dataset.datasetId;
       state.baseGraph = normalized.graph;
       state.baseGraphDigest = digest;
@@ -1574,6 +1578,7 @@ export default function GraphExplorer() {
       const parsedLayers = normalizeLayerPayload(payload, label.replace(/\.json$/i, ''));
 
       const nextLayers = [...state.layers, ...parsedLayers];
+      if (new Set(nextLayers.map(l => l.id)).size !== nextLayers.length) throw new Error('Duplicate layer ID. Remove the existing layer before importing another version.');
       // Check mergeability before mutating the UI state so a malformed layer can be retried.
       mergeLegacyGraphWithLayers(state.baseGraph, nextLayers);
       state.layers = nextLayers;
@@ -1770,15 +1775,7 @@ export default function GraphExplorer() {
           baseGraphSha256: state.baseGraphDigest,
           baseSchemaVersion: state.activeSchemaVersion,
           layers: state.layers.map((layer) => ({
-            metadata: {
-              id: layer.id,
-              name: layer.name,
-              owner: layer.owner,
-              type: layer.type,
-              description: layer.description,
-              source: layer.source,
-              enabled: layer.enabled,
-            },
+            metadata: layerMetadata(layer),
             nodes: layer.nodes,
             edges: layer.edges,
           })),

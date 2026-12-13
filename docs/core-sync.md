@@ -5,9 +5,9 @@ The framework repository owns the Core runtime, candidate schemas and examples, 
 After the framework changes are committed, run from the website checkout:
 
 ```sh
-node scripts/sync-core.mjs --framework /absolute/path/to/TENSOR-Framework-checkout
+node scripts/sync-core.mjs --framework /absolute/path/to/ORCIRA-Framework-checkout
 node scripts/sync-core.mjs --check
-node scripts/sync-core.mjs --check --framework /absolute/path/to/TENSOR-Framework-checkout
+node scripts/sync-core.mjs --check --framework /absolute/path/to/ORCIRA-Framework-checkout
 ```
 
 The first command copies the four browser runtime modules, Core documentation, schemas, examples, founding proposal and illustrative examples, and the legacy graph. It also copies the framework's Apache 2.0 license alongside the vendored runtime and public candidate artifacts. The second checks every generated file offline. The third also compares the supplied source checkout, including Git commit and dirty status. No command fetches a URL or executes framework source code.

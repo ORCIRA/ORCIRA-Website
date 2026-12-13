@@ -1,3 +1,4 @@
+import QuestionSource from './QuestionSource.jsx';
 import dataset from '../../public/dataset/current.json';
 import { questionLabel, subjectLabel, entryTitle, timeLabel, statusLabel } from '../lib/displayLabels.mjs';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -31,7 +32,7 @@ export default function CaseInvestigation({ bundle, initialStep = 0, linkState =
     const requested=Number(query?.get('step')??startStep.current);
     setIndex(model&&Number.isInteger(requested)?Math.max(0,Math.min(requested,model.frames.length-1)):0);
     setRenderer(query?.get('renderer')==='3d'?'3d':'atlas');
-    validateBundle(bundle).then(result=>{if(active)setReport(result);}).catch(caught=>{if(active)setError(caught.message);});
+    validateBundle(bundle).then(result=>{if(active)setReport({ ...result, checkedBundle: bundle });}).catch(caught=>{if(active)setError(caught.message);});
     return()=>{active=false;};
   },[bundle,model,linkState]);
   useEffect(()=>{if(!linkState&&model&&Number.isInteger(initialStep)){setIndex(Math.max(0,Math.min(initialStep,model.frames.length-1)));setSelected(null);setSelectedInstance(null);}},[initialStep,linkState,model]);
@@ -53,7 +54,7 @@ export default function CaseInvestigation({ bundle, initialStep = 0, linkState =
     const timer=setTimeout(()=>advance(index+1,true),7000);return()=>clearTimeout(timer);
   },[playing,index,model,linkState]);
   if(error||projection.error||!model) return <p role="status">The optional walkthrough is unavailable. The complete bundle and record inspector remain available. {error||projection.error}</p>;
-  if(!report)return <p role="status">Checking the case bundle and exact definitions…</p>;
+  if(!report || report.checkedBundle !== bundle)return <p role="status">Checking the case bundle and exact definitions…</p>;
   if(report.status!=='pass')return <p role="alert">The case did not pass reference validation. Use the Lab report to inspect the record; its walkthrough is not interpreted.</p>;
   const inspected=selected?model.graph.nodes.find(n=>n.id===selected):current.node;
   const shown=selected?selectedInstance?model.frames.slice(0,index+1).filter(f=>f.instance.id===selectedInstance).at(-1):undefined:current;
@@ -67,7 +68,7 @@ export default function CaseInvestigation({ bundle, initialStep = 0, linkState =
   function inspect(id,instanceId=null){const occurrence=occurrences.graph.nodes.find(n=>n.id===id);setPlaying(false);setSelected(occurrence?.definitionNodeId||id);setSelectedInstance(instanceId||occurrence?.id||null);}
   function inspectRecord(id){if(onInspect)onInspect(id);}
   return <div className="case-workspace atlas" ref={shell} data-dataset-id={publicCaseId ? dataset.id : undefined} data-case-ready="true" data-case-step={index}>
-    <div className="case-heading"><div><p className="section-kicker">Core case · Reference checks passed</p><h2>{model.title}</h2><p>{model.graph.nodes.length} questions<span className="case-context-count"> · {model.instances.size} bound contexts</span> · <span className="case-domains-wide">{model.domains.join(' → ')}</span><span className="case-domains-mobile">{model.domains.length} domains</span></p></div>{publicCaseId&&<a href={labMode?`/investigations/${publicCaseId}/?step=${index}`:`/investigation-lab/?case=${publicCaseId}&step=${index}`}>{labMode?'Open this step in the graph':'Open this step in the Lab'} ↗</a>}</div>
+    <div className="case-heading"><div><p className="section-kicker">Core case · Record checks passed</p><h2>{model.title}</h2><p>{model.graph.nodes.length} questions<span className="case-context-count"> · {model.instances.size} bound contexts</span> · <span className="case-domains-wide">{model.domains.join(' → ')}</span><span className="case-domains-mobile">{model.domains.length} {model.domains.length === 1 ? 'domain' : 'domains'}</span></p></div>{publicCaseId&&<a href={labMode?`/investigations/${publicCaseId}/?step=${index}`:`/investigation-lab/?case=${publicCaseId}&step=${index}`}>{labMode?'Open this step in the graph':'Open this step in the Lab'} ↗</a>}</div>
     <div className="case-controls" data-open={viewTools}>
       <div className="case-playback" role="group" aria-label="Case playback"><button className="btn btn-primary" onClick={()=>{if(index===model.frames.length-1&&!playing)advance(0);setPlaying(!playing);}}>{playing?'Pause':index===model.frames.length-1?'Replay':'Play'}</button><button className="btn btn-secondary" aria-label="Previous case step" disabled={index===0} onClick={()=>advance(index-1)}>←</button><button className="btn btn-secondary" aria-label="Next case step" disabled={index===model.frames.length-1} onClick={()=>advance(index+1)}>→</button><span aria-live="polite">{index+1}/{model.frames.length}</span></div>
       <span className="case-current-title">{current.title}</span><button className="btn btn-secondary case-view-toggle" aria-label="Case view options" aria-expanded={viewTools} aria-controls="case-view-options" onClick={()=>setViewTools(!viewTools)}>View {viewTools?'−':'+'}</button>
@@ -85,7 +86,8 @@ export default function CaseInvestigation({ bundle, initialStep = 0, linkState =
       <section className="case-current" ref={detailRef} aria-label="Case step details" tabIndex={0}>
         <p className="section-kicker">{inspected.category} / {layer.id} layer</p><h3>{inspected.question.prompt}</h3>
         {selected&&contextChoices.length>0&&<div className="case-context-choices" role="group" aria-label="Question contexts">{contextChoices.map((instance,i)=><button className="il-reference" key={instance.id} aria-pressed={selectedInstance===instance.id} onClick={()=>inspect(inspected.id,instance.id)}>{subjectLabel(instance)} · Context {i+1}</button>)}</div>}
-        <p className="case-owner">{layer.label} · {layer.owner} · v{layer.version}</p>
+        <p className="case-owner">{layer.id === 'public' ? 'Investigative question' : layer.owner + ' · Layer v' + layer.version}</p>
+        <QuestionSource bundle={bundle} report={report} question={inspected.question} />
         {shown?<><p className="case-context"><strong>Bound context:</strong> {subjectLabel(shown.instance)} · {timeLabel(shown.instance.timeContext)}</p><div className="case-assessment"><Badge value={shown.assessment.outcome}/><p>{shown.actor.kind} · {shown.actor.label}</p></div>
           {shown.inputs.filter(input=>input.type!=='Assessment').map(input=><p className="case-evidence" key={input.id}>{entryTitle(input)}</p>)}
           {shown.inputs.some(input=>input.type==='Assessment')&&<details className="case-context-inputs"><summary>{shown.inputs.filter(input=>input.type==='Assessment').length} cited assessments · separate contexts</summary><ul>{shown.inputs.filter(input=>input.type==='Assessment').map(input=>{const instance=model.byId.get(input.targetInstanceId),node=model.instances.get(instance.id);return <li key={input.id}><button className="il-reference" onClick={()=>inspect(node.id,instance.id)}>{questionLabel(node)} · {subjectLabel(instance)}</button> <Badge value={input.outcome}/></li>;})}</ul></details>}
@@ -99,7 +101,7 @@ export default function CaseInvestigation({ bundle, initialStep = 0, linkState =
         <div className="case-next-options" role="group" aria-label="Declared case options"><h4>{shown&&!allOptions?'Routes for this answer':'Declared routes by answer'}</h4>{shown&&outgoing.length>0&&<label className="case-alternatives"><input type="checkbox" checked={allOptions} onChange={event=>setAllOptions(event.target.checked)}/>Show other answer routes</label>}{options.map(edge=><button className="btn btn-secondary" key={edge.id} onClick={()=>inspect(edge.target)} title={model.graph.nodes.find(n=>n.id===edge.target)?.question.prompt} data-route-status={recordedRouteIds.has(edge.id)?'recorded':shown&&edge.decision===shown.assessment.outcome?'eligible':'other-outcome'}><span>{edge.decision} → {questionLabel(model.graph.nodes.find(n=>n.id===edge.target))}</span><small>{recordedRouteIds.has(edge.id)?'Recorded selection':shown&&edge.decision===shown.assessment.outcome?'Answer matches · bind context':'Other outcome'}</small></button>)}{outgoing.length>0&&<p>One answer can enable several routes. Inspecting an option previews its question; it does not select a route or change the record.</p>}{!outgoing.length&&<p>End of this definition path; the investigation may remain open.</p>}</div>
         <nav className="case-reading-actions" aria-label="Continue the investigation">
           <button className="btn btn-secondary" disabled={index===0} onClick={()=>advance(index-1,false,true)}>Previous step</button>
-          {index<model.frames.length-1?<button className="btn btn-primary" onClick={()=>advance(index+1,false,true)}>Next: {model.frames[index+1].title} →</button>:<><p>Walkthrough complete. The retained handoff includes the findings and open questions.</p>{onInspect?<button className="btn btn-primary" onClick={()=>inspectRecord(current.assessment.id)}>Inspect the handoff</button>:publicCaseId&&<a className="btn btn-primary" href={`/investigation-lab/?case=${publicCaseId}&step=${index}`}>Inspect the handoff in the Lab →</a>}<a href="/implement/">Use TENSOR in your workflow →</a></>}
+          {index<model.frames.length-1?<button className="btn btn-primary" onClick={()=>advance(index+1,false,true)}>Next: {model.frames[index+1].title} →</button>:<><p>Walkthrough complete. The retained handoff includes the findings and open questions.</p>{onInspect?<button className="btn btn-primary" onClick={()=>inspectRecord(current.assessment.id)}>Inspect the handoff</button>:publicCaseId&&<a className="btn btn-primary" href={`/investigation-lab/?case=${publicCaseId}&step=${index}`}>Inspect the handoff in the Lab →</a>}<a href="/implement/">Use ORCIRA in your workflow →</a></>}
           <button className="il-reference" onClick={()=>{shell.current?.querySelector('.case-map')?.scrollIntoView({block:'start',behavior:'instant'});}}>Return to map ↑</button>
         </nav>
       </section>

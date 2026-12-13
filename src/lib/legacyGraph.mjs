@@ -11,6 +11,11 @@ const archetypes = ['detect', 'validate', 'classify', 'scope', 'correlate', 'att
 const decisions = ['yes', 'no', 'unknown'];
 const own = (value, key) => Object.hasOwn(value, key);
 
+export function layerMetadata({ id, name, owner, type, version, description, source, enabled }) {
+  return Object.fromEntries(Object.entries({ id, name, owner, type, version, description, source, enabled })
+    .filter(([,value]) => value !== undefined));
+}
+
 export function checkLayerBase(payload, graph, digest) {
   for (const declaration of [payload, payload?.metadata]) {
     const version = declaration?.baseGraphVersion;
@@ -18,6 +23,7 @@ export function checkLayerBase(payload, graph, digest) {
     if (version && version !== graph.version) throw new Error('This layer names a different base graph. Use its archived source or a layer for the current graph.');
     if (pin && pin !== digest) throw new Error('This layer names different base graph bytes. Load its exact source graph before composing it.');
   }
+  if (payload?.format === 'tensor-layer.v1') checkLayerBase(payload.layer, graph, digest);
   if (Array.isArray(payload?.layers)) for (const layer of payload.layers) checkLayerBase(layer, graph, digest);
 }
 
@@ -100,7 +106,7 @@ export function mergeLegacyGraphWithLayers(baseGraph, layers, appliedAt = new Da
   const active = layers.filter((layer) => layer.enabled);
   if (active.length === 0) return merged;
   if (own(merged, 'extensions') && !object(merged.extensions)) throw new Error('Graph extensions must be an object before merging');
-  merged.extensions = { ...(merged.extensions || {}), 'tensor.studio:layers': { active: active.map(({ id, name, owner, type, source }) => ({ id, name, owner, type, source })), appliedAt } };
+  merged.extensions = { ...(merged.extensions || {}), 'tensor.studio:layers': { active: active.map(layerMetadata), appliedAt } };
   for (const collection of ['nodes', 'edges']) {
     const index = new Map(merged[collection].map((entry, i) => [dataOf(entry)?.id, i]));
     for (const layer of active) for (const raw of layer[collection]) {
@@ -108,7 +114,7 @@ export function mergeLegacyGraphWithLayers(baseGraph, layers, appliedAt = new Da
       if (!object(data)) throw new Error('Layer entries must be objects');
       if (typeof data.id !== 'string' || !data.id) throw new Error('Layer entries require an explicit id');
       if (own(data, 'extensions') && !object(data.extensions)) throw new Error('Layer extensions must be an object');
-      const source = { id: layer.id, name: layer.name, owner: layer.owner, type: layer.type };
+      const source = { id: layer.id, name: layer.name, owner: layer.owner, type: layer.type, ...(layer.version ? { version: layer.version } : {}) };
       if (index.has(data.id)) {
         const current = dataOf(merged[collection][index.get(data.id)]);
         if (own(current, 'extensions') && !object(current.extensions)) throw new Error('Existing extensions must be an object before merging');

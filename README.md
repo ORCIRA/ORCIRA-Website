@@ -1,20 +1,32 @@
-# TENSOR website
+# ORCIRA website
 
-The public website and browser tools for TENSOR: a shared investigative Core for all cyber investigations, usable by humans and agents, with vendor and business layers above it.
+**Open Reference for Cyber Investigations and Reproducible Analysis**
+
+Say **or-SEER-uh**. Spell it **O-R-C-I-R-A**. The middle letters **R-C-I** stand for **Reference for Cyber Investigations**.
+
+ORCIRA was previously called TENSOR. The repositories now belong to [ORCIRA](https://github.com/ORCIRA). Published artifacts and technical identifiers retain their original names so integrations and citations keep working.
+
+The public website and browser tools for ORCIRA let people and agents reuse investigative questions and add vendor and business layers.
 
 **Current Core implementation: `0.1.0-draft.1`, a candidate binding for founding proposal `0.1.0`. It is not a ratified standard or a certification.** Existing dated graph releases retain their original meaning and version history.
+
+[Hear the name and spelling](public/assets/audio/orcira.mp3) · [Watch the 50-second explainer](public/assets/motion/how-orcira-works.mp4)
+
+Use `NameGuide.astro` for the spelling and pronunciation. The opt-in audio uses the Kokoro synthetic voice bf_emma. To rebuild the silent film on macOS with Swift and FFmpeg, run `bash scripts/explainer/render.sh`.
 
 ## What lives here
 
 | Surface | Purpose |
 | --- | --- |
+| `/` | Select an investigation, vendor or business layer to see the corresponding question in a fictional cloud case |
+| `/investigations/` | Search reference cases by topic or domain and download their bundles and definitions |
 | `/standards/`, `/docs/`, `/governance/`, `/implement/` | Explain the proposal, implementation boundary and participation process |
-| `/investigation-lab/` | Follow the three cross-domain reference investigations, use the Core examples, or import and exchange private records |
+| `/investigation-lab/` | Replay a reference case at a specific step, use the Core examples, or import and exchange private records |
 | `/questions/` | Browse all 609 current questions, criteria, routes and citations |
 | `/studio/`, `/graphs/`, `/schemas/` | Explore the same current dataset and compose vendor/organization layers |
 | `/metrics/` | Inspect historical graph quality reports; these are not evidence of investigative effectiveness |
 
-The [framework repository](https://github.com/TENSOR-Standards-Consortium/TENSOR-Framework) owns the specifications, runtime, schemas, examples and releases. This repository owns their presentation and browser interfaces. Astro builds static HTML, React supplies interactive islands, and Cytoscape and Three.js render the current public graph.
+The [framework repository](https://github.com/ORCIRA/ORCIRA-Framework) owns the specifications, runtime, schemas, examples and releases. This repository owns their presentation and browser interfaces. Astro builds static HTML, React supplies interactive islands, and Cytoscape and Three.js render the current public graph.
 
 The Core runtime validates representations and declared dependencies. It does not establish evidence truth, grant authority, execute actions or contact agents. Imported Lab bundles stay in browser memory and can be downloaded again; the Lab and Studio disable client telemetry. Validation reports retain `fail`, `indeterminate` and `notRun` distinctions. Using one implementation is not independent interoperability proof.
 
@@ -39,14 +51,16 @@ npm run preview
 
 Tests cover the browser integration and hosting behavior. The framework repository owns its larger Core conformance test suite. Passing these checks does not ratify the candidate or establish every founding-contract requirement.
 
+With the built preview running, `node scripts/check-home-browser.mjs` uses Playwright and Chromium to check motion controls, reduced motion, the handoff from the cloud case to the Lab, and search on desktop and mobile. Set `PLAYWRIGHT_MODULE` to the path of an external Playwright module if needed. The default preview URL is `http://127.0.0.1:4321`. Set `TENSOR_QA_BASE` to override it or `TENSOR_DESIGN_OUTPUT` to save screenshots.
+
 ## Updating Core artifacts
 
 Edit the framework source first, then synchronize from its local checkout:
 
 ```sh
-npm run sync:core -- --framework /absolute/path/to/TENSOR-Framework-checkout
+npm run sync:core -- --framework /absolute/path/to/ORCIRA-Framework-checkout
 npm run check:core
-npm run check:core -- --framework /absolute/path/to/TENSOR-Framework-checkout
+npm run check:core -- --framework /absolute/path/to/ORCIRA-Framework-checkout
 ```
 
 The offline check compares every generated file with its recorded SHA-256 and rejects missing or unrecorded files. The optional source check also compares the supplied framework checkout. Nothing is fetched or executed from that checkout.
@@ -64,18 +78,18 @@ The offline check compares every generated file with its recorded SHA-256 and re
 
 ## Hosting and deployment
 
-**Production belongs in a dedicated TENSOR-controlled Cloudflare account.** Keep Cloudflare Pages for the static website and the independent [TENSOR GitHub organization](https://github.com/TENSOR-Standards-Consortium) for source, review and versioned artifacts. Provider hosting does not determine the standard's semantics or governance.
+The dedicated Cloudflare account is **ORCIRA**. It was renamed from TENSOR Standards Consortium on December 13, 2026. The [ORCIRA Pages project](https://orcira.pages.dev) is `orcira`. Its canonical address is [orcira.org](https://orcira.org/), with `www.orcira.org` attached to the same deployment. The original [TENSOR site](https://tensor-standards.pages.dev) is a redirect-only Pages project named `tensor-standards`. The [GitHub organization](https://github.com/ORCIRA) holds the versioned source.
 
-Account access is verified for **TENSOR Standards Consortium**. Its dedicated Pages project is `tensor-standards`, with `main` reserved for production and `core-next-stage` for candidate previews. The interim provider origin is `https://tensor-standards.pages.dev`; production publication and a custom-domain cutover are separate steps. As observed on 2026-10-10, `tensor-standards-consortium.org` did not resolve. The inherited host is retained only for historical preview references; new deployments target the dedicated account.
+The ORCIRA launch used a direct production upload to the `main` deployment branch after running `SITE_URL=https://orcira.org npm run validate`. Verify the selected account with `npx wrangler whoami` and the destination with `npx wrangler pages project list` before running `npx wrangler pages deploy dist --project-name orcira --branch main`. Check the Pages URL and the custom domain separately.
 
-The workflows use the **`tensor-production` GitHub environment** and fail before deployment when its required configuration is missing. Configure these values only for the dedicated TENSOR destination:
+The workflows use the **`tensor-production` GitHub environment** and fail before deployment when its required configuration is missing. The Pages workflow publishes `main` to `orcira` with `https://orcira.org` as the canonical origin. The existing environment and secret names are retained for continuity.
 
 | Environment setting | Type | Purpose |
 | --- | --- | --- |
-| `TENSOR_CLOUDFLARE_ACCOUNT_ID` | Variable | Dedicated TENSOR account identifier |
+| `TENSOR_CLOUDFLARE_ACCOUNT_ID` | Variable | Dedicated account identifier |
 | `TENSOR_CLOUDFLARE_PROJECT_NAME` | Variable | Actual Pages project name in that account; required for Pages deployment |
 | `TENSOR_SITE_URL` | Variable | Verified HTTPS canonical origin; supplied to the build as `SITE_URL` |
-| `TENSOR_CLOUDFLARE_API_TOKEN` | Secret | Account-owned Pages Write token restricted to the dedicated TENSOR account |
+| `TENSOR_CLOUDFLARE_API_TOKEN` | Secret | Account-owned Pages Write token restricted to the dedicated account |
 | `TENSOR_CLOUDFLARE_WORKER_API_TOKEN` | Optional secret | Separate Worker credential; unprovisioned unless the optional Worker is adopted |
 
 There is no inherited account ID, project-name fallback, generic deployment secret, or local OAuth fallback in the production workflows. `wrangler.toml` contains the dedicated project name required by Wrangler and the static build output; the workflow still requires an explicit account/project/token. No token belongs in source control.
@@ -84,12 +98,12 @@ There is no inherited account ID, project-name fallback, generic deployment secr
 - `cloudflare-pages.yml`: repeats all checks and deploys `main` to the configured dedicated Pages project. Manual dispatch is restricted to `main`.
 - `cloudflare-worker.yml`: optionally repeats all checks and manually deploys the Worker from `main` into the same dedicated account boundary using its separate credential. It remains unprovisioned; the Pages token cannot deploy Workers.
 
-Production and automatic GitHub deployment are verified at [tensor-standards.pages.dev](https://tensor-standards.pages.dev). Follow [the infrastructure handoff](docs/infrastructure-handoff.md) to rotate the temporary token before October 18, maintain recovery arrangements, and plan any later custom-domain cutover. Missing configuration intentionally blocks publication. Local Wrangler authentication must not be substituted for production configuration.
+Both the old address and the earlier [TENSOR preview host](https://tensor-website.pages.dev/) issue a permanent redirect to the same path on ORCIRA.org and preserve query strings. To restore the redirect after verifying the account, run `npx wrangler pages deploy ops/tensor-redirect --project-name tensor-standards --branch main`. The earlier `tensor-website` project lives in a different account and serves the same redirect files. Keep the full site on `orcira`. See the [infrastructure handoff](docs/infrastructure-handoff.md).
 
 For a local provider-style preview, without publishing:
 
 ```sh
-npx --yes wrangler@4.149.0 pages dev dist --port 8788
+npx --yes wrangler@4.173.1 pages dev dist --port 8788
 ```
 
 The HTML contains Astro-generated script/style hashes. `_headers` adds frame-embedding and transport controls without a second script policy that would block hydration. Inline style attributes support React/Cytoscape dimensions; inline JavaScript and `unsafe-eval` remain disallowed. The service worker never caches API requests or mutable current-dataset downloads. Current artifacts require network revalidation and never fall back to stale copies. Reading pages retain an offline fallback; cached content is not proof of the latest release.

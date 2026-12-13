@@ -218,6 +218,7 @@
       toggle.disabled = reduced;
       toggle.setAttribute('aria-pressed', String(reduced || userPaused));
       toggle.textContent = reduced ? 'Background motion off' : userPaused ? 'Resume background motion' : 'Pause background motion';
+      toggle.title = toggle.textContent;
     }
     toggle.addEventListener('click', function toggleMotion() { userPaused = !userPaused; syncMotion(); });
     preference.addEventListener('change', syncMotion);

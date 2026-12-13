@@ -77,7 +77,7 @@ export default function WorkingGraph({ graph: working, criteria: baseCriteria, s
   const found = graph.nodes.filter((n) => `${n.id} ${n.label} ${n.text} ${n.category}`.toLowerCase().includes(query.trim().toLowerCase()));
   const file = source.files.find((f) => f.target === (isWorking ? 'public/graphs/working/tensor.core.graph.json' : 'public/legacy/0.20260206e/tensor.core.graph.json'));
   return <div className="atlas" data-dataset-id={dataset.id} aria-busy={!ready} ref={shell}>
-    <WorkspaceHeading className="atlas-heading" title="Investigation atlas" eyebrow="TENSOR / Investigation knowledge">
+    <WorkspaceHeading className="atlas-heading" title="Investigation atlas" eyebrow="ORCIRA / Investigation knowledge">
       <div className="segmented-control atlas-mode-tabs" role="group" aria-label="Workspace mode"><button aria-pressed={!guide} onClick={() => { setPlaying(false); change({guideId:null,node:null,view:'all'}); }}>Explore</button>{profileContext?<button aria-pressed={!!guide} onClick={() => chooseGuide(state.guideId || guides[0].id)}>Follow an investigation</button>:<a href="/investigations/soc-signin/">Follow an investigation</a>}</div>{!guide&&<a className="btn btn-secondary" href="/investigations/">Cross-domain cases ↗</a>}
     </WorkspaceHeading>
     <div className={`atlas-tools ${guide ? 'is-collapsible' : ''}`} data-open={toolsOpen}>
