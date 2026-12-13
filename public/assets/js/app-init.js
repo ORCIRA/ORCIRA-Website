@@ -207,14 +207,14 @@
     // Page-local presentation state. No storage, telemetry or private inputs.
     if (!document.querySelector || !window.matchMedia) return;
     const toggle = document.querySelector('[data-ambient-motion-toggle]');
-    const frame = document.querySelector('.circuit-frame') || document.querySelector('.layer-art');
+    const frame = document.querySelector('.circuit-frame');
     if (!toggle || !frame) return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let userPaused = false;
     function syncMotion() {
       const reduced = preference.matches;
       frame.dataset.ambientMotion = !reduced && !userPaused && document.visibilityState !== 'hidden' ? 'running' : 'paused';
-      toggle.hidden = reduced && Boolean(frame.classList?.contains('layer-art'));
+      toggle.hidden = false;
       toggle.disabled = reduced;
       toggle.setAttribute('aria-pressed', String(reduced || userPaused));
       toggle.textContent = reduced ? 'Background motion off' : userPaused ? 'Resume background motion' : 'Pause background motion';

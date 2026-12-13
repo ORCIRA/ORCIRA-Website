@@ -4,38 +4,107 @@ const layers = [
   { name: 'Vendor', id: 'vendor' },
   { name: 'Investigation', id: 'public' },
 ];
-// Positions refer to the luminous junctions in the 1254 square illustration.
-const points = [[472,1005],[349,893],[934,936],[245,931],
-  [472,717],[682,631],[794,596],[939,627],[346,197],[509,317],[831,83],[933,215]];
 ---
 <figure class="layer-art" aria-label="Explore the three layers in the cloud case">
-  <div class="terrain">
-    <img src="/assets/img/investigation-layers.webp" alt="" width="1254" height="1254" fetchpriority="high" />
-    <svg class="signals" viewBox="0 0 1254 1254" aria-hidden="true" fill="none">
-      <g class="signal-dots">
-        {points.map(([x, y]) => <circle cx={x} cy={y} r={y > 800 ? 6 : 11} />)}
-      </g>
-      <g class="signal-paths">
-        <path class="from-base" pathLength="100" d="M472 1005V717" />
-        <path class="from-base parallel" pathLength="100" d="M934 936 939 627" />
-        <path class="across" pathLength="100" d="M472 717 594 678 650 676 682 631 794 596 939 627" />
-        <path class="to-top" pathLength="100" d="M939 627 933 215" />
-        <path class="to-top parallel" pathLength="100" d="M349 893 346 197" />
-      </g>
-      <g class="signal-rings">
-        <circle class="origin" cx="472" cy="1005" r="24" />
-        <circle class="junction" cx="794" cy="596" r="24" />
-        <circle class="summit" cx="933" cy="215" r="24" />
-        <circle class="summit" cx="347" cy="197" r="24" />
-      </g>
-    </svg>
+  <div class="terrain" aria-hidden="true">
+    <img src="/assets/img/layers.jpg" alt="" width="1296" height="864" fetchpriority="high" />
+    <video muted loop playsinline preload="none" disablepictureinpicture></video>
   </div>
-  <div class="registration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   {layers.map(layer => (
     <a class={`layer-key key-${layer.id}`} href={`#case-${layer.id}`} aria-label={`See the ${layer.name.toLowerCase()} question in the cloud case`}>
       <svg viewBox="0 0 64 20" aria-hidden="true"><path d="M2 18 18 3H64" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="3" cy="17" r="2.8" fill="currentColor"/></svg>
       {layer.name}
     </a>
   ))}
-  <button type="button" class="motion-button" data-ambient-motion-toggle aria-pressed="false" hidden>Pause background motion</button>
+  <button type="button" class="motion-button" aria-label="Pause background motion" hidden></button>
 </figure>
+
+<dialog id="case-film" aria-label="One record, a TENSOR short film">
+  <form method="dialog">
+    <strong>One record</strong>
+    <button aria-label="Close film" autofocus>×</button>
+  </form>
+  <video controls playsinline preload="none" aria-label="A fictional cloud investigation" aria-describedby="film-description"></video>
+  <p role="alert" hidden>Video unavailable. Read the story below or close the film to walk through the case.</p>
+  <details>
+    <summary>Film transcript</summary>
+    <p id="film-description">Instrumental music plays as the camera crosses a landscape of lights. At 08:42 UTC a cloud setting changed. Was it recorded? Yes. The audit log confirms it. Any gaps in the export? Yes. The gap starts after 08:50 UTC. Does policy require review? Unknown. The resource register is unavailable. The camera pulls back to reveal three connected layers. Three questions. One record. TENSOR. Make every investigation reproducible.</p>
+  </details>
+</dialog>
+
+<script>
+  const art = document.querySelector<HTMLElement>('.layer-art')!;
+  const toggle = art.querySelector('button')!;
+  const loop = art.querySelector('video')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#case-film')!;
+  const film = dialog.querySelector('video')!;
+  const link = document.querySelector<HTMLAnchorElement>('.watch-film')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = (navigator as Navigator & { connection?: {saveData?: boolean, effectiveType?: string} }).connection;
+  const saveData = connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType || '');
+  let inView = false;
+  let paused = false;
+  let unavailable = false;
+
+  // Neither movie has a source until needed. Keep the still if playback is blocked.
+  function fallback() {
+    unavailable = true;
+    sync();
+  }
+  function sync() {
+    const still = reduced.matches || saveData || unavailable;
+    const play = !still && !paused && inView && !document.hidden && !dialog.open;
+    art.dataset.ambientMotion = play ? 'running' : 'paused';
+    art.classList.toggle('show-still', still);
+    toggle.hidden = still || !art.classList.contains('ready');
+    toggle.title = paused ? 'Resume background motion' : 'Pause background motion';
+    toggle.setAttribute('aria-label', toggle.title);
+    if (!play) {
+      loop.pause();
+      return;
+    }
+    if (!loop.src) {
+      loop.muted = true;
+      loop.src = matchMedia('(max-width: 800px)').matches
+        ? '/assets/motion/layers-768.mp4' : '/assets/motion/layers-1152.mp4';
+    }
+    if (loop.paused) loop.play().catch(error => {
+      if (error.name !== 'AbortError') fallback();
+    });
+  }
+  loop.addEventListener('playing', () => {
+    art.classList.add('ready');
+    sync();
+  });
+  // Show the leaders only while the full stack is in view. The links never move.
+  loop.addEventListener('timeupdate', () => {
+    art.classList.toggle('wide', loop.currentTime >= 4.1 && loop.currentTime < 10.5);
+  });
+  loop.addEventListener('error', fallback);
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    sync();
+  });
+  reduced.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    sync();
+  }).observe(art);
+
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+    event.preventDefault();
+    dialog.showModal();
+    sync();
+    if (!film.src) film.src = link.href;
+    film.currentTime = 0;
+    film.play().catch(() => { /* Native controls are available for manual playback. */ });
+  });
+  film.addEventListener('error', () => { dialog.querySelector<HTMLElement>('[role=alert]')!.hidden = false; });
+  dialog.addEventListener('close', () => {
+    film.pause();
+    sync();
+    link.focus({preventScroll:true});
+  });
+</script>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tensor-pwa-v12';
+const CACHE_NAME = 'tensor-pwa-v13';
 const PRECACHE_URLS = [
   '/',
   '/offline/',
@@ -16,7 +16,7 @@ const PRECACHE_URLS = [
   '/icons/tensor-512.png',
   '/assets/js/app-init.js',
   '/icons/tensor-layers.svg',
-  '/assets/img/investigation-layers.webp'
+  '/assets/img/layers.jpg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -142,6 +142,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) {
     return;
   }
+
+  // Let the browser request byte ranges and stream the optional films.
+  if (url.pathname.startsWith('/assets/motion/')) return;
 
   // Mutable public dataset paths must never fall back to a previous dataset.
   // Historical releases and ordinary reading pages retain their offline policy.

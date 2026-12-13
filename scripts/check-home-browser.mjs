@@ -27,6 +27,10 @@ try {
       if (output && shot) await page.screenshot({path:path.join(output,shot + '-' + width + '.png')});
     }
 
+    const mediaRequests = [];
+    page.on('request', req => {
+      if (req.resourceType() === 'media') mediaRequests.push(new URL(req.url()).pathname);
+    });
     await page.goto(base + '/');
     const art = page.locator('.layer-art');
     const button = art.locator('button');
@@ -35,7 +39,12 @@ try {
     await checkPage('/', /TENSOR/, 'home');
     assert.equal(await art.getAttribute('data-ambient-motion'),'running');
     const terrain = art.locator('.terrain');
-    const times = () => terrain.evaluate(el => el.getAnimations({subtree:true}).map(a => a.currentTime));
+    const loop = terrain.locator('video');
+    const movie = page.locator('#case-film video');
+    const watch = page.locator('.watch-film');
+    const expectedLoop = width <= 800 ? '/assets/motion/layers-768.mp4' : '/assets/motion/layers-1152.mp4';
+    assert.deepEqual([...new Set(mediaRequests)],[expectedLoop]);
+    assert.ok(await loop.evaluate(v => v.muted && v.loop && !v.paused && v.duration === 14));
     // Chrome can round a composited color channel by one level on a still image.
     async function changedSince(previous) {
       const current = await terrain.screenshot();
@@ -54,23 +63,40 @@ try {
     await page.waitForTimeout(400);
     assert.ok(await changedSince(first), 'the illustration changes over time');
     await button.click();
-    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    assert.equal(await button.getAttribute('aria-label'),'Resume background motion');
     await page.mouse.move(0,0);
-    await page.waitForFunction(() => {
-      const effects = document.querySelector('.terrain').getAnimations({subtree:true});
-      return effects.length && effects.every(effect => !effect.pending && effect.playState === 'paused');
-    });
-    const frozen = await times();
+    await page.waitForFunction(() => document.querySelector('.terrain video').paused);
+    const frozen = await loop.evaluate(v => v.currentTime);
     const paused = await terrain.screenshot();
     await page.waitForTimeout(450);
     assert.equal(await changedSince(paused),false,'the illustration stays still when paused');
-    assert.deepEqual(await times(),frozen);
+    assert.equal(await loop.evaluate(v => v.currentTime),frozen);
     await button.click();
     assert.equal(await art.getAttribute('data-ambient-motion'),'running');
+    await watch.click();
+    await page.waitForFunction(() => document.querySelector('#case-film video').currentTime > .1);
+    assert.ok(await movie.evaluate(v => !v.muted && v.controls && v.duration === 24));
+    assert.ok(await loop.evaluate(v => v.paused));
+    await page.locator('#case-film summary').click();
+    assert.ok(await page.locator('#film-description').isVisible());
+    await page.keyboard.press('Escape');
+    await page.locator('#case-film').waitFor({state:'hidden'});
+    await page.waitForFunction(() => document.querySelector('#case-film video').paused, null, {timeout:1000});
+    assert.ok(await watch.evaluate(a => document.activeElement === a));
+    await page.waitForFunction(() => !document.querySelector('.terrain video').paused);
+    await page.evaluate(() => window.scrollTo(0,document.body.scrollHeight));
+    await page.waitForFunction(() => document.querySelector('.terrain video').paused);
+    await page.evaluate(() => window.scrollTo(0,0));
+    await page.waitForFunction(() => !document.querySelector('.terrain video').paused);
     await page.emulateMedia({reducedMotion:'reduce'});
     await button.waitFor({state:'hidden'});
     assert.equal(await art.getAttribute('data-ambient-motion'),'paused');
-    assert.equal(await art.evaluate(el => el.getAnimations({subtree:true}).length),0);
+    assert.ok(await loop.evaluate(v => v.paused && getComputedStyle(v).opacity === '0'));
+    mediaRequests.length = 0;
+    await page.reload();
+    await page.waitForSelector('.layer-art.show-still');
+    assert.equal(await button.isVisible(),false);
+    assert.deepEqual(mediaRequests,[]);
     await page.emulateMedia({reducedMotion:'no-preference'});
 
     for (const [layer,answer] of [['public','yes'],['vendor','yes'],['company','unknown']]) {
