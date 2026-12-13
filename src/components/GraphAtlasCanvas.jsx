@@ -2,7 +2,7 @@ import { compactQuestionLabel, questionLabel } from '../lib/displayLabels.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { DOMAINS, STAGES } from '../lib/graphAtlas.mjs';
 
-export default function GraphAtlasCanvas({ graph, layout, selectedId, view, onSelect, onWhole, onFocus, shell, trace, cardLabels = false, showAtlasLabels = true, fitPadding = 80, accessibleLabel = 'Complete directed question graph. Use Questions and route links for keyboard and screen-reader exploration.' }) {
+export default function GraphAtlasCanvas({ graph, layout, selectedId, view, onSelect, onWhole, onFocus, shell, trace, followSelection = false, cardLabels = false, showAtlasLabels = true, fitPadding = 80, accessibleLabel = 'Complete directed question graph. Use Questions and route links for keyboard and screen-reader exploration.' }) {
   const host = useRef(null), cy = useRef(null), selected = useRef(onSelect);
   const desired = useRef({ selectedId, view, trace }), previousView = useRef(view);
   selected.current = onSelect; desired.current = { selectedId, view, trace };
@@ -12,6 +12,21 @@ export default function GraphAtlasCanvas({ graph, layout, selectedId, view, onSe
   const [hovered, setHovered] = useState(null);
   const [fullscreen, setFullscreen] = useState(false), [overview, setOverview] = useState(false);
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A portrait route can contain ten cards. Start at a legible scale and keep Fit all available.
+  function followCard(instance) {
+    if (!followSelection || !desired.current.trace?.visibleIds) return false;
+    const node = instance.getElementById(desired.current.selectedId || '');
+    if (!node.length || !node.visible()) return false;
+    const zoom = Math.min(1.16, (instance.width() - 36) / node.outerWidth(), (instance.height() - 140) / node.outerHeight());
+    if (zoom <= 0) return false;
+    const point = node.position();
+    instance.stop();
+    instance.viewport({ zoom, pan: {
+      x: instance.width() / 2 - point.x * zoom,
+      y: instance.height() / 2 - 16 - point.y * zoom,
+    }});
+    return true;
+  }
   const fit = (elements) => {
     const instance = cy.current;
     if (!instance) return;
@@ -82,7 +97,9 @@ export default function GraphAtlasCanvas({ graph, layout, selectedId, view, onSe
       observer = new ResizeObserver(() => {
         if (disposed) return;
         instance.resize();
-        if (desired.current.trace?.visibleIds) instance.fit(instance.elements(':visible'),fitPadding);
+        if (desired.current.trace?.visibleIds) {
+          if (!followCard(instance)) instance.fit(instance.elements(':visible'),fitPadding);
+        }
         else if (desired.current.view === 'all') {
           const z = Math.min((instance.width() - 76) / (layout.width + 80), (instance.height() - 76) / (layout.height + 50));
           instance.viewport({ zoom: z, pan: { x: (instance.width() - layout.width * z) / 2, y: (instance.height() - layout.height * z) / 2 + 20 } });
@@ -93,7 +110,7 @@ export default function GraphAtlasCanvas({ graph, layout, selectedId, view, onSe
       sync(); setRenderedLayout(layout); setStatus(graph.occurrences?`${graph.nodes.filter(n=>n.instance).length} bound contexts · ${graph.nodes.filter(n=>n.preview).length} unselected options · retained view`:`${graph.nodes.length} questions · ${graph.edges.length.toLocaleString()} routes · complete graph loaded`);
     }).catch(() => { if (!disposed) setStatus('Map unavailable. Open Questions or the complete text view below; every question and route remains available.'); });
     return () => { container?.removeEventListener('wheel',wheelIntent,true);container?.removeEventListener('touchstart',touchIntent,true);disposed = true; if (frame) cancelAnimationFrame(frame); observer?.disconnect(); cy.current?.destroy(); cy.current = null; };
-  }, [graph, layout]);
+  }, [graph, layout, followSelection]);
   useEffect(() => {
     const instance = cy.current;
     if (!instance || !ready) return;
@@ -116,7 +133,7 @@ export default function GraphAtlasCanvas({ graph, layout, selectedId, view, onSe
         instance.nodes().filter(n => !visible.has(n.id())).style('display', 'none');
         instance.edges().filter(e => !visible.has(e.source().id()) || !visible.has(e.target().id())).style('display', 'none');
         if(trace.visibleEdgeIds) {const routes=new Set(trace.visibleEdgeIds);instance.edges().filter(e=>!routes.has(e.data('routeId'))).style('display','none');}
-        fit(instance.elements(':visible'));
+        if (!followCard(instance)) fit(instance.elements(':visible'));
       } else if (previousView.current === 'path') fit();
     }
     if (!trace && view === 'focus' && node.length) fit(node.closedNeighborhood());

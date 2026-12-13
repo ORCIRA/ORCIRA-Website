@@ -51,6 +51,8 @@ npm run preview
 
 Tests cover the browser integration and hosting behavior. The framework repository owns its larger Core conformance test suite. Passing these checks does not ratify the candidate or establish every founding-contract requirement.
 
+Run `node scripts/check-lab-browser.mjs` against a built preview for the Lab. It checks the guided cases against all 36 recorded steps, opens the map on demand, follows evidence links, and exercises local import and recovery at five viewport sizes. Set `TENSOR_QA_BASE` to the preview origin, `PLAYWRIGHT_MODULE` to the Playwright module if needed and `TENSOR_LAB_OUTPUT` to an optional screenshot directory.
+
 With the built preview running, `node scripts/check-home-browser.mjs` uses Playwright and Chromium to check motion controls, reduced motion, the handoff from the cloud case to the Lab, and search on desktop and mobile. Set `PLAYWRIGHT_MODULE` to the path of an external Playwright module if needed. The default preview URL is `http://127.0.0.1:4321`. Set `TENSOR_QA_BASE` to override it or `TENSOR_DESIGN_OUTPUT` to save screenshots.
 
 ## Updating Core artifacts
