@@ -75,7 +75,9 @@ try {
     assert.equal(await art.getAttribute('data-ambient-motion'),'running');
     await watch.click();
     await page.waitForFunction(() => document.querySelector('#case-film video').currentTime > .1);
-    assert.ok(await movie.evaluate(v => !v.muted && v.controls && v.duration === 24));
+    assert.ok(await movie.evaluate(v => v.muted && v.controls && v.duration === 50));
+    assert.match(await watch.innerText(), /See how it works/);
+    assert.equal(await page.locator('#case-film .case-link').getAttribute('href'), '/investigation-lab/?case=cloud-review&step=2');
     assert.ok(await loop.evaluate(v => v.paused));
     await page.locator('#case-film summary').click();
     assert.ok(await page.locator('#film-description').isVisible());
