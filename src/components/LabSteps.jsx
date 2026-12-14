@@ -3,6 +3,7 @@ import { entryTitle, statusLabel, subjectLabel, timeLabel } from '../lib/display
 import QuestionSource from './QuestionSource.jsx';
 import LabIcon from './LabIcon.jsx';
 
+import { DisplayChoice } from './LabDisplay.jsx';
 import LabPath from './LabPath.jsx';
 import { layerName } from './LabGraph.jsx';
 function StepList({ frames, index, onSelect }) {
@@ -106,9 +107,11 @@ export default function LabSteps({
       </dialog>
       <div className="il-reading">
         <div className="il-row">
-          <span>
-            Step {index + 1} of {frames.length}
+          <span className="il-number">
+            <span>Step </span>
+            {index + 1} of {frames.length}
           </span>
+          {source.caseId && <DisplayChoice />}
           {source.caseId && (
             <button
               className="il-jump il-play"

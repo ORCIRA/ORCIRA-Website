@@ -138,8 +138,12 @@ function trail(ctx, r, t) {
   dot(ctx, head.x, head.y, r.bright ? 1.8 : 1, white);
 }
 
-export function mountLandscape(stage, model, choose) {
-  const [base, motion] = [...stage.querySelectorAll('canvas')].map((el) => el.getContext('2d'));
+// The Lab projects its recorded occurrences over this exact camera. It supplies
+// its own motion so no illustrative route plays over an investigation.
+export function mountLandscape(stage, model, choose, onProject) {
+  const contexts = [...stage.querySelectorAll('canvas')].map((el) => el.getContext('2d'));
+  const [base, motion] = contexts;
+  if (!base || (!onProject && !motion)) throw Error('Canvas unavailable');
   const labels = [...stage.querySelectorAll('.land-label')];
   const { points, paths, tour } = layoutGraph(model);
   const hubs = model.domains.map(({ id }) => points.get(id));
@@ -163,18 +167,22 @@ export function mountLandscape(stage, model, choose) {
     dirty = true,
     last = 0,
     clock = 0;
-  const pad = 80;
+  const pad = onProject ? 0 : 80;
 
   // Project the same volume for drawing, labels and picking. The camera can
   // orbit all the way around it, with a little extra spread on narrow screens.
   function render() {
     base.clearRect(0, -pad, w, h + 2 * pad);
     sky(base, w, h);
-    const { selected, step, example, zoom } = state;
+    const { selected, step, example, zoom, bands = [], activeDomain } = state;
+    const bandHeight = Math.min(66, h * 0.205);
+    const top = bands.length * bandHeight;
+    const layerY = new Map(bands.map((name, i) => [name, (i + 0.5) * bandHeight]));
+    const fieldHeight = h - top;
     const small = w < 620,
-      unit = small ? 0.72 : 1;
+      unit = onProject ? Math.min(0.77, Math.max(0.5, w / 740)) : small ? 0.72 : 1;
     const sx = Math.min(w * 0.46, h * (example ? 1.12 : 1.44)),
-      sy = Math.min(h * 0.47, w * 0.77);
+      sy = Math.min(fieldHeight * 0.47, w * 0.77);
     const spread = 1 - (1 - opening) ** 3;
     const cos = Math.cos(yaw),
       sin = Math.sin(yaw),
@@ -206,7 +214,7 @@ export function mountLandscape(stage, model, choose) {
     function project(point, level) {
       const p = camera(point, level);
       p.x = w * (0.5 + panX) + p.x * zoom - origin.x * (zoom - 1);
-      p.y = h * ((example ? 0.53 : 0.51) + panY) + p.y * zoom - origin.y * (zoom - 1);
+      p.y = top + fieldHeight * ((example ? 0.53 : 0.51) + panY) + p.y * zoom - origin.y * (zoom - 1);
       return p;
     }
 
@@ -281,6 +289,23 @@ export function mountLandscape(stage, model, choose) {
     } else {
       for (const hub of hubs) atmosphere(hub, 0, hub.color);
     }
+    for (const [name, y] of layerY) {
+      const color = name === 'vendor' ? ice : '#efbd73';
+      const center = { x: w * 0.55, y };
+      haze(base, center, w * 0.67, bandHeight * 0.7, -0.035, color, 0.48);
+      glow(base, center.x, y, w * 0.52, color, 0.22, bandHeight / w);
+      base.fillStyle = color;
+      for (let i = 0; i < w * 1.6; i++) {
+        const offset = random() - 0.5;
+        base.globalAlpha = 0.58 * random();
+        base.fillRect(
+          w * (0.5 + offset),
+          y + bandHeight * ((random() - 0.5) * random() * 0.53 - offset * 0.21),
+          1,
+          1,
+        );
+      }
+    }
     const neighbors = new Set();
     for (const path of paths) {
       const { a: source, b: target, index, cross } = path;
@@ -318,8 +343,8 @@ export function mountLandscape(stage, model, choose) {
         active ? 1.65 : r.bright ? 1.04 : cross ? 0.68 : 0.75,
         color,
       );
-      if (active || (!selected && !example && index % 43 === 0)) trails.push(r);
-      if (!selected && !example && r.bright) {
+      if (!onProject && (active || (!selected && !example && index % 43 === 0))) trails.push(r);
+      if (!onProject && !selected && !example && r.bright) {
         const leg = tour.indexOf(index);
         if (leg >= 0) journey[leg] = r;
       }
@@ -328,7 +353,14 @@ export function mountLandscape(stage, model, choose) {
       const p = locations.get(point.id),
         active = point.id === selected;
       const strong = active || neighbors.has(point.id);
-      const fade = selected && !strong ? 0.25 : example ? 0.6 : clamp(0.84 + p.depth * 0.43, 0.38, 1);
+      const fade =
+        activeDomain && point.category !== activeDomain
+          ? 0.53
+          : selected && !strong
+            ? 0.25
+            : example
+              ? 0.6
+              : clamp(0.84 + p.depth * 0.43, 0.38, 1);
       const color = strong || example ? lime : point.color;
       const size = unit * (1.48 + p.depth * 0.72) * Math.sqrt(zoom) * (example ? 0.76 : 1);
       glow(base, p.x, p.y, size * 6.3, color, fade * (small ? 0.42 : 0.56));
@@ -368,6 +400,15 @@ export function mountLandscape(stage, model, choose) {
       });
     }
 
+    if (onProject) {
+      const hub = hubs.find((q) => q.category === activeDomain);
+      if (hub) {
+        const p = locations.get(hub.id);
+        glow(base, p.x, p.y, Math.min(68, w * 0.12), lime, 0.4);
+      }
+      onProject({ locations, layerY, top, w, h });
+      return;
+    }
     // Keep nearby domain names distinct when looking through the volume edge-on.
     const placed = [];
     for (const el of labels) {
@@ -443,7 +484,7 @@ export function mountLandscape(stage, model, choose) {
       }
       last = now;
       if (dirty) render();
-      animate();
+      if (!onProject) animate();
       dirty = false;
     }
     if (!state.paused) request();
@@ -459,7 +500,7 @@ export function mountLandscape(stage, model, choose) {
     w = stage.clientWidth;
     h = stage.clientHeight;
     scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4e6 / (w * (h + 2 * pad))));
-    for (const { canvas } of [base, motion]) {
+    for (const { canvas } of contexts) {
       canvas.width = Math.round(w * scale);
       canvas.height = Math.round((h + 2 * pad) * scale);
       canvas.style.width = w + 'px';
@@ -502,7 +543,7 @@ export function mountLandscape(stage, model, choose) {
   });
   on(stage, 'pointerup', (e) => {
     if (!drag || !e.isPrimary) return;
-    if (!drag.moved && !state.example) {
+    if (choose && !drag.moved && !state.example) {
       const rect = stage.getBoundingClientRect();
       let best = e.pointerType === 'touch' ? 20 : 12,
         id = null;

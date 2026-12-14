@@ -1,46 +1,49 @@
 import { useRef, useState } from 'react';
+import { LabScene, DisplayChoice } from './LabDisplay.jsx';
 import { labels } from '../lib/labCatalog.mjs';
 import LabIcon from './LabIcon.jsx';
 import { layerName, layerCopy } from '../lib/graphLayers.mjs';
 
 export { layerName };
-function Network({ graph, selected, onSelect, depth = 0 }) {
+function Network({ graph, selected, onSelect, depth = 0, path }) {
   const group = graph.domains.find((d) => d.name === selected);
   const coordinates = (d) => ({ '--x': d.x / 4 + '%', '--y': d.y / 3.2 + '%' });
   return (
-    <div
-      className="il-network"
-      style={group ? coordinates(group) : {}}
-      data-highlight={Boolean(group)}
-      aria-hidden={!onSelect || undefined}
-    >
-      <div className="il-stars" />
-      {depth > 0 && (
-        <div className="il-extensions" aria-hidden="true">
-          {graph.layers.slice(1, depth + 1).map((item) => (
-            <span key={item.id}>
-              {layerName[item.layer]}
-              <small>{item.id}</small>
-            </span>
+    <LabScene {...{ graph, selected, onSelect, depth, path }}>
+      <div
+        className="il-network"
+        style={group ? coordinates(group) : {}}
+        data-highlight={Boolean(group)}
+        aria-hidden={!onSelect || undefined}
+      >
+        <div className="il-stars" />
+        {depth > 0 && (
+          <div className="il-extensions" aria-hidden="true">
+            {graph.layers.slice(1, depth + 1).map((item) => (
+              <span key={item.id}>
+                {layerName[item.layer]}
+                <small>{item.id}</small>
+              </span>
+            ))}
+          </div>
+        )}
+        {onSelect &&
+          graph.domains.map((d) => (
+            <button
+              key={d.id}
+              style={coordinates(d)}
+              aria-label={'Explore ' + d.name + ' questions'}
+              aria-pressed={d === group}
+              onClick={() => onSelect(d)}
+            >
+              <span>
+                {d.name}
+                {depth > 0 && d === group ? ' · ' + d.id : ''}
+              </span>
+            </button>
           ))}
-        </div>
-      )}
-      {onSelect &&
-        graph.domains.map((d) => (
-          <button
-            key={d.id}
-            style={coordinates(d)}
-            aria-label={'Explore ' + d.name + ' questions'}
-            aria-pressed={d === group}
-            onClick={() => onSelect(d)}
-          >
-            <span>
-              {d.name}
-              {depth > 0 && d === group ? ' · ' + d.id : ''}
-            </span>
-          </button>
-        ))}
-    </div>
+      </div>
+    </LabScene>
   );
 }
 
@@ -52,7 +55,22 @@ function Stats({ graph }) {
   );
 }
 
-function GraphSheet({ graph, dialog, initial, children, depth = 0 }) {
+function useGraphDialog() {
+  const dialog = useRef(null);
+  const [open, setOpen] = useState(false);
+  return {
+    dialog,
+    open,
+    show: () => {
+      setOpen(true);
+      dialog.current.showModal();
+    },
+    close: () => setOpen(false),
+  };
+}
+
+function GraphSheet({ graph, sheet, initial, children, depth = 0, path }) {
+  const { dialog, open, close } = sheet;
   const [focus, setFocus] = useState(null);
   const group = focus || initial;
   function select(d) {
@@ -64,7 +82,10 @@ function GraphSheet({ graph, dialog, initial, children, depth = 0 }) {
       ref={dialog}
       className="il-dialog il-graph-sheet"
       aria-label="Shared investigation graph"
-      onClose={() => setFocus(null)}
+      onClose={() => {
+        setFocus(null);
+        close();
+      }}
     >
       <div className="il-row">
         <h2>One shared graph</h2>
@@ -73,7 +94,15 @@ function GraphSheet({ graph, dialog, initial, children, depth = 0 }) {
         </button>
       </div>
       <Stats graph={graph} />
-      <Network graph={graph} selected={group?.name} onSelect={select} depth={focus ? 0 : depth} />
+      {open && (
+        <Network
+          graph={graph}
+          selected={group?.name}
+          onSelect={select}
+          depth={focus ? 0 : depth}
+          path={focus ? null : path}
+        />
+      )}
       <div className="il-row il-version">
         <span>Graph v{graph.version}</span>
         <a href="/graphs/full/">Explore graph ↗</a>
@@ -123,7 +152,7 @@ function GraphSheet({ graph, dialog, initial, children, depth = 0 }) {
 export function GraphIntro({ graph }) {
   const [step, setStep] = useState(0);
   const [domain, setDomain] = useState(null);
-  const dialog = useRef(null);
+  const sheet = useGraphDialog();
   const current = graph.layers[step];
   const overview = useRef(null);
   function changeLayer(i) {
@@ -139,7 +168,10 @@ export function GraphIntro({ graph }) {
       <div>
         <p className="il-claim">Build playbooks on one versioned graph.</p>
         <Stats graph={graph} />
-        <p className="il-hint">Choose a domain to see how cases share questions.</p>
+        <div className="il-row il-graph-tools">
+          <p className="il-hint">Choose a domain to explore.</p>
+          <DisplayChoice />
+        </div>
         <div ref={overview}>
           <Network
             graph={graph}
@@ -147,7 +179,7 @@ export function GraphIntro({ graph }) {
             selected="Cloud"
             onSelect={(d) => {
               setDomain(d);
-              dialog.current.showModal();
+              sheet.show();
             }}
           />
         </div>
@@ -177,13 +209,13 @@ export function GraphIntro({ graph }) {
           </a>
         </div>
       </div>
-      <GraphSheet {...{ graph, dialog }} initial={domain} depth={domain?.name === 'Cloud' ? step : 0} />
+      <GraphSheet {...{ graph, sheet }} initial={domain} depth={domain?.name === 'Cloud' ? step : 0} />
     </section>
   );
 }
 
-export function GraphLocator({ graph, node }) {
-  const dialog = useRef(null);
+export function GraphLocator({ graph, node, path }) {
+  const sheet = useGraphDialog();
   const { source, layerVersion } = node.question.metadata;
   const ids = source.references.map((r) => r.nodeId);
   const depth = graph.layers.findIndex(
@@ -196,13 +228,13 @@ export function GraphLocator({ graph, node }) {
       : (source.relationship === 'direct' ? 'Uses ' : 'Related to ') + ids.join(', ');
   return (
     <>
-      <button className="il-locator" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+      <button className="il-locator" aria-haspopup="dialog" onClick={sheet.show}>
         <span>{relation}</span>
         <b>
           View graph <LabIcon name="more" size={14} />
         </b>
       </button>
-      <GraphSheet {...{ graph, dialog, initial, depth }}>
+      <GraphSheet {...{ graph, sheet, initial, depth, path }}>
         <h3>
           {layerName[node.layerId]} layer · v{layerVersion}
         </h3>

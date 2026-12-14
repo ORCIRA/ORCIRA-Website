@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CASES, MAX_BUNDLE_BYTES, labels } from '../lib/labCatalog.mjs';
 import LabIcon from './LabIcon.jsx';
 
+import { LabDisplay } from './LabDisplay.jsx';
 import { GraphIntro } from './LabGraph.jsx';
 const findCase = () => CASES.find((c) => c.id === new URLSearchParams(location.search).get('case'));
 
@@ -38,6 +39,14 @@ function CaseList({ guided, onOpen, busy }) {
 }
 
 export default function InvestigationLab({ graph }) {
+  return (
+    <LabDisplay>
+      <Library graph={graph} />
+    </LabDisplay>
+  );
+}
+
+function Library({ graph }) {
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState(null);
   const [busy, setBusy] = useState(false);
