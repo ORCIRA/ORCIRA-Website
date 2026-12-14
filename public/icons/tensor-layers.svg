@@ -1,3 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44" fill="none" stroke="#c5fa78" stroke-width="1.8" stroke-linejoin="round">
-  <path d="M24 2 46 12 24 22 2 12Z M24 12 46 22 24 32 2 22Z M24 22 46 32 24 42 2 32Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>ORCIRA · Three connected investigation graphs</title>
+  <g stroke="#c5fa78" stroke-width="1.55" opacity=".64">
+    <path d="M6 12v20M58 32v20M58 12 39 32 6 52"/>
+  </g>
+  <g stroke="#c5fa78" stroke-width="2.2">
+    <path d="M6 12 32 4 58 12 32 20ZM6 12H58M32 4 23 12 32 20"/>
+    <path d="M6 32 32 24 58 32 32 40ZM6 32H58M32 24 39 32 32 40"/>
+    <path d="M6 52 32 44 58 52 32 60ZM6 52H58M32 44 23 52 32 60"/>
+  </g>
+  <g fill="#c5fa78">
+    <circle cx="6" cy="12" r="3.5"/><circle cx="32" cy="4" r="2.9"/><circle cx="58" cy="12" r="3.5"/>
+    <circle cx="6" cy="32" r="3.5"/><circle cx="58" cy="32" r="3.5"/>
+    <circle cx="6" cy="52" r="3.5"/><circle cx="32" cy="60" r="2.9"/><circle cx="58" cy="52" r="3.5"/>
+  </g>
+  <g stroke="#080d0c" stroke-width="1.1">
+    <circle cx="23" cy="12" r="4.6" fill="#efcd84"/>
+    <circle cx="39" cy="32" r="4.6" fill="#83e3e6"/>
+    <circle cx="23" cy="52" r="4.6" fill="#c5fa78"/>
+  </g>
 </svg>

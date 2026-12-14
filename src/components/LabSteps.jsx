@@ -1,14 +1,15 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { entryTitle, statusLabel, subjectLabel, timeLabel } from '../lib/displayLabels.mjs';
 import QuestionSource from './QuestionSource.jsx';
 import LabIcon from './LabIcon.jsx';
 
-import { GraphLocator, layerName } from './LabGraph.jsx';
+import LabPath from './LabPath.jsx';
+import { layerName } from './LabGraph.jsx';
 function StepList({ frames, index, onSelect }) {
   return (
     <ol className="il-timeline">
       {frames.map((frame, i) => (
-        <li key={i}>
+        <li key={i} data-layer={frame.node.layerId} data-visited={i <= index}>
           <button aria-current={i === index ? 'step' : undefined} onClick={() => onSelect(i)}>
             <span>{i + 1}</span>
             <span>
@@ -48,7 +49,27 @@ export default function LabSteps({
   const [rail, setRail] = useState(true);
   const sheet = useRef(null),
     heading = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const last = index === frames.length - 1;
+  useEffect(() => {
+    if (!playing) return;
+    if (last) {
+      setPlaying(false);
+      return;
+    }
+    const pause = () => setPlaying(false);
+    const timer = setTimeout(() => onStep(index + 1), 3500);
+    document.addEventListener('visibilitychange', pause);
+    window.addEventListener('popstate', pause);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', pause);
+      window.removeEventListener('popstate', pause);
+    };
+  }, [playing, index, last, onStep]);
+
   function jump(step) {
+    setPlaying(false);
     sheet.current?.close();
     onStep(step);
     requestAnimationFrame(() => {
@@ -58,10 +79,22 @@ export default function LabSteps({
   }
   const steps = <StepList {...{ frames, index }} onSelect={jump} />;
   return (
-    <div className="il-guide" data-rail={rail} data-case-ready="true" data-case-step={index}>
-      <nav className="il-rail" aria-label="Investigation steps">
-        {steps}
-      </nav>
+    <div
+      className="il-guide"
+      data-journey={Boolean(source.caseId)}
+      onClickCapture={(event) => {
+        if (!event.target.closest('.il-play')) setPlaying(false);
+      }}
+      data-rail={rail}
+      data-case-ready="true"
+      data-case-step={index}
+    >
+      <div className="il-journey">
+        {source.caseId && <LabPath graph={graph} model={model} index={index} />}
+        <nav className="il-rail" aria-label="Investigation steps">
+          {steps}
+        </nav>
+      </div>
       <dialog className="il-dialog" ref={sheet} aria-label="Investigation steps">
         <div className="il-row">
           <h2>Steps</h2>
@@ -76,6 +109,18 @@ export default function LabSteps({
           <span>
             Step {index + 1} of {frames.length}
           </span>
+          {source.caseId && (
+            <button
+              className="il-jump il-play"
+              onClick={() => {
+                if (last) onStep(0);
+                setPlaying(!playing);
+              }}
+            >
+              <LabIcon name={playing ? 'pause' : 'play'} size={16} />
+              {playing ? 'Pause' : last ? 'Replay' : 'Play path'}
+            </button>
+          )}
           <button
             className="il-jump"
             onClick={() => {
@@ -97,9 +142,7 @@ export default function LabSteps({
           ))}
         </div>
         <article className="il-step" key={index}>
-          {source.caseId ? (
-            <GraphLocator graph={graph} node={node} />
-          ) : (
+          {!source.caseId && (
             <p className="il-domain">
               {node.category} · {layerName[node.layerId]} layer
             </p>

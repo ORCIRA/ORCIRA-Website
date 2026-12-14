@@ -210,18 +210,10 @@ export function GraphLocator({ graph, node }) {
   return (
     <>
       <button className="il-locator" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
-        <Network graph={graph} selected={initial?.name} />
-        <span>
-          <strong>
-            {node.category} · {layerName[node.layerId]}
-          </strong>
-          <span>
-            {relation}{' '}
-            <b>
-              View graph <LabIcon name="more" size={14} />
-            </b>
-          </span>
-        </span>
+        <span>{relation}</span>
+        <b>
+          View graph <LabIcon name="more" size={14} />
+        </b>
       </button>
       <GraphSheet {...{ graph, dialog, initial, depth }}>
         <h3>

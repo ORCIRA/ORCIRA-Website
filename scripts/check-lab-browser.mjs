@@ -69,6 +69,20 @@ try {
     assert.ok((await page.locator('.il-question').boundingBox()).y < height * 0.6);
     assert.equal(await page.locator('canvas').count(), 0);
     await shot('guide');
+    assert.equal(await page.locator('.il-trace [data-point]').count(), 1);
+    assert.equal(await page.locator('.il-path-layer').count(), 0);
+    if (width === 390) {
+      await button('Play path').click();
+      await page.locator('.il-guide[data-case-step="1"]').waitFor();
+      await button('Pause').click();
+      assert.equal(await page.locator('.il-trace path[data-lit=true]').count(), 1);
+      assert.equal(
+        await page.locator('.il-ripple').evaluate((el) => getComputedStyle(el).animationName),
+        'none',
+      );
+      await button('Previous case step').click();
+      assert.equal(await page.locator('.il-trace path').count(), 0);
+    }
     await page.locator('.il-locator').click();
     assert.match(await sheet.innerText(), /Related to Q1, Q589/);
     await button('Close graph').click();
@@ -167,6 +181,23 @@ try {
         await page.goto(base + '/investigation-lab/?case=' + sample.id);
         for (const [i, frame] of model.frames.entries()) {
           await page.locator('.il-guide[data-case-step="' + i + '"]').waitFor();
+          const visits = model.frames.slice(0, i + 1);
+          const layers = new Set(visits.map((f) => f.node.layerId));
+          assert.equal(await page.locator('.il-path').getAttribute('data-current-layer'), frame.node.layerId);
+          assert.equal(
+            await page.locator('.il-trace [data-point]').count(),
+            new Set(visits.map((f) => f.instance.id)).size,
+          );
+          assert.equal(
+            await page.locator('.il-trace [data-live=true]').getAttribute('data-point'),
+            String(i + 1),
+          );
+          for (const layer of ['vendor', 'company']) {
+            assert.equal(
+              await page.locator('.il-path-layer[data-layer=' + layer + ']').count(),
+              Number(layers.has(layer)),
+            );
+          }
           assert.equal(await page.locator('.il-question').textContent(), frame.node.question.prompt);
           assert.equal(
             await page.locator('.il-answer').getAttribute('data-answer'),
