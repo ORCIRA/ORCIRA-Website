@@ -3,7 +3,7 @@ import { entryTitle, statusLabel, subjectLabel, timeLabel } from '../lib/display
 import QuestionSource from './QuestionSource.jsx';
 import LabIcon from './LabIcon.jsx';
 
-const layerName = { public: 'Public', vendor: 'Vendor', company: 'Company' };
+import { GraphLocator, layerName } from './LabGraph.jsx';
 function StepList({ frames, index, onSelect }) {
   return (
     <ol className="il-timeline">
@@ -25,6 +25,7 @@ function StepList({ frames, index, onSelect }) {
 }
 
 export default function LabSteps({
+  graph,
   model,
   bundle,
   report,
@@ -96,9 +97,13 @@ export default function LabSteps({
           ))}
         </div>
         <article className="il-step" key={index}>
-          <p className="il-domain">
-            {node.category} · {layerName[node.layerId]} layer
-          </p>
+          {source.caseId ? (
+            <GraphLocator graph={graph} node={node} />
+          ) : (
+            <p className="il-domain">
+              {node.category} · {layerName[node.layerId]} layer
+            </p>
+          )}
           <h3 className="il-question" tabIndex={-1} ref={heading}>
             {node.question.prompt}
           </h3>
@@ -117,7 +122,11 @@ export default function LabSteps({
             <LabIcon name="limit" size={19} /> Limit
           </h4>
           <p>{limitation}</p>
-          <details className="il-fold" data-fold="evidence" open={Boolean(expandedFold?.includes('evidence'))}>
+          <details
+            className="il-fold"
+            data-fold="evidence"
+            open={Boolean(expandedFold?.includes('evidence'))}
+          >
             <summary>
               Evidence <LabIcon name="more" size={17} />
             </summary>
@@ -154,7 +163,9 @@ export default function LabSteps({
               Inspect question and criteria
             </button>
             {source.caseId && (
-              <a href={'/investigations/' + source.caseId + '/?step=' + index}>Open this step in the graph ↗</a>
+              <a href={'/investigations/' + source.caseId + '/?step=' + index}>
+                Open this step in the graph ↗
+              </a>
             )}
           </details>
         </article>

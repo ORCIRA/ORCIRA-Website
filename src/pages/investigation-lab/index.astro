@@ -1,16 +1,17 @@
 ---
+import { labGraph } from '../../data/lab-graph';
 import InvestigationLab from '../../components/InvestigationLab.jsx';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/investigation-lab.css';
 import catalog from '../../../public/investigations/v1/catalog.json';
 
 const title = 'ORCIRA Investigation Lab';
-const description = 'Inspect, validate, and exchange portable investigation records locally in the browser using the Core candidate binding.';
+const description = 'Explore the shared investigation graph, see how teams add tool and policy checks, and follow a case through the evidence.';
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/investigation-lab/" ogType="article" hidePageTitle={true}>
   <section class="container" aria-label="Investigation Lab workspace">
-    <InvestigationLab client:load />
+    <InvestigationLab graph={labGraph} client:load />
   </section>
 
   <details class="container il-static-downloads">

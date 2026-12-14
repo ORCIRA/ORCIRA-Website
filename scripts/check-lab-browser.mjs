@@ -34,18 +34,44 @@ try {
     const shot = async (name) => {
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('astro-error-overlay, vite-error-overlay').count(), 0);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + ' ' + name);
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        width + ' ' + name,
+      );
       if (output) await page.screenshot({ path: output + '/' + name + '-' + width + '.png' });
     };
     await page.goto(base + '/investigation-lab/');
     await page.locator('.il-case').first().waitFor();
     assert.equal(await page.locator('.il-case').count(), 7);
     await shot('library');
+    const intro = page.locator('.il-intro');
+    const sheet = page.locator('.il-graph-sheet[open]');
+    assert.equal(await intro.locator('.il-network button:visible').count(), 7);
+    assert.match(await intro.locator('.il-stats').first().innerText(), /609 questions .*1,743 routes/);
+    await button('Vendor').click();
+    assert.match(await intro.locator('.il-extensions').innerText(), /Q9001/);
+    await button('Business').click();
+    assert.equal(await intro.locator('.il-extensions span').count(), 2);
+    assert.match(await intro.locator('.il-layer-detail a').getAttribute('href'), /cloud-review&step=2/);
+    const business = await intro.locator('.il-extensions span').last().boundingBox();
+    assert.ok(business.height < 60 && business.y > 68, 'Business layer is visible and readable');
+    await shot('business');
+    await button('Explore Email questions').click();
+    assert.equal(await sheet.locator('a.il-row').count(), 3);
+    assert.match(await sheet.locator('a.il-row').nth(1).getAttribute('href'), /attachment-host-tool&step=0/);
+    await shot('shared');
+    await button('File · Q7').click();
+    assert.match(await sheet.innerText(), /Cases that reference Q7/);
+    await button('Close graph').click();
+    await button('Investigation').click();
     await page.locator('.il-case').first().click();
     await page.locator('.il-question').waitFor();
     assert.ok((await page.locator('.il-question').boundingBox()).y < height * 0.6);
     assert.equal(await page.locator('canvas').count(), 0);
     await shot('guide');
+    await page.locator('.il-locator').click();
+    assert.match(await sheet.innerText(), /Related to Q1, Q589/);
+    await button('Close graph').click();
     if (width < 760) {
       await button('Steps').click();
       await shot('steps');
@@ -69,7 +95,10 @@ try {
     await shot('entry');
     await page.locator('.il-inspection-trail button').click();
     await page.locator('[data-case-step="1"]').waitFor();
-    assert.ok(await button('Inspect this assessment and its inputs').isVisible(), 'Return to expanded evidence');
+    assert.ok(
+      await button('Inspect this assessment and its inputs').isVisible(),
+      'Return to expanded evidence',
+    );
     await button('Map').click();
     await page.locator('[data-graph-ready=true]').waitFor();
     if (width <= 600) {
@@ -114,10 +143,13 @@ try {
     const data = await readFile('public/investigations/v1/soc-signin.bundle.json', 'utf8');
     const chooser = page.waitForEvent('filechooser');
     await button('Choose file').click();
-    await (await chooser).setFiles({ name: 'private.json', mimeType: 'application/json', buffer: Buffer.from(data) });
+    await (
+      await chooser
+    ).setFiles({ name: 'private.json', mimeType: 'application/json', buffer: Buffer.from(data) });
     await page.locator('.il-workspace-bar h2').filter({ hasText: 'private.json' }).waitFor();
     await button('Case walkthrough').click();
     await button('Next case step').click();
+    assert.equal(await page.locator('.il-locator').count(), 0);
     assert.equal(new URL(page.url()).search, '');
     assert.equal(await page.getByRole('link', { name: /Open this step in the graph/ }).count(), 0);
     assert.equal(await page.evaluate(() => history.state), null);
@@ -126,15 +158,20 @@ try {
       await button('Import JSON').click();
       await page.locator('#il-json-paste').fill(data);
       await button('Open pasted bundle').click();
-      await page.locator('.il-workspace-bar h2').filter({hasText:'Pasted bundle'}).waitFor();
-      assert.equal(new URL(page.url()).search,'');
+      await page.locator('.il-workspace-bar h2').filter({ hasText: 'Pasted bundle' }).waitFor();
+      assert.equal(new URL(page.url()).search, '');
       for (const sample of catalog.scenarios) {
-        const model = caseModel(JSON.parse(await readFile('public/investigations/v1/' + sample.bundle, 'utf8')));
+        const model = caseModel(
+          JSON.parse(await readFile('public/investigations/v1/' + sample.bundle, 'utf8')),
+        );
         await page.goto(base + '/investigation-lab/?case=' + sample.id);
         for (const [i, frame] of model.frames.entries()) {
           await page.locator('.il-guide[data-case-step="' + i + '"]').waitFor();
           assert.equal(await page.locator('.il-question').textContent(), frame.node.question.prompt);
-          assert.equal(await page.locator('.il-answer').getAttribute('data-answer'), frame.assessment.outcome);
+          assert.equal(
+            await page.locator('.il-answer').getAttribute('data-answer'),
+            frame.assessment.outcome,
+          );
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
           const next = button(i + 1 === model.frames.length ? 'Review checks' : 'Next case step');
           const bounds = await next.boundingBox();

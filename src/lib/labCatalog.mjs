@@ -23,3 +23,11 @@ export const CASES = Object.freeze([
     path: '/core/0.1.0-draft.1/examples/case-b.bundle.json',
   },
 ]);
+
+export const labels = {
+  'soc-signin': ['Suspicious sign-in', 'Identity', 'user'],
+  'workload-cloud-egress': ['Cloud data access', 'Cloud', 'cloud'],
+  'attachment-host-tool': ['Email attachment', 'Email', 'mail'],
+  'parallel-followup': ['Parallel leads', 'Cross-domain', 'branch'],
+  'cloud-review': ['Cloud change review', 'Cloud', 'change'],
+};

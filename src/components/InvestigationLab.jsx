@@ -1,14 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { CASES, MAX_BUNDLE_BYTES } from '../lib/labCatalog.mjs';
+import { CASES, MAX_BUNDLE_BYTES, labels } from '../lib/labCatalog.mjs';
 import LabIcon from './LabIcon.jsx';
 
-const labels = {
-  'soc-signin': ['Suspicious sign-in', 'Identity', 'user'],
-  'workload-cloud-egress': ['Cloud data access', 'Cloud', 'cloud'],
-  'attachment-host-tool': ['Email attachment', 'Email', 'mail'],
-  'parallel-followup': ['Parallel leads', 'Cross-domain', 'branch'],
-  'cloud-review': ['Cloud change review', 'Cloud', 'change'],
-};
+import { GraphIntro } from './LabGraph.jsx';
 const findCase = () => CASES.find((c) => c.id === new URLSearchParams(location.search).get('case'));
 
 function CaseList({ guided, onOpen, busy }) {
@@ -43,7 +37,7 @@ function CaseList({ guided, onOpen, busy }) {
   );
 }
 
-export default function InvestigationLab() {
+export default function InvestigationLab({ graph }) {
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -76,7 +70,8 @@ export default function InvestigationLab() {
       setSession({ id, Workspace: reader.default, data });
       setChoosing(false);
     } catch (cause) {
-      if (id === ticket.current) setError(cause instanceof Error ? cause.message : 'Could not open this bundle.');
+      if (id === ticket.current)
+        setError(cause instanceof Error ? cause.message : 'Could not open this bundle.');
     } finally {
       if (id === ticket.current) setBusy(false);
     }
@@ -139,15 +134,38 @@ export default function InvestigationLab() {
     </>
   );
   return (
-    <div className="tensor-investigation-lab" aria-busy={busy || !ready} data-dataset-id={session?.data.datasetId}>
-      <h1 tabIndex={-1} ref={library} className={choosing ? 'il-heading' : 'il-sr'}>
-        Investigation Lab
-      </h1>
+    <div
+      className="tensor-investigation-lab"
+      aria-busy={busy || !ready}
+      data-dataset-id={session?.data.datasetId}
+    >
+      <div className={choosing ? 'il-row il-lab-heading' : 'il-sr'}>
+        <h1 tabIndex={-1} ref={library} className="il-heading">
+          Investigation Lab
+        </h1>
+        {choosing && ready && (
+          <button
+            className="il-back"
+            aria-label="Import JSON"
+            title="Import JSON locally"
+            disabled={busy}
+            onClick={() => {
+              setError('');
+              setImporting(true);
+              dialog.current.showModal();
+            }}
+          >
+            <LabIcon name="import" />
+            <span>Import</span>
+          </button>
+        )}
+      </div>
       {!ready && (
         <noscript>
           <div className="il-tool-fallback">
             <p>
-              The interactive Lab requires JavaScript. You can still read the cases and download example bundles below.
+              The interactive Lab requires JavaScript. You can still read the cases and download example
+              bundles below.
             </p>
             <a href="/start/">Read the SOC investigation</a>
           </div>
@@ -155,24 +173,6 @@ export default function InvestigationLab() {
       )}
       {choosing && (
         <div className="il-start" hidden={!ready}>
-          <div className="il-library-intro">
-            <p>Follow a case or inspect your own record.</p>
-            <div>
-              <button
-                className="il-outline"
-                disabled={busy}
-                onClick={() => {
-                  setError('');
-                  setImporting(true);
-                  dialog.current.showModal();
-                }}
-              >
-                <LabIcon name="import" />
-                Import JSON
-              </button>
-              <small>Files stay in your browser.</small>
-            </div>
-          </div>
           {session && (
             <button
               type="button"
@@ -181,13 +181,15 @@ export default function InvestigationLab() {
               onClick={() => {
                 setChoosing(false);
                 setError('');
-                if (session.data.source.caseId) history.pushState(null, '', '?case=' + session.data.source.caseId);
+                if (session.data.source.caseId)
+                  history.pushState(null, '', '?case=' + session.data.source.caseId);
               }}
             >
               Resume {session.data.source.label} <LabIcon name="right" />
             </button>
           )}
           {!importing && feedback}
+          <GraphIntro graph={graph} />
           <div className="il-library-grid">
             <CaseList guided busy={busy} onOpen={loadCase} />
             <CaseList guided={false} busy={busy} onOpen={loadCase} />
@@ -229,8 +231,8 @@ export default function InvestigationLab() {
           </button>
         </div>
         <p>
-          Open a Core bundle up to 2 MiB. Processing stays in this browser. The Lab never retrieves evidence or executes
-          actions.
+          Open a Core bundle up to 2 MiB. Processing stays in this browser. The Lab never retrieves evidence
+          or executes actions.
         </p>
         <button className="il-outline" disabled={busy} onClick={() => file.current.click()}>
           <LabIcon name="import" />
@@ -260,7 +262,13 @@ export default function InvestigationLab() {
       </dialog>
       {session && (
         <div hidden={choosing}>
-          <session.Workspace key={session.id} {...session.data} onChoose={choose} active={!choosing} />
+          <session.Workspace
+            graph={graph}
+            key={session.id}
+            {...session.data}
+            onChoose={choose}
+            active={!choosing}
+          />
         </div>
       )}
     </div>

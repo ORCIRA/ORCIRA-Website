@@ -441,7 +441,7 @@ function readView(source, model, entriesById, status) {
   };
 }
 
-export default function LabWorkspace({ source, bundle, initialReport, model, questions, onChoose, active }) {
+export default function LabWorkspace({ graph, source, bundle, initialReport, model, questions, onChoose, active }) {
   const entries = useMemo(() => getEntries(bundle), [bundle]);
   const entriesById = useMemo(() => indexEntries(entries), [entries]);
   const groups = useMemo(() => groupEntries(entries), [entries]);
@@ -640,12 +640,18 @@ export default function LabWorkspace({ source, bundle, initialReport, model, que
           <Suspense fallback={<p role="status">Preparing the map…</p>}>
             {section === 'walkthrough' && guided && (
               <LabSteps
-                {...{ model, bundle, report, source, expandedFold, questions }}
+                {...{ graph, model, bundle, report, source, expandedFold, questions }}
                 index={caseStep}
                 onStep={changeCaseStep}
                 onInspect={inspectEntry}
                 onFinish={() => showSection('checks')}
               />
+            )}
+            {section === 'map' && guided && source.caseId && (
+              <div className="il-row il-version">
+                <span>Case map · {model.graph.nodes.length} questions</span>
+                <a href="/graphs/">Shared graph · {graph.count} ↗</a>
+              </div>
             )}
             {section === 'map' && guided && (
               <CaseInvestigation
