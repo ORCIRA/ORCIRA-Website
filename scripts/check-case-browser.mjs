@@ -12,7 +12,9 @@ const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swifts
 const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce',acceptDownloads:true});
 const errors=[],consoleErrors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});page.on('request',r=>requests.push({method:r.method(),url:r.url()}));
 const results={base,cases:[],mobile:[]};
-async function ready(){await page.locator('[data-case-ready=true]').waitFor();await page.locator('[data-graph-ready=true]').waitFor();}
+async function ready(){await page.locator('[data-case-ready=true]').waitFor();
+ if (new URL(page.url()).pathname === '/investigation-lab/') await page.locator('.il-question').waitFor();
+ else await page.locator('[data-graph-ready=true]').waitFor();}
 async function at(index){await page.waitForFunction(i=>document.querySelector('[data-case-ready=true]')?.getAttribute('data-case-step')===String(i),index);}
 try {
  await page.goto(base+'/start/');await page.getByRole('link',{name:'Follow this case in the graph',exact:false}).click();await page.waitForURL(base+'/investigations/soc-signin/');await ready();
@@ -70,6 +72,7 @@ try {
   await page.getByRole('link',{name:'Open this step in the Lab',exact:false}).click();await page.waitForURL(base+`/investigation-lab/?case=${sample.id}&step=${labStep}`);await ready();await at(labStep);
   assert.match(await page.locator('#il-validation-title').textContent(),/checks passed/i);
   await page.getByRole('button',{name:'Next case step',exact:true}).click();await at(inspectedStep);
+  await page.locator('.il-fold > summary').filter({hasText:'Evidence'}).click();
   await page.getByRole('button',{name:'Inspect this assessment and its inputs',exact:true}).click();assert.equal(await page.locator('.il-entry').count(),1);
   assert.doesNotMatch(await page.locator('.il-entry').innerText(), /urn:tensor:|\b(?:s-42|r-7|job-17|tx-71|obj-9|h-17|req-42)\b/);
   const inspectedAssessment=source.record.entries.find(e=>e.id===frames[inspectedStep].assessmentId);
@@ -81,6 +84,7 @@ try {
   await page.locator('.il-entry-id summary').click();assert.match(await page.locator('.il-entry-id').innerText(),/urn:tensor:/);
   await page.locator('.il-entry-id summary').click();
   await page.getByRole('button',{name:'Case walkthrough',exact:true}).click();await ready();await at(inspectedStep);
+  await page.locator('.il-fold > summary').filter({hasText:'Question source'}).click();
   assert.equal(await page.getByRole('link',{name:'Open this step in the graph',exact:false}).getAttribute('href'),`/investigations/${sample.id}/?step=${inspectedStep}`);
   const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Download bundle ↓',exact:true}).click();const download=await downloadPromise;const filename=output+`/${sample.id}.bundle.json`;await download.saveAs(filename);
   assert.deepEqual(JSON.parse(await readFile(filename,'utf8')),source,'graph and Lab must retain the same record and exact definition strings');
@@ -103,7 +107,12 @@ try {
  }}
  const reading=await browser.newContext({javaScriptEnabled:false});const plain=await reading.newPage();await plain.goto(base+'/investigations/soc-signin/');assert.equal(await plain.locator('noscript li').count(),7);await reading.close();results.noJavaScript='passed';
  const noGl=await browser.newPage();await noGl.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return String(kind).includes('webgl')?null:original.call(this,kind,...args);};});await noGl.goto(base+'/investigations/soc-signin/?renderer=3d&step=2');await noGl.getByRole('button',{name:'Return to atlas',exact:true}).click();await noGl.locator('[data-graph-ready=true]').waitFor();assert.equal(await noGl.locator('.case-workspace').getAttribute('data-case-step'),'2');await noGl.close();results.webGlFallback='passed';
- const failure=await browser.newPage({serviceWorkers:'block'});await failure.goto(base+'/investigation-lab/?case=soc-signin');await failure.locator('[data-case-ready=true]').waitFor();await failure.route('**/investigations/v1/workload-cloud-egress.bundle.json',route=>route.fulfill({status:404,body:'Unavailable example'}));await failure.locator('.il-examples summary').click();await failure.getByRole('button',{name:/Workload identity, cloud read, and network egress/}).click();await failure.getByRole('alert').waitFor();assert.equal(await failure.locator('.il-workspace-bar h2').textContent(),catalog.scenarios[0].title);await failure.close();results.failedLoadRetainsRecord='passed';
+ const failure=await browser.newPage({serviceWorkers:'block'});await failure.goto(base+'/investigation-lab/?case=soc-signin');await failure.locator('[data-case-ready=true]').waitFor();await failure.route('**/investigations/v1/workload-cloud-egress.bundle.json',route=>route.fulfill({status:404,body:'Unavailable example'}));await failure.locator('.il-back').click();
+ await failure.getByRole('button',{name:/Cloud data access/}).click();
+ await failure.getByRole('alert').waitFor();
+ await failure.getByRole('button',{name:/Resume Suspicious sign-in/}).click();
+ assert.equal(await failure.locator('.il-workspace-bar h2').getAttribute('title'),catalog.scenarios[0].title);
+ assert.equal(new URL(failure.url()).searchParams.get('case'),catalog.scenarios[0].id);await failure.close();results.failedLoadRetainsRecord='passed';
  assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);results.pageErrors=errors;results.consoleErrors=consoleErrors;results.labPosts=requests.filter(r=>r.method==='POST'&&r.url.includes('/api/'));assert.deepEqual(results.labPosts,[]);
  await writeFile(output+'/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify({base,cases:results.cases.length,frames:results.cases.reduce((n,c)=>n+c.frames,0),mobile:results.mobile.length,errors,output}));
 }finally{await browser.close();await rm(temporary,{recursive:true,force:true});}

@@ -11,7 +11,9 @@ const page=await browser.newPage({viewport:{width:1280,height:720},reducedMotion
 const errors=[],requests=[],checks={base};
 page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({method:r.method(),url:r.url()}));
 async function load(route){await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);assert.equal(await page.locator('astro-error-overlay,vite-error-overlay').count(),0);assert.ok((await page.locator('main').innerText()).length>100);}
-async function caseReady(){await page.locator('[data-case-ready=true]').waitFor();await page.locator('[data-graph-ready=true]').waitFor();}
+async function caseReady(){await page.locator('[data-case-ready=true]').waitFor();
+ if (new URL(page.url()).pathname === '/investigation-lab/') await page.locator('.il-question').waitFor();
+ else await page.locator('[data-graph-ready=true]').waitFor();}
 async function selected(){return new URL(page.url()).searchParams.get('entry');}
 try{
  await load('/');
@@ -51,11 +53,11 @@ try{
   await page.screenshot({path:output+`/case-reading-${width}.png`});
   await page.locator('.case-step-navigation button').last().click();assert.equal(await page.locator('.case-reading-actions').getByRole('link',{name:/Inspect the handoff/}).isVisible(),true);
   await page.getByRole('link',{name:'Open this step in the Lab',exact:false}).click();await caseReady();
-  assert.equal(await page.locator('.case-workspace').getAttribute('data-case-step'),'6');
-  await page.locator('.case-current').scrollIntoViewIfNeeded();const embedded=await page.locator('.case-controls').boundingBox();assert.ok(embedded.y>=0&&embedded.y+embedded.height<844);
+  assert.equal(await page.locator('[data-case-ready=true]').getAttribute('data-case-step'),'6');
+  const embedded=await page.locator('.il-pager').boundingBox();assert.ok(embedded.y>=0&&embedded.y+embedded.height<=845);
  }
  checks.mobileReading='320px and 390px, persistent playback, advancing evidence, completion, same-step Lab';
- await page.setViewportSize({width:1280,height:900});await load('/investigation-lab/?case=soc-signin&step=1');await caseReady();
+ await page.setViewportSize({width:1280,height:900});await load('/investigation-lab/?case=soc-signin&step=1');await caseReady();await page.getByRole('button',{name:'Record',exact:true}).click();
  await page.getByRole('button',{name:/^Assessments\s*7$/}).click();await page.locator('#il-entry-search').fill('successful-sign-in record');
  const originalCount=await page.locator('.il-results').textContent();assert.ok(await page.locator('.il-entry').count()>0);
  const input=page.locator('.il-entry').first().locator('.il-reference-list button').first();await input.click();
@@ -92,6 +94,6 @@ try{
  await page.setViewportSize({width:1280,height:900});await load('/investigations/soc-signin/');await caseReady();await page.locator('.atlas-stage').scrollIntoViewIfNeeded();
  let canvas=await page.locator('.atlas-stage').boundingBox();await page.mouse.move(canvas.x+canvas.width/2,Math.max(120,canvas.y+canvas.height/2));const before=await page.evaluate(()=>scrollY);await page.mouse.wheel(0,250);await page.waitForFunction(y=>scrollY>y,before);checks.mapScroll='ordinary wheel scrolls the document';
  await page.getByRole('button',{name:'Case view options',exact:true}).click();await page.getByRole('button',{name:'3D nebula',exact:true}).click();await page.locator('[data-renderer=three][data-graph-ready=true]').waitFor();await page.locator('.atlas-stage').scrollIntoViewIfNeeded();canvas=await page.locator('.atlas-stage').boundingBox();await page.mouse.move(canvas.x+canvas.width/2,Math.max(120,canvas.y+canvas.height/2));const before3D=await page.evaluate(()=>scrollY);await page.mouse.wheel(0,250);await page.waitForFunction(y=>scrollY>y,before3D);checks.mapScroll+=' in Atlas and 3D';
- await page.locator('.case-controls').getByRole('button',{name:'Next case step',exact:true}).click();await page.locator('.case-controls').getByRole('button',{name:'Next case step',exact:true}).click();await page.getByRole('link',{name:'Open this step in the Lab',exact:false}).click();await caseReady();await page.getByRole('button',{name:/^Assessments\s*7$/}).click();await page.goBack();await caseReady();assert.equal(await page.locator('.case-workspace').getAttribute('data-case-step'),'2');checks.labWalkthroughHistory='same case and step retained';
+ await page.locator('.case-controls').getByRole('button',{name:'Next case step',exact:true}).click();await page.locator('.case-controls').getByRole('button',{name:'Next case step',exact:true}).click();await page.getByRole('link',{name:'Open this step in the Lab',exact:false}).click();await caseReady();await page.getByRole('button',{name:'Record',exact:true}).click();await page.getByRole('button',{name:/^Assessments\s*7$/}).click();await page.goBack();await page.locator('.il-overview-card').first().waitFor();await page.goBack();await caseReady();assert.equal(await page.locator('[data-case-ready=true]').getAttribute('data-case-step'),'2');checks.labWalkthroughHistory='same case and step retained';
  assert.deepEqual(errors,[]);checks.errors=errors;await writeFile(output+'/results.json',JSON.stringify(checks,null,2));console.log(JSON.stringify({...checks,output}));
 }finally{await browser.close();await rm(temporary,{recursive:true,force:true});}

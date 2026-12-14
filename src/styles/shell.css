@@ -145,3 +145,6 @@
 .footer-copy a { color: var(--text-secondary); text-decoration: none; }
 .footer-copy a:hover { text-decoration: underline; }
 .page-title-bar .name-guide { margin-top: .65rem; }
+
+/* The Lab itself already provides a case switcher. */
+.open-lab[aria-current="page"] { display: none; }

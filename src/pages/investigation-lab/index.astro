@@ -1,26 +1,21 @@
 ---
-import PageIntro from '../../components/PageIntro.astro';
+import { labGraph } from '../../data/lab-graph';
 import InvestigationLab from '../../components/InvestigationLab.jsx';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/investigation-lab.css';
 import catalog from '../../../public/investigations/v1/catalog.json';
 
 const title = 'ORCIRA Investigation Lab';
-const description = 'Inspect, validate, and exchange portable investigation records locally in the browser using the Core candidate binding.';
+const description = 'Explore the shared investigation graph, see how teams add tool and policy checks, and follow a case through the evidence.';
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/investigation-lab/" ogType="article" hidePageTitle={true}>
-  <PageIntro title="Investigation Lab" eyebrow="Core records / Browser reference tool" workspace compact>
-    <p>Open a sample or import a bundle to replay a decision. Check the evidence, see what changed and export the record. Files stay in your browser.</p>
-    <div class="cta-group"><a href="/investigations/">Reference cases →</a><a href="/graphs/">Graph atlas</a><a href="/core/">Core contract</a><a href="/conformance/">Validation scope</a></div>
-  </PageIntro>
-
   <section class="container" aria-label="Investigation Lab workspace">
-    <InvestigationLab client:load />
+    <InvestigationLab graph={labGraph} client:load />
   </section>
 
-  <section class="container il-static-downloads" aria-labelledby="il-downloads-title">
-    <h2 id="il-downloads-title">Example bundle downloads</h2>
+  <details class="container il-static-downloads">
+    <summary id="il-downloads-title">Example bundle downloads</summary>
     <p>
       These illustrative bundles use Core 0.1.0-draft.1 and contain fictional actors, events, policies, and evidence references.
       The downloads below work without JavaScript. The interactive inspector and local validation require JavaScript.
@@ -30,5 +25,6 @@ const description = 'Inspect, validate, and exchange portable investigation reco
       <li><a href="/core/0.1.0-draft.1/examples/case-a.bundle.json" download>Agent transfer investigation · JSON</a></li>
       <li><a href="/core/0.1.0-draft.1/examples/case-b.bundle.json" download>Identity incident investigation · JSON</a></li>
     </ul>
-  </section>
+    <p><a href="/dataset/current.json">Current dataset</a> · <a href="/review/">Review package</a> · <a href="/core/">Core contract</a> · <a href="/conformance/">Validation scope</a></p>
+  </details>
 </BaseLayout>

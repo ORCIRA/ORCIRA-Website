@@ -124,6 +124,7 @@ try {
     await checkPage('/', /ORCIRA/, 'case');
     await page.locator('#case-company a').click();
     await page.locator('[data-case-ready=true][data-case-step="2"]').waitFor();
+    await page.locator('.il-fold > summary').filter({hasText:'Question source'}).click();
     assert.match(await page.locator('.case-source').innerText(),/Q9002/);
     await checkPage('/investigation-lab/', /Investigation Lab/);
 

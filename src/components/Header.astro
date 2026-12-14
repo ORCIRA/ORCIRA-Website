@@ -2,7 +2,7 @@
 import { navigation, quickLinks } from '../lib/navigation';
 import Brand from './Brand.astro';
 
-const active = (url: string) => Astro.url.pathname.startsWith(url) ? 'page' : undefined;
+const active = (url: string) => Astro.url.pathname.startsWith(url === '/graphs/full/' ? '/graphs/' : url) ? 'page' : undefined;
 ---
 <header class="site-header">
   <div class="header-inner container">

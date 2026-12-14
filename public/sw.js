@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orcira-pwa-v14';
+const CACHE_NAME = 'orcira-pwa-v16';
 const PRECACHE_URLS = [
   '/',
   '/offline/',
@@ -11,11 +11,12 @@ const PRECACHE_URLS = [
   '/schemas/',
   '/studio/',
   '/investigation-lab/',
+  '/investigation-lab/network.svg',
   '/manifest.webmanifest',
-  '/icons/tensor-192.png',
-  '/icons/tensor-512.png',
+  '/icons/tensor-192.png?v=3',
+  '/icons/tensor-512.png?v=3',
   '/assets/js/app-init.js',
-  '/icons/tensor-layers.svg',
+  '/icons/tensor-layers.svg?v=3',
   '/assets/img/layers.jpg'
 ];
 

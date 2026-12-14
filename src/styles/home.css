@@ -39,6 +39,8 @@ main:has(.hero-content) { overflow-x: clip; }
 .key-company { top: 25.6%; }
 .key-vendor { top: 46.8%; }
 .key-public { top: 67.2%; }
+.layer-explore { position: absolute; bottom: 1%; left: 0; min-height: 44px; display: flex; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 550; text-decoration: none; color: var(--accent-primary); }
+.layer-explore:hover { text-decoration: underline; }
 .motion-button:not([hidden]) { position: absolute; right: 0; bottom: 1%; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; color: var(--text-secondary); background: transparent; font-size: 0; }
 .motion-button:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 .motion-button::before { content: ''; width: 5px; height: 13px; border-inline: 2px solid; }
