@@ -650,7 +650,7 @@ export default function LabWorkspace({ graph, source, bundle, initialReport, mod
             {section === 'map' && guided && source.caseId && (
               <div className="il-row il-version">
                 <span>Case map · {model.graph.nodes.length} questions</span>
-                <a href="/graphs/">Shared graph · {graph.count} ↗</a>
+                <a href="/graphs/full/">Shared graph · {graph.count} ↗</a>
               </div>
             )}
             {section === 'map' && guided && (

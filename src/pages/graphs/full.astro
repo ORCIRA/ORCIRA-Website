@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GraphLandscape from '../../components/GraphLandscape.jsx';
+import { graph } from '../../data/current-dataset';
+import { labGraph } from '../../data/lab-graph';
+import '../../styles/landscape.css';
+
+// Only ship the fields used by the landscape. Evidence and source records live in the Atlas.
+const model = {
+  version: graph.version,
+  questions: graph.nodes.map(({ id, category, text }) => ({ id, category, text })),
+  routes: graph.edges.map(({ source, target, decision }) => ({ source, target, decision })),
+  domains: labGraph.domains.map(({ id, name, count }) => ({ id, name, count })),
+  layers: labGraph.layers,
+};
+---
+<BaseLayout title="Full investigation graph | ORCIRA" canonicalPath="/graphs/full/" hidePageTitle
+  description="Explore every question and answer route in the shared ORCIRA investigation graph. Follow a route or see how vendor and business questions attach to the graph.">
+  <GraphLandscape model={model} client:load />
+  <noscript><a href="/graphs/">Read the complete graph and evidence criteria in the Atlas</a></noscript>
+</BaseLayout>

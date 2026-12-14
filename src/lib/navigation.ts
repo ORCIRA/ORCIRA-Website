@@ -1,7 +1,7 @@
 export const navigation = [
   { title: 'How it works', url: '/start/' },
   { title: 'Cases', url: '/investigations/' },
-  { title: 'Graph', url: '/graphs/' },
+  { title: 'Graph', url: '/graphs/full/' },
   { title: 'Developers', url: '/implement/' },
 ];
 

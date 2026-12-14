@@ -1,22 +1,9 @@
 import { useRef, useState } from 'react';
 import { labels } from '../lib/labCatalog.mjs';
 import LabIcon from './LabIcon.jsx';
+import { layerName, layerCopy } from '../lib/graphLayers.mjs';
 
-export const layerName = { public: 'Investigation', vendor: 'Vendor', company: 'Business' };
-const layerCopy = {
-  public: [
-    'Was the cloud change recorded?',
-    'Teams reuse the same question, evidence rules and follow-up routes.',
-  ],
-  vendor: [
-    'Can the audit export show gaps?',
-    'The vendor adds a check for its own logs. The original change stays on record.',
-  ],
-  company: [
-    'Does this change need review?',
-    'Your team adds its approval policy. The shared question and vendor check stay intact.',
-  ],
-};
+export { layerName };
 function Network({ graph, selected, onSelect, depth = 0 }) {
   const group = graph.domains.find((d) => d.name === selected);
   const coordinates = (d) => ({ '--x': d.x / 4 + '%', '--y': d.y / 3.2 + '%' });
@@ -89,7 +76,7 @@ function GraphSheet({ graph, dialog, initial, children, depth = 0 }) {
       <Network graph={graph} selected={group?.name} onSelect={select} depth={focus ? 0 : depth} />
       <div className="il-row il-version">
         <span>Graph v{graph.version}</span>
-        <a href="/graphs/">Explore graph ↗</a>
+        <a href="/graphs/full/">Explore graph ↗</a>
       </div>
       <div aria-live="polite" className="il-context">
         {!focus && children}
@@ -166,7 +153,7 @@ export function GraphIntro({ graph }) {
         </div>
         <div className="il-row il-version">
           <span>Graph v{graph.version}</span>
-          <a href="/graphs/">Explore graph ↗</a>
+          <a href="/graphs/full/">Explore graph ↗</a>
         </div>
       </div>
       <div className="il-layers">
