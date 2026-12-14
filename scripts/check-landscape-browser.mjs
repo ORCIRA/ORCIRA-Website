@@ -32,9 +32,10 @@ try {
     await page.goto(site + '/');
     await page.locator('.layer-explore').click();
     await page.waitForURL('**/graphs/full/');
+    assert.match(await page.title(), /Full investigation graph/);
     await page.waitForSelector('[data-node="Q4"][style]');
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await page.locator('.land-peak:visible').count(), 7);
+    assert.equal(await page.locator('.land-label:visible').count(), 7);
     const still = await pixels();
     await wait();
     assert.ok(still === (await pixels()), 'reduced motion starts still');
@@ -74,6 +75,16 @@ try {
     await page.mouse.up();
     await wait();
     assert.notEqual((await cloud.boundingBox()).x, before.x);
+    // A turn changes the projected position. Selecting at the new position
+    // should still resolve the question under that label.
+    const turned = await cloud.boundingBox();
+    await page.mouse.click(turned.x + turned.width / 2, turned.y + turned.height + 10);
+    await inspect.waitFor();
+    assert.ok((await inspect.innerText()).includes('Q4'));
+    await button('Clear selection').click();
+    await button('Reset view').click();
+    await wait();
+    assert.ok(Math.abs((await cloud.boundingBox()).x - before.x) < 1);
     await button('Cloud layers').click();
     await wait();
     for (const step of [0, 1, 2]) {

@@ -1,47 +1,36 @@
-// Layout coordinates are visual groupings only. Heights carry no score or ordering.
-const peaks = {
-  Identity: [-0.385, -0.47, 0.79],
-  Network: [0.37, -0.48, 0.93],
-  Email: [-0.715, 0.005, 0.59],
-  Cloud: [0, -0.015, 1],
-  Application: [0.69, 0.07, 0.64],
-  File: [-0.335, 0.48, 0.59],
-  Host: [0.3, 0.52, 0.74],
+import { haze, seeded } from './nebulaDust.mjs';
+
+// Domain centers are display coordinates. Distance and depth have no investigative meaning.
+const clouds = {
+  Identity: [-0.41, -0.55, -0.37, '#a489ff'],
+  Network: [0.25, -0.55, 0.24, '#54caff'],
+  Email: [-0.74, 0.05, 0.13, '#ffb25a'],
+  Cloud: [0.015, -0.025, 0.46, '#56ffe4'],
+  Application: [0.74, -0.065, -0.24, '#ac8aff'],
+  File: [-0.32, 0.51, 0.24, '#7be6aa'],
+  Host: [0.41, 0.45, -0.4, '#55baff'],
 };
 const lime = '#deff58',
   ice = '#88eeff',
-  mint = '#69ffd3',
-  white = '#ffffd5';
+  white = '#ffffed';
 const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
-const ridges = Object.values(peaks);
-function elevation(x, z) {
-  let h = 0;
-  for (const [u, v, r] of ridges) {
-    const dx = x - u,
-      dz = z - v;
-    h +=
-      r * Math.exp(-30 * (dx * dx + dz * dz)) +
-      0.18 * r * Math.exp(-52 * ((dx + 0.19) ** 2 + (dz - 0.08) ** 2));
-  }
-  return (
-    h * (1 + 0.055 * Math.sin(18 * x + 12 * z) * Math.cos(15 * z - 8 * x)) +
-    0.045 * (1 + Math.sin(14 * x - 8 * z) * Math.cos(16 * z + 2 * x))
-  );
-}
 
 export function layoutGraph({ questions, domains, routes }) {
   const points = new Map();
   for (const domain of domains) {
-    const [u, v] = peaks[domain.name];
-    let n = 0;
+    const [cx, cy, cz, color] = clouds[domain.name];
     for (const q of questions.filter((q) => q.category === domain.name)) {
-      // A Fermat spiral keeps the same question at the same place across resizes.
+      // Seed by question ID so sorting the catalog can't rearrange a cluster.
       const hub = q.id === domain.id;
-      const a = hub ? 0 : ++n * 2.39996323;
-      const radius = 0.246 * Math.sqrt(n / domain.count);
-      const x = u + Math.cos(a) * radius,
-        z = v + Math.sin(a) * radius;
-      points.set(q.id, { ...q, x, z, h: elevation(x, z), hub });
+      const random = seeded(Number(q.id.slice(1)) * 65537 + 23);
+      const azimuth = random() * Math.PI * 2;
+      const latitude = 2 * random() - 1;
+      const radius = hub ? 0 : 0.18 * random() ** 0.55 + 0.028;
+      const disk = radius * Math.sqrt(1 - latitude ** 2);
+      const x = cx + Math.cos(azimuth) * disk;
+      const y = cy + Math.sin(azimuth) * disk * 1.42 - (x - cx) * 0.46;
+      const z = cz + latitude * radius * 1.5;
+      points.set(q.id, { ...q, x, y, z, color, hub });
     }
   }
   const paths = routes.map(({ source, target, decision }, index) => {
@@ -100,12 +89,11 @@ function line(ctx, a, b, color, width, alpha) {
   ctx.stroke();
 }
 function sky(ctx, w, h) {
-  let seed = 4863;
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const random = seeded(4863);
   ctx.globalCompositeOperation = 'lighter';
-  glow(ctx, w * 0.47, h * 0.43, w * 0.68, '#157469', 0.54, (0.68 * h) / w);
-  glow(ctx, w * 0.4, h * 0.28, w * 0.38, '#688f32', 0.18, (0.5 * h) / w);
-  for (let i = 0; i < (w * h) / 230; i++) {
+  glow(ctx, w * 0.47, h * 0.43, w * 0.68, '#174a72', 0.46, (0.68 * h) / w);
+  glow(ctx, w * 0.37, h * 0.62, w * 0.38, '#463588', 0.23, (0.5 * h) / w);
+  for (let i = 0; i < (w * h) / 165; i++) {
     const x = random() * w,
       y = random() * h,
       r = random() ** 4;
@@ -115,66 +103,6 @@ function sky(ctx, w, h) {
   }
 }
 
-// Wire contours are a backdrop. Only the directed curves below represent answer routes.
-function surface(ctx, project, size, level, detail) {
-  const top = level === 2,
-    middle = level === 1;
-  const corners = [
-    [0, -1.14],
-    [1.14, 0],
-    [0, 1.14],
-    [-1.14, 0],
-  ].map(([x, z]) => project(x, z, 0, level));
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.beginPath();
-  corners.forEach((p) => ctx.lineTo(p.x, p.y));
-  ctx.closePath();
-  ctx.fillStyle = middle ? '#07333b' : '#082218';
-  ctx.globalAlpha = level ? 0.58 : 0.45;
-  ctx.fill();
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.strokeStyle = middle ? ice : top ? mint : lime;
-  ctx.globalAlpha = 0.57;
-  ctx.lineWidth = 1;
-  ctx.stroke();
-  const steps = middle ? 10 : detail;
-  // Group the mesh by illumination so a dense grid needs only a few strokes.
-  const bands = Array.from({ length: 24 }, () => new Path2D());
-  const grid = [];
-  for (let i = 0; i <= steps; i++) {
-    const row = [];
-    for (let j = 0; j <= steps; j++) {
-      const x = ((i - j) * 1.14) / steps,
-        z = ((i + j - steps) * 1.14) / steps;
-      const h = middle ? 0 : elevation(x, z);
-      const p = project(x, z, h, level);
-      for (const prev of [row[j - 1], grid[i - 1]?.[j]]) {
-        if (!prev) continue;
-        const path = bands[Math.min(23, Math.floor(h * 20))];
-        path.moveTo(prev.x, prev.y);
-        path.lineTo(p.x, p.y);
-      }
-      if (middle) {
-        dot(ctx, p.x, p.y, 1.2, white, 0.84);
-        glow(ctx, p.x, p.y, 6, ice, 0.45);
-      }
-      row.push(p);
-    }
-    grid.push(row);
-  }
-  bands.forEach((path, i) => {
-    const h = i / 20;
-    ctx.strokeStyle = middle ? ice : h > 0.53 ? lime : h > 0.22 ? '#a0f88e' : mint;
-    ctx.lineWidth = middle ? 0.82 : 0.58 + h * 0.33;
-    ctx.globalAlpha = middle ? 0.36 : 0.095 + h * 0.42;
-    ctx.stroke(path);
-  });
-  if (!middle)
-    for (const [x, z] of ridges) {
-      const p = project(x, z, elevation(x, z), level);
-      glow(ctx, p.x, p.y, size * 0.13, lime, 0.28, 0.7);
-    }
-}
 function edge(ctx, r, alpha, width, color) {
   ctx.globalAlpha = alpha;
   ctx.lineWidth = width;
@@ -212,8 +140,9 @@ function trail(ctx, r, t) {
 
 export function mountLandscape(stage, model, choose) {
   const [base, motion] = [...stage.querySelectorAll('canvas')].map((el) => el.getContext('2d'));
-  const labels = [...stage.querySelectorAll('.land-peak')];
+  const labels = [...stage.querySelectorAll('.land-label')];
   const { points, paths, tour } = layoutGraph(model);
+  const hubs = model.domains.map(({ id }) => points.get(id));
   let state = { zoom: 1, paused: true },
     yaw = 0,
     pitch = 0;
@@ -221,7 +150,8 @@ export function mountLandscape(stage, model, choose) {
     trails = [],
     beacons = [],
     journey = [];
-  let opening = 1;
+  let opening = 1,
+    motes = [];
   let panX = 0,
     panY = 0;
   let w,
@@ -235,43 +165,122 @@ export function mountLandscape(stage, model, choose) {
     clock = 0;
   const pad = 80;
 
+  // Project the same volume for drawing, labels and picking. The camera can
+  // orbit all the way around it, with a little extra spread on narrow screens.
   function render() {
     base.clearRect(0, -pad, w, h + 2 * pad);
     sky(base, w, h);
     const { selected, step, example, zoom } = state;
     const small = w < 620,
-      tall = h > w * 0.86;
-    const sx = Math.min(w * (small ? 0.398 : 0.408), h * (example ? 0.84 : 1.04));
-    const sy = Math.min(h, tall ? w * 1.52 : w * 0.85);
+      unit = small ? 0.72 : 1;
+    const sx = Math.min(w * 0.46, h * (example ? 1.12 : 1.44)),
+      sy = Math.min(h * 0.47, w * 0.77);
     const spread = 1 - (1 - opening) ** 3;
-    const depth = (example ? 0.143 : tall ? 0.36 : 0.333) + pitch;
-    const lift = example ? 0.119 : tall ? 0.152 : 0.216;
-    const focus = points.get(example ? model.layers[0].id : selected);
-    // Rotate in the ground plane, then tilt towards the viewer. The same projection
-    // drives the wire surface, the question points, labels, hit testing and routes.
-    function camera(x, z, height, level = 0) {
-      const u = x * Math.cos(yaw) - z * Math.sin(yaw),
-        v = z * Math.cos(yaw) + x * Math.sin(yaw);
-      const k = 1 / (1 - 0.1 * v);
-      const y = depth * v - height * lift * (example && !level ? 0.035 : 1);
-      return { x: u * sx * k, y: (y * k + (example ? 0.278 - level * 0.262 * spread : 0)) * sy };
-    }
-    const origin = focus && !example ? camera(focus.x, focus.z, focus.h) : { x: 0, y: 0 };
-    function project(x, z, height, level = 0) {
-      const p = camera(x, z, height, level);
+    const cos = Math.cos(yaw),
+      sin = Math.sin(yaw),
+      up = Math.cos(pitch),
+      tilt = Math.sin(pitch);
+    const localHeight = example ? 1 : clamp(sx / (sy * 1.43), 0.56, 1);
+    function camera({ x, y, z, category }, level = 0) {
+      // The portrait frame needs more space between domains without stretching
+      // each cluster into a column. Scale local offsets around their center.
+      if (category) {
+        const [cx, cy] = clouds[category];
+        y = cy + (y - cy) * localHeight;
+        x = cx + (x - cx) * (1 + (1 - localHeight) * 0.39);
+      }
+      const u = x * cos + z * sin,
+        v = z * cos - x * sin;
+      const depth = v * up + y * tilt;
+      const k = 1 / (1 - 0.215 * depth);
+      const vertical = (y * up - v * tilt) * k;
       return {
-        x: w * (0.5 + panX) + p.x * zoom - origin.x * (zoom - 1),
-        y: h * ((example ? 0.524 : 0.514) + panY) + p.y * zoom - origin.y * (zoom - 1),
+        x: u * sx * k,
+        y: sy * (example ? vertical * 0.27 + 0.57 - level * 0.575 * spread : vertical),
+        depth,
+        k,
       };
     }
-    const detail = drag || opening < 1 ? 48 : Math.round(clamp((sx * zoom) / 4.7, 50, 145));
-    const unit = small ? 0.73 : 1;
-    surface(base, project, sx, 0, detail);
+    const focus = points.get(selected);
+    const origin = focus ? camera(focus) : { x: 0, y: 0 };
+    function project(point, level) {
+      const p = camera(point, level);
+      p.x = w * (0.5 + panX) + p.x * zoom - origin.x * (zoom - 1);
+      p.y = h * ((example ? 0.53 : 0.51) + panY) + p.y * zoom - origin.y * (zoom - 1);
+      return p;
+    }
+
     locations = new Map();
-    for (const p of points.values()) locations.set(p.id, project(p.x, p.z, p.h));
+    for (const p of points.values()) locations.set(p.id, project(p));
     trails = [];
     beacons = [];
     journey = [];
+    motes = [];
+    const checks = [locations.get(model.layers[0].id)];
+    if (example) {
+      checks.push(project({ x: -0.33, y: 0, z: 0.1 }, 1), project({ x: 0.14, y: 0, z: -0.12 }, 2));
+    }
+
+    // Soft wisps sit at different depths around the real clusters. Their
+    // coordinates turn with the graph, while the distant stars stay still.
+    const random = seeded(156791);
+    const dim = selected ? 0.42 : 1;
+    function atmosphere(center, level, color) {
+      const anchor = project(center, level);
+      const angle = example ? -0.04 : -0.37 + 0.48 * Math.sin(center.x * 5 + yaw);
+      const radius = sx * (example ? 1.16 : 0.43) * zoom * anchor.k;
+      const thickness = sy * (example ? 0.36 : 0.61) * zoom * anchor.k * Math.sqrt(localHeight);
+      haze(base, anchor, radius * 1.55, thickness * 1.45, angle, color, 0.19 * dim);
+      glow(base, anchor.x, anchor.y, radius, color, 0.12 * dim, thickness / radius);
+      for (let i = 0; i < 9; i++) {
+        const offset = (random() - 0.5) * (example ? 1.55 : 0.55);
+        const p = project(
+          {
+            x: center.x + offset,
+            y: center.y + (random() - 0.5) * 0.29 - offset * 0.47,
+            z: center.z + (random() - 0.5) * 0.61,
+          },
+          level,
+        );
+        const a = angle + (random() - 0.5) * 0.72;
+        haze(
+          base,
+          p,
+          radius * (0.4 + random() * 0.66),
+          thickness * (0.14 + random() * 0.56),
+          a,
+          color,
+          0.14 * dim,
+        );
+      }
+      // Fine dust stays visually smaller than even the most distant question.
+      base.fillStyle = color;
+      const count = example ? 1700 : 690;
+      for (let i = 0; i < count; i++) {
+        const r = random() ** 0.8,
+          t = random() * 6.283;
+        const x = Math.cos(t) * r * (example ? 0.95 : 0.35);
+        const p = project(
+          {
+            x: center.x + x,
+            y: center.y + Math.sin(t) * r * 0.39 - x * 0.48,
+            z: center.z + (random() - 0.5) * r * 0.7,
+          },
+          level,
+        );
+        const size = (0.32 + 0.78 * random()) * unit;
+        base.globalAlpha = (1 - r * 0.76) * dim * 0.64;
+        base.fillRect(p.x, p.y, size, size);
+        if (i % 23 === 0) motes.push({ p, color, t, r });
+      }
+    }
+    if (example) {
+      atmosphere({ x: 0, y: 0, z: 0 }, 0, lime);
+      atmosphere({ x: 0, y: 0, z: 0 }, 1, ice);
+      atmosphere({ x: 0, y: 0, z: 0 }, 2, '#be9aff');
+    } else {
+      for (const hub of hubs) atmosphere(hub, 0, hub.color);
+    }
     const neighbors = new Set();
     for (const path of paths) {
       const { a: source, b: target, index, cross } = path;
@@ -279,26 +288,37 @@ export function mountLandscape(stage, model, choose) {
         b = locations.get(target.id);
       const active = source.id === selected;
       if (active) neighbors.add(target.id);
-      const distance = Math.hypot(a.x - b.x, a.y - b.y);
-      const jump = clamp(distance * (0.1 + (index % 7) * 0.032), 3, sy * 0.19);
-      const color = active ? lime : cross ? ice : example ? lime : mint;
+      // Curve the longer links through space. Separate parallel decisions.
+      const bow = ((index % 7) - 3) * (cross ? 0.068 : 0.023);
+      const color = active ? lime : cross ? ice : example ? lime : source.color;
       const r = {
         a,
         b,
-        x: (a.x + b.x) / 2,
-        y: (a.y + b.y) / 2 - jump,
+        x: (a.x + b.x) / 2 - (b.y - a.y) * bow,
+        y: (a.y + b.y) / 2 + (b.x - a.x) * bow,
         color,
         index,
         bright: active || (cross && source.hub && target.hub),
       };
+      const alpha = active
+        ? 0.9
+        : selected || example
+          ? 0.04
+          : r.bright
+            ? 0.42
+            : cross
+              ? 0.084
+              : small
+                ? 0.129
+                : 0.18;
       edge(
         base,
         r,
-        active ? 0.88 : selected || example ? 0.04 : r.bright ? 0.62 : cross ? 0.175 : 0.11,
-        active ? 1.65 : r.bright ? 1.05 : cross ? 0.76 : 0.62,
+        alpha * (active ? 1 : clamp(0.85 + a.depth * 0.42, 0.43, 1)),
+        active ? 1.65 : r.bright ? 1.04 : cross ? 0.68 : 0.75,
         color,
       );
-      if (active || (!selected && !example && index % 39 === 0)) trails.push(r);
+      if (active || (!selected && !example && index % 43 === 0)) trails.push(r);
       if (!selected && !example && r.bright) {
         const leg = tour.indexOf(index);
         if (leg >= 0) journey[leg] = r;
@@ -308,14 +328,14 @@ export function mountLandscape(stage, model, choose) {
       const p = locations.get(point.id),
         active = point.id === selected;
       const strong = active || neighbors.has(point.id);
-      const fade = selected && !strong ? 0.32 : example ? 0.65 : 0.86;
-      const color = point.h > 0.5 || strong || example ? lime : mint;
-      const r = unit * (0.94 + point.h * 0.45) * Math.sqrt(zoom);
-      glow(base, p.x, p.y, r * 4.8, color, fade * 0.45);
-      dot(base, p.x, p.y, r, example ? lime : white, fade);
+      const fade = selected && !strong ? 0.25 : example ? 0.6 : clamp(0.84 + p.depth * 0.43, 0.38, 1);
+      const color = strong || example ? lime : point.color;
+      const size = unit * (1.48 + p.depth * 0.72) * Math.sqrt(zoom) * (example ? 0.76 : 1);
+      glow(base, p.x, p.y, size * 6.3, color, fade * (small ? 0.42 : 0.56));
+      dot(base, p.x, p.y, size, white, fade);
       if ((point.hub && !example && !selected) || strong) {
-        light(base, p, (active ? 3.65 : strong ? 1.65 : 3.3) * unit, color);
-        if (!strong || active) beacons.push(p);
+        light(base, p, (active ? 3.65 : strong ? 1.65 : 3.7) * unit, color);
+        if (!strong || active) beacons.push({ p, color });
       }
       if (strong) {
         base.globalAlpha = 0.93;
@@ -326,39 +346,69 @@ export function mountLandscape(stage, model, choose) {
         base.stroke();
       }
     }
-    const checks = [locations.get(model.layers[0].id)];
     if (example) {
-      for (let i = 1; i <= 2; i++) {
-        surface(base, project, sx, i, detail);
-        const x = i === 1 ? -0.34 : 0.065,
-          z = 0.025;
-        checks.push(project(x, z, i === 1 ? 0 : elevation(x, z), i));
-      }
       checks.forEach((p, i) => {
-        const color = i === 1 ? ice : lime;
+        const color = [lime, ice, '#be9aff'][i];
         if (i > 0) {
           const a = checks[0];
-          const r = { a, b: p, x: (a.x + p.x) / 2, y: (a.y + p.y) / 2, index: i, color, bright: true };
+          const r = {
+            a,
+            b: p,
+            x: (a.x + p.x) / 2 + (i === 1 ? -1 : 1) * sx * 0.25,
+            y: (a.y + p.y) / 2,
+            index: i,
+            color,
+            bright: true,
+          };
           edge(base, r, 0.92, 1.65, color);
           trails.push(r);
         }
         light(base, p, i === step ? 5 : 3.2, color);
-        beacons.push(p);
+        beacons.push({ p, color });
       });
     }
+
+    // Keep nearby domain names distinct when looking through the volume edge-on.
+    const placed = [];
     for (const el of labels) {
       const layer = el.dataset.layer;
       const p = layer ? checks[Number(layer)] : locations.get(el.dataset.node);
       if (!p || Boolean(layer) !== !!example) continue;
-      const margin = el.offsetWidth / 2 + 5;
-      el.style.left = clamp(p.x, margin, w - margin) + 'px';
-      el.style.top = Math.max(45, p.y) + 'px';
-      el.style.visibility = p.x < 0 || p.x > w || p.y < 0 || p.y > h ? 'hidden' : 'visible';
+      const half = el.offsetWidth / 2 + 5;
+      const x = clamp(p.x, half, w - half);
+      const hidden = p.x < 0 || p.x > w || p.y < 0 || p.y > h;
+      let y = Math.max(45, p.y);
+      if (!hidden) {
+        for (let offset = 0; offset < 7; offset++) {
+          const test = y + (offset % 2 === 0 ? 1 : -1) * Math.ceil(offset / 2) * 44;
+          if (
+            test >= 42 &&
+            test <= h &&
+            !placed.some((q) => Math.abs(x - q.x) < half + q.half && Math.abs(test - q.y) < 43)
+          ) {
+            y = test;
+            break;
+          }
+        }
+        placed.push({ x, y, half });
+        if (Math.abs(y - p.y) > 14) line(base, p, { x, y: y - 30 }, ice, 0.8, 0.52);
+      }
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.visibility = hidden ? 'hidden' : 'visible';
     }
   }
   function animate() {
     motion.clearRect(0, -pad, w, h + 2 * pad);
     motion.globalCompositeOperation = 'lighter';
+    for (const { p, color, t, r } of motes) {
+      const phase = clock * 0.00034 + t * 3;
+      const x = p.x + Math.sin(phase) * r * 19 * p.k,
+        y = p.y + Math.cos(phase) * r * 8 * p.k;
+      const pulse = 0.42 + 0.38 * Math.cos(t + clock * 0.001);
+      glow(motion, x, y, 4 * p.k, color, pulse * 0.55);
+      dot(motion, x, y, 0.72 * p.k, white, pulse);
+    }
     for (const r of trails) trail(motion, r, (clock / (r.bright ? 3200 : 4600) + r.index * 0.618034) % 1);
     if (journey.length === tour.length && journey.length) {
       const progress = (clock / 1780 + 0.68) % journey.length;
@@ -377,7 +427,9 @@ export function mountLandscape(stage, model, choose) {
       }
       light(motion, head, w < 620 ? 2.6 : 3.6, lime);
     }
-    beacons.forEach((p, i) => glow(motion, p.x, p.y, 45 + 13 * Math.sin(clock * 0.002 + i), lime, 0.28));
+    beacons.forEach(({ p, color }, i) =>
+      glow(motion, p.x, p.y, 45 + 13 * Math.sin(clock * 0.002 + i), color, 0.28),
+    );
   }
   function tick(now) {
     frame = 0;
@@ -443,8 +495,8 @@ export function mountLandscape(stage, model, choose) {
       panX = clamp(drag.panX + dx / w, -limit, limit);
       panY = clamp(drag.panY + dy / h, -limit, limit);
     } else {
-      yaw = clamp(drag.yaw + dx / w, -0.46, 0.46);
-      pitch = clamp(drag.pitch + (dy / h) * 0.22, -0.055, 0.055);
+      yaw = drag.yaw + (dx / w) * Math.PI;
+      pitch = clamp(drag.pitch + (dy / h) * 1.7, -1.1, 1.1);
     }
     invalidate();
   });

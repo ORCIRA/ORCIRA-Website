@@ -161,7 +161,7 @@ export default function GraphLandscape({ model }) {
         {domains.map((d) => (
           <button
             key={d.id}
-            className="land-peak"
+            className="land-label"
             data-node={d.id}
             hidden={example}
             aria-label={d.name + ', ' + d.count + ' questions, open ' + d.id}
@@ -174,7 +174,7 @@ export default function GraphLandscape({ model }) {
         {layers.map((l, i) => (
           <button
             key={l.layer}
-            className="land-peak"
+            className="land-label"
             data-layer={i}
             hidden={!example}
             aria-pressed={step === i}
@@ -215,7 +215,7 @@ export default function GraphLandscape({ model }) {
             <span>
               Lights trace possible routes <i>·</i>{' '}
             </span>
-            {zoom > 1 ? 'Drag to pan' : 'Drag to rotate'} <i>·</i> Select a peak or a point
+            {zoom > 1 ? 'Drag to pan' : 'Drag to rotate'} <i>·</i> Select a domain or a point
           </p>
         )}
         <div className="land-bar">
