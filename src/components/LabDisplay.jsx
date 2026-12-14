@@ -13,8 +13,8 @@ export function LabDisplay({ children }) {
     } catch {
       /* Private browsing may disable storage. */
     }
-    const lite = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-    setMode(saved === '3D' || saved === 'Basic' ? saved : lite ? 'Basic' : '3D');
+    // Reduced motion controls animation independently of the graph layout.
+    setMode(saved === 'Basic' ? 'Basic' : '3D');
   }, []);
   function select(value) {
     setMode(value);

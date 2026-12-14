@@ -43,8 +43,17 @@ try {
     await page.goto(base + '/investigation-lab/');
     await page.locator('.il-case').first().waitFor();
     assert.equal(await page.locator('.il-case').count(), 7);
-    await shot('library');
     const intro = page.locator('.il-intro');
+    await intro.locator('.il-nebula[data-orbit=true]').waitFor();
+    assert.equal(await button('3D').getAttribute('aria-pressed'), 'true');
+    await button('Vendor').click();
+    const spark = intro.locator('.il-nebula .il-spark');
+    await spark.waitFor({ state: 'attached' });
+    assert.equal(await spark.evaluate((el) => getComputedStyle(el).animationName), 'none');
+    await button('Investigation').click();
+    await button('Basic').click();
+    await intro.locator('.il-network').waitFor();
+    await shot('library');
     const sheet = page.locator('.il-graph-sheet[open]');
     assert.equal(await intro.locator('.il-network button:visible').count(), 7);
     assert.match(await intro.locator('.il-stats').first().innerText(), /609 questions .*1,743 routes/);
